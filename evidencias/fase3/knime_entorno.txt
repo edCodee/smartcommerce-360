@@ -1,0 +1,21 @@
+KNIME: C:\Program Files\KNIME\knime.exe | versión 
+Memoria máxima (knime.ini): -Xmx7887m
+Base de datos (DB Connector, DB Insert, DB SQL Executor)     OK (9 componentes, p. ej. org.knime.database_5.12.0.v202605120927)
+Microsoft SQL Server (conector y driver JDBC)                NO ENCONTRADO: instalar desde File > Install KNIME Extensions
+Cliente REST (GET Request, POST Request)                     OK (2 componentes, p. ej. org.knime.rest_5.12.0.v202605041104.jar)
+Procesamiento JSON (JSON Path, JSON to Table)                OK (2 componentes, p. ej. org.knime.json_5.12.0.v202605291551)
+Producto KNIME: org.knime.product_5.12.0.v202607061014
+Driver/conector SQL Server: NO INSTALADO
+
+Componentes de base de datos:
+  com.microsoft.graph.microsoft-graph_5.49.0.v20230328-knime.jar
+  com.microsoft.graph.microsoft-graph-core_2.0.16.v20230328-knime.jar
+  org.knime.database_5.12.0.v202605120927
+  org.knime.database.extensions_5.12.0.v202605281010
+  org.knime.database.extensions.db2_5.12.0.v202604301320.jar
+  org.knime.database.extensions.oracle_5.12.0.v202605271637.jar
+  org.knime.database.extensions.sap_5.12.0.v202605041104.jar
+  org.knime.database.extensions.teradata_5.12.0.v202605041104.jar
+  org.knime.database.extensions.vertica_5.12.0.v202605271637.jar
+  org.knime.database.nodes_5.12.0.v202606171318
+  org.knime.database.ui_5.11.0.v202602211512

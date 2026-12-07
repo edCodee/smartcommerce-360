@@ -30,3 +30,6 @@ app/**/.idea/
 Thumbs.db
 desktop.ini
 *.log
+
+# Workspace local de KNIME (el entregable es el .knwf exportado en knime/)
+knime/workspace/

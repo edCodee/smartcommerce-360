@@ -57,6 +57,7 @@ Después:
 | 4 | pwsh scripts/02_verificar_api_odoo.ps1 | Verifica autenticación, paginación, totales, claves, integridad y errores de la API |
 | 5 | pwsh scripts/03_sqlserver_operacional.ps1 | Crea SC360_Operacional y ejecuta el script generado por Odoo sin modificarlo |
 | 6 | pwsh scripts/04_perfilar_fuentes.ps1 | Perfila los CSV y verifica la correspondencia de claves entre fuentes |
+| 7 | pwsh scripts/05_staging.ps1 | Crea SC360_Staging (esquema stg) y el login de ETL con mínimo privilegio. La primera vez puede requerir PowerShell como administrador para habilitar la autenticación mixta |
 
 Esta tabla se completa en cada fase.
 
