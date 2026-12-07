@@ -39,4 +39,9 @@ if ($agregadas -or $generadas) {
 } else { Write-Host '.env al día' -ForegroundColor Cyan }
 
 & (Join-Path $PSScriptRoot 'hash_fuentes.ps1') -Verificar
+if ([Environment]::GetEnvironmentVariable('SC360_RAIZ', 'User') -ne $raiz) {
+    [Environment]::SetEnvironmentVariable('SC360_RAIZ', $raiz, 'User')
+    Write-Host "Variable de usuario SC360_RAIZ = $raiz (reiniciar KNIME para que la lea)" -ForegroundColor Green
+}
+$env:SC360_RAIZ = $raiz
 Write-Host 'Entorno preparado.' -ForegroundColor Green

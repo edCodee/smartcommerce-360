@@ -1,4 +1,4 @@
-=== STAGING AREA - 2026-12-07 16:51:52 ===
+=== STAGING AREA - 2026-12-07 16:57:17 ===
 Servidor: localhost | Base: SC360_Staging | Autenticación: Mixto (ya estaba habilitado) | Conexión ETL: tcp:localhost,1433
 
 --- PRUEBAS DEL LOGIN DE ETL ---
@@ -15,6 +15,7 @@ Tabla                     Registros
 -----                     ---------
 stg.csv_tendencias                0
 stg.csv_ventas_historicas         0
+stg.duplicados                    0
 stg.odoo_categorias               0
 stg.odoo_clientes                 0
 stg.odoo_detalles                 0

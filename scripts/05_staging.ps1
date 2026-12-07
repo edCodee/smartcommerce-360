@@ -45,6 +45,9 @@ $env:SC360_ETL_PASSWORD = $cfg['SQL_ETL_PASSWORD']
 try { Invoke-Sc360Sql -Archivo (Join-Path $sqlDir '02_seguridad_etl.sql') -Variables @{ DB = $db; ETL_USER = $usr } | Out-Host }
 finally { Remove-Item Env:SC360_ETL_PASSWORD -ErrorAction SilentlyContinue }
 
+Write-Host '      Duplicados, procedimientos de control y permisos de ejecución...'
+Invoke-Sc360Sql -Archivo (Join-Path $sqlDir '04_procedimientos_staging.sql') -Variables @{ DB = $db; ETL_USER = $usr } | Out-Host
+
 Write-Host '[4/4] Prueba del login de ETL por TCP...' -ForegroundColor Cyan
 $destino = if ($cfg['SQL_SERVER'] -match '\\') { "tcp:$($cfg['SQL_SERVER'])" } else { "tcp:$($cfg['SQL_SERVER']),1433" }
 function SqlEtl([string]$consulta) {
@@ -66,7 +69,7 @@ $pruebas = @(
     [pscustomobject]@{ Prueba = "Sin acceso a $($cfg['SQL_DB_OPERACIONAL'])"; Resultado = "HAS_DBACCESS = $($id[4])"; Estado = $(if ($id[4] -eq '0') { 'OK' } else { 'FALLA' }) }
     [pscustomobject]@{ Prueba = 'No es sysadmin'; Resultado = "IS_SRVROLEMEMBER = $($id[5])"; Estado = $(if ($id[5] -eq '0') { 'OK' } else { 'FALLA' }) }
 )
-$ok = -not ($pruebas | Where-Object { $_.Estado -ne 'OK' }) -and $tablas.Count -eq 10
+$ok = -not ($pruebas | Where-Object { $_.Estado -ne 'OK' }) -and $tablas.Count -eq 11
 
 $txt = @(
     "=== STAGING AREA - $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ===",
