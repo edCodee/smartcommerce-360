@@ -55,6 +55,8 @@ Después:
 | 2 | pwsh scripts/01_odoo_levantar.ps1 | Levanta Odoo 16 en Docker, crea la base e instala el módulo |
 | 3 | Manual en Odoo | Autogenerar datos y descargar el ZIP de fuentes |
 | 4 | pwsh scripts/02_verificar_api_odoo.ps1 | Verifica autenticación, paginación, totales, claves, integridad y errores de la API |
+| 5 | pwsh scripts/03_sqlserver_operacional.ps1 | Crea SC360_Operacional y ejecuta el script generado por Odoo sin modificarlo |
+| 6 | pwsh scripts/04_perfilar_fuentes.ps1 | Perfila los CSV y verifica la correspondencia de claves entre fuentes |
 
 Esta tabla se completa en cada fase.
 
@@ -82,8 +84,8 @@ Esta tabla se completa en cada fase.
 |---|---|---|
 | 0 | Entorno y organización | Completa |
 | 1 | Odoo 16, módulo y servicios | Completa |
-| 2 | SQL Server operacional, CSV y correspondencia de claves | En curso |
-| 3 | Staging y KNIME | Pendiente |
+| 2 | SQL Server operacional, CSV y correspondencia de claves | Completa |
+| 3 | Staging y KNIME | En curso |
 | 4 | Data Warehouse | Pendiente |
 | 5 | SSIS, calidad y carga incremental | Pendiente |
 | 6 | Procedimientos almacenados | Pendiente |
