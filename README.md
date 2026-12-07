@@ -1,15 +1,61 @@
-# SmartCommerce 360 - Plataforma integral de inteligencia comercial
+# SmartCommerce 360
 
-Integración de Sistemas - Examen supletorio, Etapa 1.
+Plataforma integral de inteligencia comercial que integra Odoo 16, una base operacional en SQL Server y archivos CSV históricos en un Data Warehouse, con dashboard en Power BI, segmentación de clientes con K-Means, API REST y aplicación Flutter.
+
+Proyecto académico de Integración de Sistemas (octavo semestre).
 
 ## Arquitectura
 
-- Odoo 16 (API REST de sesión) y CSV -> KNIME -> Staging en SQL Server -> SSIS
+- Odoo 16 (API con sesión) y archivos CSV -> KNIME -> Staging en SQL Server -> SSIS
 - SQL Server operacional -> SSIS
 - SSIS -> Data Warehouse en SQL Server -> Power BI y Python (K-Means)
 - Data Warehouse + segmentación -> API REST -> Flutter
 
 PostgreSQL se usa únicamente como motor interno de Odoo.
+
+## Requisitos
+
+| Herramienta | Versión usada | Necesaria desde |
+|---|---|---|
+| Windows 10/11 con PowerShell 7 | 7.6 | Fase 0 |
+| Git | 2.52 | Fase 0 |
+| Docker Desktop | 4.78 | Fase 1 (Odoo 16) |
+| SQL Server Developer + SSMS | 2025 / 22 | Fase 2 |
+| KNIME Analytics Platform | 5.12 | Fase 3 |
+| Visual Studio + SQL Server Integration Services Projects | 2026 / 17.0 | Fase 5 |
+| Power BI Desktop | 2.160 | Fase 7 |
+| Python | 3.13 | Fase 8 |
+| Flutter | 3.47 | Fase 10 |
+
+## Inicio rápido
+
+En PowerShell 7, con Docker Desktop abierto y el puerto 8069 libre:
+
+```powershell
+& { $d = 'C:\dev\smartcommerce-360'; git clone https://github.com/edCodee/smartcommerce-360.git $d; if ($LASTEXITCODE -ne 0) { return }; Set-Location $d; pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/00_preparar_entorno.ps1; if ($LASTEXITCODE -ne 0) { return }; pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/01_odoo_levantar.ps1 }
+```
+
+Después:
+
+1. Ver la contraseña del administrador: `Select-String -Path .env -Pattern '^ODOO_PASSWORD'`
+2. Abrir http://127.0.0.1:8069 con el usuario `admin`.
+3. Ir a SmartCommerce 360 > Generador de datos > Autogenerar datos. La semilla es fija, así que todos obtienen exactamente los mismos datos.
+
+## Actualizar
+
+```powershell
+& { Set-Location 'C:\dev\smartcommerce-360'; pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/actualizar.ps1 }
+```
+
+## Orden de ejecución
+
+| Paso | Comando | Qué hace |
+|---|---|---|
+| 1 | pwsh scripts/00_preparar_entorno.ps1 | Crea o completa .env y verifica la integridad de fuentes/ |
+| 2 | pwsh scripts/01_odoo_levantar.ps1 | Levanta Odoo 16 en Docker, crea la base e instala el módulo |
+| 3 | Manual en Odoo | Autogenerar datos y descargar el ZIP de fuentes |
+
+Esta tabla se completa en cada fase.
 
 ## Estructura
 
@@ -17,7 +63,7 @@ PostgreSQL se usa únicamente como motor interno de Odoo.
 |---|---|
 | docs/ | Documentación por fase y guía de replicación desde cero |
 | fuentes/ | Originales intactos: módulo Odoo y archivos generados (solo lectura) |
-| odoo/ | Configuración de Odoo 16 (sin secretos) |
+| odoo/ | docker-compose de Odoo 16 |
 | sql/ | Scripts: operacional, staging, dw, procedimientos |
 | knime/ | Workflows KNIME exportados |
 | ssis/ | Proyecto SSIS |
@@ -34,7 +80,7 @@ PostgreSQL se usa únicamente como motor interno de Odoo.
 | Fase | Contenido | Estado |
 |---|---|---|
 | 0 | Entorno y organización | Completa |
-| 1 | Odoo 16, módulo y servicios | Pendiente |
+| 1 | Odoo 16, módulo y servicios | En curso |
 | 2 | SQL Server operacional, CSV y correspondencia de claves | Pendiente |
 | 3 | Staging y KNIME | Pendiente |
 | 4 | Data Warehouse | Pendiente |
@@ -46,8 +92,9 @@ PostgreSQL se usa únicamente como motor interno de Odoo.
 | 10 | Flutter | Pendiente |
 | 11 | Documentación final y versión base | Pendiente |
 
-## Reglas del repositorio
+## Notas
 
-- fuentes/ es de solo lectura. Verificación: pwsh scripts/hash_fuentes.ps1 -Verificar
-- Ninguna credencial en el código: copiar .env.example como .env y completarlo.
-- Cada fase se documenta en docs/.
+- Usar http://127.0.0.1:8069 y no localhost: en Windows, localhost resuelve primero a IPv6 y cada conexión tarda unos 20 segundos.
+- fuentes/ es de solo lectura. Verificación: `pwsh scripts/hash_fuentes.ps1 -Verificar`
+- Ninguna credencial va en el código; viven en .env, que genera scripts/00_preparar_entorno.ps1 y nunca se versiona.
+- El módulo smartcommerce360 fue provisto por la asignatura (licencia LGPL-3).

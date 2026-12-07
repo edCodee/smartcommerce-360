@@ -1,0 +1,43 @@
+# SmartCommerce 360 - Odoo 16 con PostgreSQL como motor interno.
+# No ejecutar directamente: usar  pwsh scripts/01_odoo_levantar.ps1  (lee ../.env)
+name: sc360
+
+services:
+  db:
+    image: postgres:15
+    container_name: sc360-db
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${ODOO_PG_USER:?Definir ODOO_PG_USER en .env}
+      POSTGRES_PASSWORD: ${ODOO_PG_PASSWORD:?Definir ODOO_PG_PASSWORD en .env}
+    volumes:
+      - sc360-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    # Sin puertos publicados: PostgreSQL solo es accesible para Odoo.
+
+  odoo:
+    image: odoo:16.0
+    container_name: sc360-odoo
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: ${ODOO_PG_USER}
+      PASSWORD: ${ODOO_PG_PASSWORD}
+    command: ["odoo", "--db-filter=^${ODOO_DB:?Definir ODOO_DB en .env}$$"]
+    ports:
+      - "127.0.0.1:${ODOO_PORT:-8069}:8069"
+    volumes:
+      - ../fuentes/modulo_odoo:/mnt/extra-addons:ro
+      - sc360-odoo-data:/var/lib/odoo
+    restart: unless-stopped
+
+volumes:
+  sc360-db-data:
+  sc360-odoo-data:

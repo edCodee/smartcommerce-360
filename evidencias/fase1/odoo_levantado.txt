@@ -1,0 +1,6 @@
+Url     : http://127.0.0.1:8069
+Base    : smartcommerce
+Usuario : admin
+Uid     : 2
+Version : 16.0-20250909
+Totales : clientes=0, categorias=0, productos=0, sucursales=0, inventario=0, ventas=0, detalles=0

@@ -1,0 +1,3 @@
+NAME         IMAGE         STATUS                    PORTS
+sc360-db     postgres:15   Up 35 minutes (healthy)   5432/tcp
+sc360-odoo   odoo:16.0     Up 34 minutes             127.0.0.1:8069->8069/tcp
