@@ -1,0 +1,1 @@
+{'name': 'SmartCommerce 360 - Fuente comercial', 'version': '16.0.4.0.0', 'depends': ['base'], 'data': ['security/ir.model.access.csv', 'views/views.xml', 'views/generator.xml'], 'installable': True, 'application': True, 'license': 'LGPL-3'}

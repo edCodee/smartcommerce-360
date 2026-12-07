@@ -1,0 +1,25 @@
+<odoo>
+  <record id="view_generator_form" model="ir.ui.view">
+    <field name="name">smartcommerce.generator.form</field>
+    <field name="model">smartcommerce.generator</field>
+    <field name="arch" type="xml">
+      <form string="Generador de datos" delete="false">
+        <header><button name="action_generate" type="object" string="Autogenerar datos" class="oe_highlight"/></header>
+        <sheet>
+          <div class="oe_title"><h1>SmartCommerce 360</h1><h3>Generador de datos comerciales</h3></div>
+          <group><field name="seed"/><field name="status" nolabel="1" colspan="2"/><field name="generated" invisible="1"/></group>
+          <group string="Archivos generados" attrs="{'invisible':[('generated','=',False)]}">
+            <field name="historical_name" invisible="1"/><field name="historical_file" filename="historical_name" string="Ventas históricas CSV"/>
+            <field name="trends_name" invisible="1"/><field name="trends_file" filename="trends_name" string="Tendencias CSV"/>
+            <field name="sql_name" invisible="1"/><field name="sql_file" filename="sql_name" string="SQL Server (fuente externa)"/>
+            <field name="pg_name" invisible="1"/><field name="pg_file" filename="pg_name" string="PostgreSQL (alternativa)"/>
+            <field name="zip_name" invisible="1"/><field name="zip_file" filename="zip_name" string="Paquete ZIP"/>
+          </group>
+          <div class="alert alert-info" role="alert">Ejecute solo uno de los scripts en una base externa nueva. No utilice la base interna de Odoo. Los archivos pueden volver a generarse sin duplicar los registros.</div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_generator" model="ir.actions.act_window"><field name="name">Generador de datos</field><field name="res_model">smartcommerce.generator</field><field name="view_mode">form</field><field name="view_id" ref="view_generator_form"/><field name="target">current</field></record>
+  <menuitem id="menu_generator" name="Generador de datos" parent="menu_root" action="action_generator" sequence="1" groups="base.group_system"/>
+</odoo>

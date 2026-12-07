@@ -1,0 +1,7 @@
+* text=auto
+# Originales y datos: sin conversión de fin de línea (los hashes deben coincidir en cualquier clon)
+fuentes/** -text
+datos/** -text
+*.pbix binary
+*.knwf binary
+*.zip binary

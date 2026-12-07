@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sc_cliente,smartcommerce.cliente,model_smartcommerce_cliente,base.group_user,1,0,0,0
+access_sc_venta,smartcommerce.venta,model_smartcommerce_venta,base.group_user,1,0,0,0
+access_sc_detalle,smartcommerce.detalle,model_smartcommerce_detalle,base.group_user,1,0,0,0
+access_sc_categoria,smartcommerce.categoria,model_smartcommerce_categoria,base.group_user,1,0,0,0
+access_sc_producto,smartcommerce.producto,model_smartcommerce_producto,base.group_user,1,0,0,0
+access_sc_sucursal,smartcommerce.sucursal,model_smartcommerce_sucursal,base.group_user,1,0,0,0
+access_sc_inventario,smartcommerce.inventario,model_smartcommerce_inventario,base.group_user,1,0,0,0
+access_sc_generator,smartcommerce.generator,model_smartcommerce_generator,base.group_system,1,1,1,1

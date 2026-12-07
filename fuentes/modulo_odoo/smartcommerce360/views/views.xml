@@ -1,0 +1,28 @@
+<odoo>
+<menuitem id="menu_root" name="SmartCommerce 360" groups="base.group_user"/>
+<record id="view_cliente_tree" model="ir.ui.view"><field name="name">smartcommerce.cliente.tree</field><field name="model">smartcommerce.cliente</field><field name="arch" type="xml"><tree create="false" edit="false" delete="false"><field name="id_cliente"/><field name="nombre"/><field name="edad"/><field name="ciudad"/></tree></field></record>
+<record id="action_cliente" model="ir.actions.act_window"><field name="name">Clientes</field><field name="res_model">smartcommerce.cliente</field><field name="view_mode">tree,form</field></record>
+<menuitem id="menu_cliente" parent="menu_root" action="action_cliente"/>
+<record id="view_venta_tree" model="ir.ui.view"><field name="name">smartcommerce.venta.tree</field><field name="model">smartcommerce.venta</field><field name="arch" type="xml"><tree create="false" edit="false" delete="false"><field name="id_venta"/><field name="id_cliente"/><field name="id_sucursal"/><field name="fecha"/></tree></field></record>
+<record id="action_venta" model="ir.actions.act_window"><field name="name">Ventas</field><field name="res_model">smartcommerce.venta</field><field name="view_mode">tree,form</field></record>
+<menuitem id="menu_venta" parent="menu_root" action="action_venta"/>
+<record id="view_detalle_tree" model="ir.ui.view"><field name="name">smartcommerce.detalle.tree</field><field name="model">smartcommerce.detalle</field><field name="arch" type="xml"><tree create="false" edit="false" delete="false"><field name="id_detalle"/><field name="id_venta"/><field name="id_producto"/><field name="cantidad"/><field name="precio_unitario"/><field name="descuento"/><field name="costo_unitario"/></tree></field></record>
+<record id="action_detalle" model="ir.actions.act_window"><field name="name">Detalles</field><field name="res_model">smartcommerce.detalle</field><field name="view_mode">tree,form</field></record>
+<menuitem id="menu_detalle" parent="menu_root" action="action_detalle"/>
+
+<record id="view_categoria_tree" model="ir.ui.view"><field name="name">smartcommerce.categoria.tree</field><field name="model">smartcommerce.categoria</field><field name="arch" type="xml"><tree create="false" edit="false" delete="false"><field name="id_categoria"/><field name="nombre"/></tree></field></record>
+<record id="action_categoria" model="ir.actions.act_window"><field name="name">Categorias</field><field name="res_model">smartcommerce.categoria</field><field name="view_mode">tree,form</field></record>
+<menuitem id="menu_categoria" parent="menu_root" action="action_categoria"/>
+
+<record id="view_producto_tree" model="ir.ui.view"><field name="name">smartcommerce.producto.tree</field><field name="model">smartcommerce.producto</field><field name="arch" type="xml"><tree create="false" edit="false" delete="false"><field name="id_producto"/><field name="nombre"/><field name="id_categoria"/><field name="precio"/><field name="costo"/></tree></field></record>
+<record id="action_producto" model="ir.actions.act_window"><field name="name">Productos</field><field name="res_model">smartcommerce.producto</field><field name="view_mode">tree,form</field></record>
+<menuitem id="menu_producto" parent="menu_root" action="action_producto"/>
+
+<record id="view_sucursal_tree" model="ir.ui.view"><field name="name">smartcommerce.sucursal.tree</field><field name="model">smartcommerce.sucursal</field><field name="arch" type="xml"><tree create="false" edit="false" delete="false"><field name="id_sucursal"/><field name="nombre"/><field name="ciudad"/></tree></field></record>
+<record id="action_sucursal" model="ir.actions.act_window"><field name="name">Sucursales</field><field name="res_model">smartcommerce.sucursal</field><field name="view_mode">tree,form</field></record>
+<menuitem id="menu_sucursal" parent="menu_root" action="action_sucursal"/>
+
+<record id="view_inventario_tree" model="ir.ui.view"><field name="name">smartcommerce.inventario.tree</field><field name="model">smartcommerce.inventario</field><field name="arch" type="xml"><tree create="false" edit="false" delete="false"><field name="id_producto"/><field name="id_sucursal"/><field name="stock"/></tree></field></record>
+<record id="action_inventario" model="ir.actions.act_window"><field name="name">Inventario</field><field name="res_model">smartcommerce.inventario</field><field name="view_mode">tree,form</field></record>
+<menuitem id="menu_inventario" parent="menu_root" action="action_inventario"/>
+</odoo>
