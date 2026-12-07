@@ -39,7 +39,7 @@ Después:
 
 1. Ver la contraseña del administrador: `Select-String -Path .env -Pattern '^ODOO_PASSWORD'`
 2. Abrir http://127.0.0.1:8069 con el usuario `admin`.
-3. Ir a SmartCommerce 360 > Generador de datos > Autogenerar datos. La semilla es fija, así que todos obtienen exactamente los mismos datos.
+3. Ir a SmartCommerce 360 > Generador de datos > Autogenerar datos. La semilla es fija, así que todos obtienen exactamente los mismos datos. Los archivos generados (CSV y SQL) ya están versionados en fuentes/generados.
 
 ## Actualizar
 
@@ -54,6 +54,7 @@ Después:
 | 1 | pwsh scripts/00_preparar_entorno.ps1 | Crea o completa .env y verifica la integridad de fuentes/ |
 | 2 | pwsh scripts/01_odoo_levantar.ps1 | Levanta Odoo 16 en Docker, crea la base e instala el módulo |
 | 3 | Manual en Odoo | Autogenerar datos y descargar el ZIP de fuentes |
+| 4 | pwsh scripts/02_verificar_api_odoo.ps1 | Verifica autenticación, paginación, totales, claves, integridad y errores de la API |
 
 Esta tabla se completa en cada fase.
 
@@ -80,8 +81,8 @@ Esta tabla se completa en cada fase.
 | Fase | Contenido | Estado |
 |---|---|---|
 | 0 | Entorno y organización | Completa |
-| 1 | Odoo 16, módulo y servicios | En curso |
-| 2 | SQL Server operacional, CSV y correspondencia de claves | Pendiente |
+| 1 | Odoo 16, módulo y servicios | Completa |
+| 2 | SQL Server operacional, CSV y correspondencia de claves | En curso |
 | 3 | Staging y KNIME | Pendiente |
 | 4 | Data Warehouse | Pendiente |
 | 5 | SSIS, calidad y carga incremental | Pendiente |

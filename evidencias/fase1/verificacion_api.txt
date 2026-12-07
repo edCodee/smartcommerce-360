@@ -1,0 +1,45 @@
+=== VERIFICACION API ODOO - 2026-12-07 16:21:51 ===
+Servidor: http://127.0.0.1:8069 | Base: smartcommerce | Odoo 16.0-20250909 | limit=2000
+
+--- ENTIDADES ---
+Entidad    Esperado TotalApi Extraidos Paginas ClavesUnicas Segundos Estado
+-------    -------- -------- --------- ------- ------------ -------- ------
+clientes        500      500       500       1          500     0.05 OK
+categorias       10       10        10       1           10     0.01 OK
+productos       100      100       100       1          100     0.01 OK
+sucursales        4        4         4       1            4     0.01 OK
+inventario      400      400       400       1          400     0.03 OK
+ventas         3000     3000      3000       2         3000     0.23 OK
+detalles       9000     9000      9000       5         9000     0.67 OK
+
+--- CAMPOS DEVUELTOS ---
+clientes: id_cliente, nombre, edad, ciudad
+categorias: id_categoria, nombre
+productos: id_producto, nombre, id_categoria, precio, costo
+sucursales: id_sucursal, nombre, ciudad
+inventario: id_producto, id_sucursal, stock
+ventas: id_venta, id_cliente, id_sucursal, fecha
+detalles: id_detalle, id_venta, id_producto, cantidad, precio_unitario, descuento, costo_unitario
+
+--- INTEGRIDAD REFERENCIAL ---
+Relacion                                          Registros Huerfanos Estado
+--------                                          --------- --------- ------
+ventas.id_cliente -> clientes.id_cliente               3000         0 OK
+ventas.id_sucursal -> sucursales.id_sucursal           3000         0 OK
+detalles.id_venta -> ventas.id_venta                   9000         0 OK
+detalles.id_producto -> productos.id_producto          9000         0 OK
+productos.id_categoria -> categorias.id_categoria       100         0 OK
+inventario.id_producto -> productos.id_producto         400         0 OK
+inventario.id_sucursal -> sucursales.id_sucursal        400         0 OK
+Clientes con ventas en Odoo: 500 | Rango de fechas de ventas: 2025-12-01 a 2026-11-30
+
+--- TRATAMIENTO DE ERRORES ---
+Prueba                      Esperado                          Obtenido               Mensaje                           Estado
+------                      --------                          --------               -------                           ------
+Entidad inexistente         HTTP 404                          HTTP 404               Entidad desconocida               OK
+limit fuera de rango (5000) HTTP 400                          HTTP 400               offset >= 0; limit entre 1 y 2000 OK
+offset negativo             HTTP 400                          HTTP 400               offset >= 0; limit entre 1 y 2000 OK
+limit no numérico           HTTP 400                          HTTP 400               offset >= 0; limit entre 1 y 2000 OK
+Sin sesión                  Sin datos (redirige a /web/login) HTTP 200 -> /web/login                                   OK
+
+RESULTADO: TODO OK

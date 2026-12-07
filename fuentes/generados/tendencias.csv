@@ -1,0 +1,51 @@
+﻿id_tendencia,id_producto,fecha,factor_tendencia,justificacion
+T001,P999,2026-09-02,-0.20,Tendencia comercial sintética
+T002,P999,2026-09-03,-0.10,Tendencia comercial sintética
+T003,P002,2026-09-04,1.50,Tendencia comercial sintética
+T004,P017,2026-09-05,1.50,Tendencia comercial sintética
+T005,P067,2026-09-06,0.15,
+T006,P085,2026-09-07,-0.20,
+T007, P087 ,2026-09-08,-0.20,Tendencia comercial sintética
+T008, P029 ,2026-09-09,0.15,Tendencia comercial sintética
+T009,P029,2026-09-10,-0.10,Tendencia comercial sintética
+T010,P053,2026-09-11,0.25,Tendencia comercial sintética
+T011,P038,2026-09-12,-0.10,Tendencia comercial sintética
+T012,P083,2026-09-13,-0.20,Tendencia comercial sintética
+T013,P013,2026-09-14,0.15,Tendencia comercial sintética
+T014,P042,2026-09-15,-0.20,Tendencia comercial sintética
+T015,P057,2026-09-16,-0.20,Tendencia comercial sintética
+T016,P055,2026-09-17,0.15,Tendencia comercial sintética
+T017,P012,2026-09-18,-0.20,Tendencia comercial sintética
+T018,P021,2026-09-19,-0.20,Tendencia comercial sintética
+T019,P060,2026-09-20,-0.20,Tendencia comercial sintética
+T020,P069,2026-09-21,0.15,Tendencia comercial sintética
+T021,P063,2026-09-22,-0.10,Tendencia comercial sintética
+T022,P085,2026-09-23,-0.20,Tendencia comercial sintética
+T023,P002,2026-09-24,0.25,Tendencia comercial sintética
+T024,P008,2026-09-25,0.15,Tendencia comercial sintética
+T025,P035,2026-09-26,-0.20,Tendencia comercial sintética
+T026,P074,2026-09-27,-0.10,Tendencia comercial sintética
+T027,P094,2026-09-28,0.25,Tendencia comercial sintética
+T028,P063,2026-09-29,-0.10,Tendencia comercial sintética
+T029,P015,2026-09-30,-0.20,Tendencia comercial sintética
+T030,P009,2026-09-01,0.25,Tendencia comercial sintética
+T031,P078,2026-09-02,-0.10,Tendencia comercial sintética
+T032,P021,2026-09-03,0.25,Tendencia comercial sintética
+T033,P029,2026-09-04,0.25,Tendencia comercial sintética
+T034,P097,2026-09-05,0.25,Tendencia comercial sintética
+T035,P058,2026-09-06,-0.10,Tendencia comercial sintética
+T036,P080,2026-09-07,0.15,Tendencia comercial sintética
+T037,P081,2026-09-08,-0.10,Tendencia comercial sintética
+T038,P066,2026-09-09,0.15,Tendencia comercial sintética
+T039,P092,2026-09-10,-0.10,Tendencia comercial sintética
+T040,P014,2026-09-11,-0.20,Tendencia comercial sintética
+T041,P072,2026-09-12,0.15,Tendencia comercial sintética
+T042,P014,2026-09-13,0.25,Tendencia comercial sintética
+T043,P076,2026-09-14,-0.10,Tendencia comercial sintética
+T044,P070,2026-09-15,-0.10,Tendencia comercial sintética
+T045,P094,2026-09-16,-0.20,Tendencia comercial sintética
+T046,P058,2026-09-17,-0.10,Tendencia comercial sintética
+T047,P018,2026-09-18,0.15,Tendencia comercial sintética
+T048,P006,2026-09-19,0.15,Tendencia comercial sintética
+T009,P029,2026-09-10,-0.10,Tendencia comercial sintética
+T010,P053,2026-09-11,0.25,Tendencia comercial sintética

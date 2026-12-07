@@ -1,0 +1,1 @@
+Ejecutar SOLO uno de los scripts SQL en una base operacional nueva. Para el supletorio original usar SQL Server. PostgreSQL es una alternativa, no una fuente adicional. No ejecutar en la base interna de Odoo. Los CSV contienen inconsistencias intencionales. Semilla fija: 3602026.
