@@ -103,8 +103,8 @@ Esta tabla se completa en cada fase.
 | 3    | Staging y KNIME                                         | Completa  |
 | 4    | Data Warehouse                                          | Completa  |
 | 5    | SSIS, calidad y carga incremental                       | Completa  |
-| 6    | Procedimientos almacenados                              | En curso  |
-| 7    | Power BI                                                | Pendiente |
+| 6    | Procedimientos almacenados                              | Completa  |
+| 7    | Power BI                                                | En curso  |
 | 8    | K-Means                                                 | Pendiente |
 | 9    | API REST                                                | Pendiente |
 | 10   | Flutter                                                 | Pendiente |

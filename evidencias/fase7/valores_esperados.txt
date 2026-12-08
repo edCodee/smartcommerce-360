@@ -1,0 +1,46 @@
+=== VALORES ESPERADOS EN POWER BI (calculados sobre el DW) - 2026-12-08 03:02:34 ===
+
+--- INDICADORES ---
+IngresosNetos      : 39246958.88
+UnidadesVendidas   : 58679
+ClientesConCompras : 500
+MargenComercial    : 11672936.93
+CantidadDeVentas   : 9650
+
+--- POR SUCURSAL ---
+Sucursal           IngresosNetos     Margen Ventas
+--------           -------------     ------ ------
+Sucursal Quito       10056882.31 2990981.22   2438
+Sucursal Riobamba    10046791.64 2991867.22   2419
+Sucursal Latacunga    9590237.29 2847978.31   2407
+Sucursal Ambato       9553047.65 2842110.19   2386
+
+--- POR CATEGORIA ---
+Categoria         IngresosNetos PorcentajeIngresos
+---------         ------------- ------------------
+Deportes             5565389.49              14.18
+Audio                5168210.19              13.17
+Oficina              4341404.98              11.06
+Hogar                4033773.46              10.28
+Electrodomésticos    3917300.69               9.98
+Computación          3893743.05               9.92
+Telefonía            3889554.35               9.91
+Moda                 3010159.62               7.67
+Gaming               2927955.84               7.46
+Accesorios           2499467.19               6.37
+
+--- POR MES ---
+Mes      IngresosNetos Unidades
+---      ------------- --------
+Dic 2025    3367560.42     5018
+Ene 2026    3580481.22     5197
+Feb 2026    3011648.47     4406
+Mar 2026    3364397.39     5127
+Abr 2026    3208183.51     4729
+May 2026    3417472.74     5197
+Jun 2026    3126236.89     4667
+Jul 2026    3394714.91     5121
+Ago 2026    3114058.40     4723
+Sep 2026    3229413.16     4966
+Oct 2026    3197611.48     4751
+Nov 2026    3235180.29     4777
