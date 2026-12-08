@@ -15,17 +15,17 @@ PostgreSQL se usa únicamente como motor interno de Odoo.
 
 ## Requisitos
 
-| Herramienta | Versión usada | Necesaria desde |
-|---|---|---|
-| Windows 10/11 con PowerShell 7 | 7.6 | Fase 0 |
-| Git | 2.52 | Fase 0 |
-| Docker Desktop | 4.78 | Fase 1 (Odoo 16) |
-| SQL Server Developer + SSMS | 2025 / 22 | Fase 2 |
-| KNIME Analytics Platform | 5.12 | Fase 3 |
-| Visual Studio + SQL Server Integration Services Projects | 2026 / 17.0 | Fase 5 |
-| Power BI Desktop | 2.160 | Fase 7 |
-| Python | 3.13 | Fase 8 |
-| Flutter | 3.47 | Fase 10 |
+| Herramienta                                              | Versión usada | Necesaria desde  |
+| -------------------------------------------------------- | ------------- | ---------------- |
+| Windows 10/11 con PowerShell 7                           | 7.6           | Fase 0           |
+| Git                                                      | 2.52          | Fase 0           |
+| Docker Desktop                                           | 4.78          | Fase 1 (Odoo 16) |
+| SQL Server Developer + SSMS                              | 2025 / 22     | Fase 2           |
+| KNIME Analytics Platform                                 | 5.12          | Fase 3           |
+| Visual Studio + SQL Server Integration Services Projects | 2026 / 17.0   | Fase 5           |
+| Power BI Desktop                                         | 2.160         | Fase 7           |
+| Python                                                   | 3.13          | Fase 8           |
+| Flutter                                                  | 3.47          | Fase 10          |
 
 ## Inicio rápido
 
@@ -57,57 +57,57 @@ Requisitos: KNIME 5.12 con la extensión *KNIME Microsoft JDBC Driver For SQL Se
 
 ## Orden de ejecución
 
-| Paso | Comando | Qué hace |
-|---|---|---|
-| 1 | pwsh scripts/00_preparar_entorno.ps1 | Crea o completa .env y verifica la integridad de fuentes/ |
-| 2 | pwsh scripts/01_odoo_levantar.ps1 | Levanta Odoo 16 en Docker, crea la base e instala el módulo |
-| 3 | Manual en Odoo | Autogenerar datos y descargar el ZIP de fuentes |
-| 4 | pwsh scripts/02_verificar_api_odoo.ps1 | Verifica autenticación, paginación, totales, claves, integridad y errores de la API |
-| 5 | pwsh scripts/03_sqlserver_operacional.ps1 | Crea SC360_Operacional y ejecuta el script generado por Odoo sin modificarlo |
-| 6 | pwsh scripts/04_perfilar_fuentes.ps1 | Perfila los CSV y verifica la correspondencia de claves entre fuentes |
-| 7 | pwsh scripts/05_staging.ps1 | Crea SC360_Staging (esquema stg) y el login de ETL con mínimo privilegio. La primera vez puede requerir PowerShell como administrador para habilitar la autenticación mixta |
-| 8 | KNIME: abrir knime/SC360_ETL.knwf y ejecutar todo (Execute all) | Extrae Odoo y los CSV, limpia, valida y carga la Staging Area |
-| 9 | pwsh scripts/06_verificar_etl_knime.ps1 | Verifica la ejecución de KNIME contra Odoo y los CSV, comprueba la reejecución y exporta los CSV procesados y rechazados |
-| 10 | pwsh scripts/07_data_warehouse.ps1 | Crea SC360_DW (dimensiones, hechos, control del ETL y Dim_Fecha) y verifica estructura, fórmulas e integridad |
-| 11 | pwsh scripts/08_integracion_dw.ps1 | Instala la integración del DW (esquema etl) que orquesta SSIS; con -Probar la simula dos veces, la verifica y deja el DW vacío |
-| 12 | pwsh scripts/09_ssis.ps1 -Ejecuciones 2 | Ejecuta el paquete SSIS con dtexec (carga inicial e incremental) y verifica el DW contra las fuentes; -Generar recrea el paquete |
+| Paso | Comando                                                         | Qué hace                                                                                                                                                                    |
+| ---- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | pwsh scripts/00_preparar_entorno.ps1                            | Crea o completa .env y verifica la integridad de fuentes/                                                                                                                   |
+| 2    | pwsh scripts/01_odoo_levantar.ps1                               | Levanta Odoo 16 en Docker, crea la base e instala el módulo                                                                                                                 |
+| 3    | Manual en Odoo                                                  | Autogenerar datos y descargar el ZIP de fuentes                                                                                                                             |
+| 4    | pwsh scripts/02_verificar_api_odoo.ps1                          | Verifica autenticación, paginación, totales, claves, integridad y errores de la API                                                                                         |
+| 5    | pwsh scripts/03_sqlserver_operacional.ps1                       | Crea SC360_Operacional y ejecuta el script generado por Odoo sin modificarlo                                                                                                |
+| 6    | pwsh scripts/04_perfilar_fuentes.ps1                            | Perfila los CSV y verifica la correspondencia de claves entre fuentes                                                                                                       |
+| 7    | pwsh scripts/05_staging.ps1                                     | Crea SC360_Staging (esquema stg) y el login de ETL con mínimo privilegio. La primera vez puede requerir PowerShell como administrador para habilitar la autenticación mixta |
+| 8    | KNIME: abrir knime/SC360_ETL.knwf y ejecutar todo (Execute all) | Extrae Odoo y los CSV, limpia, valida y carga la Staging Area                                                                                                               |
+| 9    | pwsh scripts/06_verificar_etl_knime.ps1                         | Verifica la ejecución de KNIME contra Odoo y los CSV, comprueba la reejecución y exporta los CSV procesados y rechazados                                                    |
+| 10   | pwsh scripts/07_data_warehouse.ps1                              | Crea SC360_DW (dimensiones, hechos, control del ETL y Dim_Fecha) y verifica estructura, fórmulas e integridad                                                               |
+| 11   | pwsh scripts/08_integracion_dw.ps1                              | Instala la integración del DW (esquema etl) que orquesta SSIS; con -Probar la simula dos veces, la verifica y deja el DW vacío                                              |
+| 12   | pwsh scripts/09_ssis.ps1 -Ejecuciones 2                         | Ejecuta el paquete SSIS con dtexec (carga inicial e incremental) y verifica el DW contra las fuentes; -Generar recrea el paquete                                            |
 
 Esta tabla se completa en cada fase.
 
 ## Estructura
 
-| Carpeta | Contenido |
-|---|---|
-| docs/ | Documentación por fase y guía de replicación desde cero |
-| fuentes/ | Originales intactos: módulo Odoo y archivos generados (solo lectura) |
-| odoo/ | docker-compose de Odoo 16 |
-| sql/ | Scripts: operacional, staging, dw, procedimientos |
-| knime/ | Workflows KNIME exportados |
-| ssis/ | Proyecto SSIS |
-| datos/ | CSV procesados y registros rechazados |
-| powerbi/ | Dashboard .pbix |
-| ml/ | Segmentación K-Means en Python |
-| api/ | API REST |
-| app/ | Aplicación Flutter |
-| scripts/ | Utilidades PowerShell 7 |
-| evidencias/ | Evidencias por fase |
+| Carpeta     | Contenido                                                            |
+| ----------- | -------------------------------------------------------------------- |
+| docs/       | Documentación por fase y guía de replicación desde cero              |
+| fuentes/    | Originales intactos: módulo Odoo y archivos generados (solo lectura) |
+| odoo/       | docker-compose de Odoo 16                                            |
+| sql/        | Scripts: operacional, staging, dw, procedimientos                    |
+| knime/      | Workflows KNIME exportados                                           |
+| ssis/       | Proyecto SSIS                                                        |
+| datos/      | CSV procesados y registros rechazados                                |
+| powerbi/    | Dashboard .pbix                                                      |
+| ml/         | Segmentación K-Means en Python                                       |
+| api/        | API REST                                                             |
+| app/        | Aplicación Flutter                                                   |
+| scripts/    | Utilidades PowerShell 7                                              |
+| evidencias/ | Evidencias por fase                                                  |
 
 ## Estado de fases
 
-| Fase | Contenido | Estado |
-|---|---|---|
-| 0 | Entorno y organización | Completa |
-| 1 | Odoo 16, módulo y servicios | Completa |
-| 2 | SQL Server operacional, CSV y correspondencia de claves | Completa |
-| 3 | Staging y KNIME | Completa |
-| 4 | Data Warehouse | Completa |
-| 5 | SSIS, calidad y carga incremental | En curso |
-| 6 | Procedimientos almacenados | Pendiente |
-| 7 | Power BI | Pendiente |
-| 8 | K-Means | Pendiente |
-| 9 | API REST | Pendiente |
-| 10 | Flutter | Pendiente |
-| 11 | Documentación final y versión base | Pendiente |
+| Fase | Contenido                                               | Estado    |
+| ---- | ------------------------------------------------------- | --------- |
+| 0    | Entorno y organización                                  | Completa  |
+| 1    | Odoo 16, módulo y servicios                             | Completa  |
+| 2    | SQL Server operacional, CSV y correspondencia de claves | Completa  |
+| 3    | Staging y KNIME                                         | Completa  |
+| 4    | Data Warehouse                                          | Completa  |
+| 5    | SSIS, calidad y carga incremental                       | Completa  |
+| 6    | Procedimientos almacenados                              | En curso  |
+| 7    | Power BI                                                | Pendiente |
+| 8    | K-Means                                                 | Pendiente |
+| 9    | API REST                                                | Pendiente |
+| 10   | Flutter                                                 | Pendiente |
+| 11   | Documentación final y versión base                      | Pendiente |
 
 ## Notas
 
