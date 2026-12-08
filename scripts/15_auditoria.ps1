@@ -14,7 +14,7 @@ $cfg   = Get-Sc360Config
 $evDir = Join-Path $raiz 'evidencias\fase11'
 New-Item -ItemType Directory -Path $evDir -Force | Out-Null
 $controles = [System.Collections.Generic.List[object]]::new()
-function R([string]$grupo, [string]$control, $esperado, $obtenido, [string]$estado = '') {
+function Agregar([string]$grupo, [string]$control, $esperado, $obtenido, [string]$estado = '') {
     if (-not $estado) { $estado = if ("$esperado" -eq "$obtenido") { 'OK' } else { 'FALLA' } }
     $controles.Add([pscustomobject]@{ Grupo = $grupo; Control = $control; Esperado = "$esperado"; Obtenido = "$obtenido"; Estado = $estado })
 }
@@ -70,14 +70,14 @@ try {
         ,@('datos/procesados/tendencias_procesado.csv', 44)
         ,@('datos/rechazados/rechazos.csv', 254)
         ,@('datos/rechazados/duplicados.csv', 102)
-    )) { R 'Datos' "Filas de $($csv[0])" $csv[1] (Filas $csv[0]) }
+    )) { Agregar 'Datos' "Filas de $($csv[0])" $csv[1] (Filas $csv[0]) }
     try {
         $h = (& (Join-Path $PSScriptRoot 'hash_fuentes.ps1') -Verificar 2>&1 | Out-String)
-        R 'Datos' 'Fuentes originales intactas (SHA256)' 'SI' $(if ($h -match 'intactos') { 'SI' } else { 'NO' })
-    } catch { R 'Datos' 'Fuentes originales intactas (SHA256)' 'SI' "NO ($($_.Exception.Message))" }
+        Agregar 'Datos' 'Fuentes originales intactas (SHA256)' 'SI' $(if ($h -match 'intactos') { 'SI' } else { 'NO' })
+    } catch { Agregar 'Datos' 'Fuentes originales intactas (SHA256)' 'SI' "NO ($($_.Exception.Message))" }
 
     # 3. Seguridad
-    R 'Seguridad' '.env publicado en git' 'NO' $(if ($rastreados -contains '.env') { 'SI' } else { 'NO' })
+    Agregar 'Seguridad' '.env publicado en git' 'NO' $(if ($rastreados -contains '.env') { 'SI' } else { 'NO' })
     $secretos = @($cfg.Keys | Where-Object { $_ -like '*PASSWORD*' -and $cfg[$_] } | ForEach-Object { $cfg[$_] })
     $commits = @(git rev-list --all)
     $enHead = 0; $enHist = 0
@@ -85,8 +85,8 @@ try {
         $enHead += @(git grep -F -l -e $s HEAD 2>$null).Count
         $enHist += @(git grep -F -l -e $s @commits 2>$null).Count
     }
-    R 'Seguridad' "Contraseñas del .env ($($secretos.Count)) en la versión actual" 0 $enHead
-    R 'Seguridad' "Contraseñas del .env en todo el historial ($($commits.Count) commits)" 0 $enHist
+    Agregar 'Seguridad' "Contraseñas del .env ($($secretos.Count)) en la versión actual" 0 $enHead
+    Agregar 'Seguridad' "Contraseñas del .env en todo el historial ($($commits.Count) commits)" 0 $enHist
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $enZip = 0; $zips = @($rastreados | Where-Object { $_ -like '*.knwf' -or $_ -like '*.pbix' })
     foreach ($z in $zips) {
@@ -100,46 +100,46 @@ try {
             }
         } finally { $zip.Dispose() }
     }
-    R 'Seguridad' "Contraseñas dentro de archivos comprimidos ($($zips.Count): .knwf y .pbix)" 0 $enZip
+    Agregar 'Seguridad' "Contraseñas dentro de archivos comprimidos ($($zips.Count): .knwf y .pbix)" 0 $enZip
     if (Get-Command gitleaks -ErrorAction SilentlyContinue) {
         & gitleaks git $raiz --no-banner --redact 2>&1 | Out-Null
-        R 'Seguridad' 'Gitleaks sobre todo el historial de git (código de salida)' 0 $LASTEXITCODE
-    } else { R 'Seguridad' 'Gitleaks sobre todo el historial de git' 'instalado' 'no instalado' 'INFO' }
+        Agregar 'Seguridad' 'Gitleaks sobre todo el historial de git (código de salida)' 0 $LASTEXITCODE
+    } else { Agregar 'Seguridad' 'Gitleaks sobre todo el historial de git' 'instalado' 'no instalado' 'INFO' }
 
     # 4. Higiene del repositorio
     $prohibidos = Coinciden @('*.venv/*', '*__pycache__*', 'ssis/*/bin/*', 'ssis/*/obj/*', 'app/build/*', 'app/.dart_tool/*', 'knime/workspace/*', '*cache.abf', '*localSettings.json', '*.user', '*.suo')
-    R 'Higiene' 'Artefactos generados publicados (.venv, bin, obj, build, caché, archivos de usuario)' 0 $prohibidos.Count
+    Agregar 'Higiene' 'Artefactos generados publicados (.venv, bin, obj, build, caché, archivos de usuario)' 0 $prohibidos.Count
     $tam = @($rastreados | ForEach-Object {
         $p = Join-Path $raiz $_
         if (Test-Path -LiteralPath $p -PathType Leaf) { [pscustomobject]@{ Archivo = $_; MB = [math]::Round((Get-Item -LiteralPath $p).Length / 1MB, 2) } }
     } | Sort-Object MB -Descending)
-    R 'Higiene' 'Archivos mayores a 50 MB' 0 @($tam | Where-Object MB -gt 50).Count
-    R 'Higiene' 'Archivos publicados / tamaño total' 'INFO' "$($rastreados.Count) archivos / $([math]::Round(($tam | Measure-Object MB -Sum).Sum, 1)) MB" 'INFO'
+    Agregar 'Higiene' 'Archivos mayores a 50 MB' 0 @($tam | Where-Object MB -gt 50).Count
+    Agregar 'Higiene' 'Archivos publicados / tamaño total' 'INFO' "$($rastreados.Count) archivos / $([math]::Round(($tam | Measure-Object MB -Sum).Sum, 1)) MB" 'INFO'
 
     # 5. Documentación, evidencias y README
     $sinMarcar = @(Get-ChildItem -LiteralPath (Join-Path $raiz 'docs') -Filter '*.md' | Select-String -Pattern '^\s*- \[ \]')
-    R 'Documentación' 'Criterios de cierre sin marcar en docs/' 0 $sinMarcar.Count
+    Agregar 'Documentación' 'Criterios de cierre sin marcar en docs/' 0 $sinMarcar.Count
     $sinEv = @(0..10 | Where-Object { $n = $_; -not ($rastreados | Where-Object { $_ -like "evidencias/fase$n/*" } | Select-Object -First 1) })
-    R 'Documentación' 'Fases 0 a 10 con evidencia publicada' 'todas' $(if ($sinEv.Count) { "faltan: $($sinEv -join ', ')" } else { 'todas' })
+    Agregar 'Documentación' 'Fases 0 a 10 con evidencia publicada' 'todas' $(if ($sinEv.Count) { "faltan: $($sinEv -join ', ')" } else { 'todas' })
     $readme = Get-Content -LiteralPath (Join-Path $raiz 'README.md') -Raw
     $scriptsNum = @($rastreados | Where-Object { $_ -match '^scripts/\d{2}_.+\.ps1$' -and $_ -notmatch '/15_auditoria' } | ForEach-Object { ($_ -split '/')[-1] })
     $noRef = @($scriptsNum | Where-Object { $readme -notmatch [regex]::Escape($_) })
-    R 'README' "Scripts numerados citados ($($scriptsNum.Count))" 'todos' $(if ($noRef.Count) { "sin citar: $($noRef -join ', ')" } else { 'todos' }) $(if ($noRef.Count) { 'PENDIENTE' } else { 'OK' })
+    Agregar 'README' "Scripts numerados citados ($($scriptsNum.Count))" 'todos' $(if ($noRef.Count) { "sin citar: $($noRef -join ', ')" } else { 'todos' }) $(if ($noRef.Count) { 'PENDIENTE' } else { 'OK' })
     $docsNum = @($rastreados | Where-Object { $_ -match '^docs/\d{2}_.+\.md$' } | ForEach-Object { ($_ -split '/')[-1] })
     $noRefD = @($docsNum | Where-Object { $readme -notmatch [regex]::Escape($_) })
-    R 'README' "Documentos de fase citados ($($docsNum.Count))" 'todos' $(if ($noRefD.Count) { "sin citar: $($noRefD -join ', ')" } else { 'todos' }) $(if ($noRefD.Count) { 'PENDIENTE' } else { 'OK' })
+    Agregar 'README' "Documentos de fase citados ($($docsNum.Count))" 'todos' $(if ($noRefD.Count) { "sin citar: $($noRefD -join ', ')" } else { 'todos' }) $(if ($noRefD.Count) { 'PENDIENTE' } else { 'OK' })
 
     # 6. Git y GitHub
-    R 'Git' 'Árbol de trabajo limpio al iniciar la auditoría' 0 $estadoInicial.Count
+    Agregar 'Git' 'Árbol de trabajo limpio al iniciar la auditoría' 0 $estadoInicial.Count
     $ab = ((git rev-list --left-right --count 'origin/main...HEAD' 2>$null) -split '\s+')
-    R 'Git' 'Rama main sincronizada con GitHub (atrás/adelante)' '0/0' "$($ab[0])/$($ab[1])"
-    R 'Git' 'Tag v1.0-base' 'existe' $(if (git tag -l 'v1.0-base') { 'existe' } else { 'no existe' }) $(if (git tag -l 'v1.0-base') { 'OK' } else { 'PENDIENTE' })
+    Agregar 'Git' 'Rama main sincronizada con GitHub (atrás/adelante)' '0/0' "$($ab[0])/$($ab[1])"
+    Agregar 'Git' 'Tag v1.0-base' 'existe' $(if (git tag -l 'v1.0-base') { 'existe' } else { 'no existe' }) $(if (git tag -l 'v1.0-base') { 'OK' } else { 'PENDIENTE' })
     if (Get-Command gh -ErrorAction SilentlyContinue) {
         $repo = ((git remote get-url origin) -replace '^https://github\.com/', '' -replace '\.git$', '')
         $vis = (gh repo view $repo --json visibility -q .visibility 2>$null)
-        R 'GitHub' "Visibilidad de $repo" 'PUBLIC' $vis
+        Agregar 'GitHub' "Visibilidad de $repo" 'PUBLIC' $vis
         $iss = @(gh issue list --repo $repo --state all --limit 50 --json number,title,state 2>$null | ConvertFrom-Json | Where-Object title -like 'Fase *')
-        R 'GitHub' 'Issues de fase (abiertos / cerrados)' 'INFO' "$(@($iss | Where-Object state -eq 'OPEN').Count) abiertos / $(@($iss | Where-Object state -eq 'CLOSED').Count) cerrados" 'INFO'
+        Agregar 'GitHub' 'Issues de fase (abiertos / cerrados)' 'INFO' "$(@($iss | Where-Object state -eq 'OPEN').Count) abiertos / $(@($iss | Where-Object state -eq 'CLOSED').Count) cerrados" 'INFO'
     }
 } finally { Pop-Location }
 
