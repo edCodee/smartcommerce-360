@@ -1,0 +1,255 @@
+﻿fuente,clave_negocio,motivo,datos_originales
+tendencias.csv,T001,Producto inexistente en Odoo,T001|P999|2026-09-02|-0.20|Tendencia comercial sintética
+tendencias.csv,T002,Producto inexistente en Odoo,T002|P999|2026-09-03|-0.10|Tendencia comercial sintética
+tendencias.csv,T003,Factor de tendencia fuera del rango -1 a 1,T003|P002|2026-09-04|1.50|Tendencia comercial sintética
+tendencias.csv,T004,Factor de tendencia fuera del rango -1 a 1,T004|P017|2026-09-05|1.50|Tendencia comercial sintética
+ventas_historicas.csv,HD0000001,Fecha inexistente o con formato inválido,HV000001|C0001|S02|2026-02-31|HD0000001|P028|5|1318.21|0.10|856.84
+ventas_historicas.csv,HD0000002,Fecha inexistente o con formato inválido,HV000002|C0002|S01|2026-02-31|HD0000002|P030|1|647.33|0.00|420.76
+ventas_historicas.csv,HD0000003,Fecha inexistente o con formato inválido,HV000003|C0003|S04|2026-02-31|HD0000003|P095|2|542.66|0.15|352.73
+ventas_historicas.csv,HD0000004,Fecha inexistente o con formato inválido,HV000004|C0004|S01|2026-02-31|HD0000004|P043|1|613.20|0.15|398.58
+ventas_historicas.csv,HD0000005,Fecha inexistente o con formato inválido,HV000005|C0005|S04|2026-02-31|HD0000005|P098|5|1030.12|0.15|669.58
+ventas_historicas.csv,HD0000006,Fecha inexistente o con formato inválido,HV000006|C0006|S01|2026-02-31|HD0000006|P092|1|355.32|0.15|230.96
+ventas_historicas.csv,HD0000007,Fecha inexistente o con formato inválido,HV000007|C0007|S01|2026-02-31|HD0000007|P072|2|1023.00|0.05|664.95
+ventas_historicas.csv,HD0000008,Fecha inexistente o con formato inválido,HV000008|C0008|S01|2026-02-31|HD0000008|P087|4|414.43|0.00|269.38
+ventas_historicas.csv,HD0000009,Fecha inexistente o con formato inválido,HV000009|C0009|S04|2026-02-31|HD0000009|P085|3|568.89|0.15|369.78
+ventas_historicas.csv,HD0000010,Fecha inexistente o con formato inválido,HV000010|C0010|S02|2026-02-31|HD0000010|P002|5|24.92|0.05|16.20
+ventas_historicas.csv,HD0000011,Fecha inexistente o con formato inválido,HV000011|C0011|S01|2026-02-31|HD0000011|P087|3|414.43|0.05|269.38
+ventas_historicas.csv,HD0000012,Fecha inexistente o con formato inválido,HV000012|C0012|S04|2026-02-31|HD0000012|P066|5|1443.34|0.00|938.17
+ventas_historicas.csv,HD0000013,Fecha inexistente o con formato inválido,HV000013|C0013|S01|2026-02-31|HD0000013|P022|1|120.77|0.10|78.50
+ventas_historicas.csv,HD0000014,Fecha inexistente o con formato inválido,HV000014|C0014|S01|2026-02-31|HD0000014|P088|2|101.74|0.00|66.13
+ventas_historicas.csv,HD0000015,Fecha inexistente o con formato inválido,HV000015|C0015|S01|2026-02-31|HD0000015|P012|2|1118.24|0.15|726.86
+ventas_historicas.csv,HD0000016,Fecha inexistente o con formato inválido,HV000016|C0016|S02|2026-02-31|HD0000016|P045|1|1239.69|0.00|805.80
+ventas_historicas.csv,HD0000017,Fecha inexistente o con formato inválido,HV000017|C0017|S01|2026-02-31|HD0000017|P042|2|265.58|0.15|172.63
+ventas_historicas.csv,HD0000018,Fecha inexistente o con formato inválido,HV000018|C0018|S02|2026-02-31|HD0000018|P003|2|762.81|0.15|495.83
+ventas_historicas.csv,HD0000019,Fecha inexistente o con formato inválido,HV000019|C0019|S03|2026-02-31|HD0000019|P059|1|1108.50|0.15|720.53
+ventas_historicas.csv,HD0000020,Fecha inexistente o con formato inválido,HV000020|C0020|S03|2026-02-31|HD0000020|P043|2|613.20|0.05|398.58
+ventas_historicas.csv,HD0000021,Fecha inexistente o con formato inválido,HV000021|C0021|S04|2026-02-31|HD0000021|P097|3|680.99|0.10|442.64
+ventas_historicas.csv,HD0000022,Fecha inexistente o con formato inválido,HV000022|C0022|S02|2026-02-31|HD0000022|P042|2|265.58|0.15|172.63
+ventas_historicas.csv,HD0000023,Fecha inexistente o con formato inválido,HV000023|C0023|S02|2026-02-31|HD0000023|P025|4|815.44|0.15|530.04
+ventas_historicas.csv,HD0000024,Fecha inexistente o con formato inválido,HV000024|C0024|S04|2026-02-31|HD0000024|P033|1|424.27|0.00|275.78
+ventas_historicas.csv,HD0000025,Fecha inexistente o con formato inválido,HV000025|C0025|S03|2026-02-31|HD0000025|P031|4|831.11|0.05|540.22
+ventas_historicas.csv,HD0000026,Fecha inexistente o con formato inválido,HV000026|C0026|S04|2026-02-31|HD0000026|P048|3|626.77|0.10|407.40
+ventas_historicas.csv,HD0000027,Fecha inexistente o con formato inválido,HV000027|C0027|S01|2026-02-31|HD0000027|P034|4|1071.45|0.00|696.44
+ventas_historicas.csv,HD0000028,Fecha inexistente o con formato inválido,HV000028|C0028|S01|2026-02-31|HD0000028|P035|1|1459.27|0.00|948.53
+ventas_historicas.csv,HD0000029,Fecha inexistente o con formato inválido,HV000029|C0029|S02|2026-02-31|HD0000029|P052|4|997.94|0.10|648.66
+ventas_historicas.csv,HD0000030,Fecha inexistente o con formato inválido,HV000030|C0030|S02|2026-02-31|HD0000030|P038|4|506.64|0.15|329.32
+ventas_historicas.csv,HD0000031,Fecha inexistente o con formato inválido,HV000031|C0031|S03|2026-02-31|HD0000031|P048|2|626.77|0.05|407.40
+ventas_historicas.csv,HD0000032,Fecha inexistente o con formato inválido,HV000032|C0032|S03|2026-02-31|HD0000032|P089|5|474.77|0.10|308.60
+ventas_historicas.csv,HD0000033,Fecha inexistente o con formato inválido,HV000033|C0033|S01|2026-02-31|HD0000033|P016|2|181.89|0.15|118.23
+ventas_historicas.csv,HD0000034,Fecha inexistente o con formato inválido,HV000034|C0034|S01|2026-02-31|HD0000034|P025|1|815.44|0.10|530.04
+ventas_historicas.csv,HD0000035,Fecha inexistente o con formato inválido,HV000035|C0035|S02|2026-02-31|HD0000035|P071|5|875.73|0.15|569.22
+ventas_historicas.csv,HD0000036,Fecha inexistente o con formato inválido,HV000036|C0036|S01|2026-02-31|HD0000036|P027|1|246.89|0.00|160.48
+ventas_historicas.csv,HD0000037,Fecha inexistente o con formato inválido,HV000037|C0037|S04|2026-02-31|HD0000037|P086|4|176.24|0.10|114.56
+ventas_historicas.csv,HD0000038,Fecha inexistente o con formato inválido,HV000038|C0038|S03|2026-02-31|HD0000038|P041|2|1369.08|0.10|889.90
+ventas_historicas.csv,HD0000039,Fecha inexistente o con formato inválido,HV000039|C0039|S04|2026-02-31|HD0000039|P061|2|401.94|0.05|261.26
+ventas_historicas.csv,HD0000040,Fecha inexistente o con formato inválido,HV000040|C0040|S02|2026-02-31|HD0000040|P068|2|69.80|0.10|45.37
+ventas_historicas.csv,HD0000041,Fecha inexistente o con formato inválido,HV000041|C0041|S01|2026-02-31|HD0000041|P091|1|1305.70|0.00|848.71
+ventas_historicas.csv,HD0000042,Fecha inexistente o con formato inválido,HV000042|C0042|S03|2026-02-31|HD0000042|P082|5|1029.05|0.10|668.88
+ventas_historicas.csv,HD0000043,Fecha inexistente o con formato inválido,HV000043|C0043|S01|2026-02-31|HD0000043|P076|3|919.95|0.05|597.97
+ventas_historicas.csv,HD0000044,Fecha inexistente o con formato inválido,HV000044|C0044|S02|2026-02-31|HD0000044|P037|3|124.73|0.05|81.07
+ventas_historicas.csv,HD0000045,Fecha inexistente o con formato inválido,HV000045|C0045|S04|2026-02-31|HD0000045|P073|1|314.94|0.05|204.71
+ventas_historicas.csv,HD0000046,Fecha inexistente o con formato inválido,HV000046|C0046|S01|2026-02-31|HD0000046|P002|1|24.92|0.00|16.20
+ventas_historicas.csv,HD0000047,Fecha inexistente o con formato inválido,HV000047|C0047|S01|2026-02-31|HD0000047|P038|3|506.64|0.10|329.32
+ventas_historicas.csv,HD0000048,Fecha inexistente o con formato inválido,HV000048|C0048|S01|2026-02-31|HD0000048|P016|2|181.89|0.00|118.23
+ventas_historicas.csv,HD0000049,Fecha inexistente o con formato inválido,HV000049|C0049|S03|2026-02-31|HD0000049|P046|4|1280.32|0.00|832.21
+ventas_historicas.csv,HD0000050,Fecha inexistente o con formato inválido,HV000050|C0050|S04|2026-02-31|HD0000050|P038|5|506.64|0.15|329.32
+ventas_historicas.csv,HD0000051,Fecha inexistente o con formato inválido,HV000051|C0051|S03|2026-02-31|HD0000051|P014|5|309.37|0.10|201.09
+ventas_historicas.csv,HD0000052,Fecha inexistente o con formato inválido,HV000052|C0052|S01|2026-02-31|HD0000052|P093|2|324.90|0.15|211.19
+ventas_historicas.csv,HD0000053,Fecha inexistente o con formato inválido,HV000053|C0053|S02|2026-02-31|HD0000053|P071|1|875.73|0.00|569.22
+ventas_historicas.csv,HD0000054,Fecha inexistente o con formato inválido,HV000054|C0054|S03|2026-02-31|HD0000054|P094|4|41.90|0.00|27.24
+ventas_historicas.csv,HD0000055,Fecha inexistente o con formato inválido,HV000055|C0055|S02|2026-02-31|HD0000055|P022|1|120.77|0.05|78.50
+ventas_historicas.csv,HD0000056,Fecha inexistente o con formato inválido,HV000056|C0056|S02|2026-02-31|HD0000056|P030|3|647.33|0.15|420.76
+ventas_historicas.csv,HD0000057,Fecha inexistente o con formato inválido,HV000057|C0057|S03|2026-02-31|HD0000057|P098|3|1030.12|0.00|669.58
+ventas_historicas.csv,HD0000058,Fecha inexistente o con formato inválido,HV000058|C0058|S02|2026-02-31|HD0000058|P065|4|967.86|0.00|629.11
+ventas_historicas.csv,HD0000059,Fecha inexistente o con formato inválido,HV000059|C0059|S01|2026-02-31|HD0000059|P006|2|609.20|0.05|395.98
+ventas_historicas.csv,HD0000060,Fecha inexistente o con formato inválido,HV000060|C0060|S02|2026-02-31|HD0000060|P014|3|309.37|0.00|201.09
+ventas_historicas.csv,HD0000061,Fecha inexistente o con formato inválido,HV000061|C0061|S04|2026-02-31|HD0000061|P057|1|331.66|0.10|215.58
+ventas_historicas.csv,HD0000062,Fecha inexistente o con formato inválido,HV000062|C0062|S04|2026-02-31|HD0000062|P079|1|286.34|0.00|186.12
+ventas_historicas.csv,HD0000063,Fecha inexistente o con formato inválido,HV000063|C0063|S04|2026-02-31|HD0000063|P053|2|351.45|0.00|228.44
+ventas_historicas.csv,HD0000064,Fecha inexistente o con formato inválido,HV000064|C0064|S01|2026-02-31|HD0000064|P033|1|424.27|0.00|275.78
+ventas_historicas.csv,HD0000065,Fecha inexistente o con formato inválido,HV000065|C0065|S02|2026-02-31|HD0000065|P003|5|762.81|0.00|495.83
+ventas_historicas.csv,HD0000066,Fecha inexistente o con formato inválido,HV000066|C0066|S03|2026-02-31|HD0000066|P057|5|331.66|0.10|215.58
+ventas_historicas.csv,HD0000067,Fecha inexistente o con formato inválido,HV000067|C0067|S04|2026-02-31|HD0000067|P087|2|414.43|0.00|269.38
+ventas_historicas.csv,HD0000068,Fecha inexistente o con formato inválido,HV000068|C0068|S04|2026-02-31|HD0000068|P093|1|324.90|0.05|211.19
+ventas_historicas.csv,HD0000069,Fecha inexistente o con formato inválido,HV000069|C0069|S03|2026-02-31|HD0000069|P052|3|997.94|0.05|648.66
+ventas_historicas.csv,HD0000070,Fecha inexistente o con formato inválido,HV000070|C0070|S01|2026-02-31|HD0000070|P056|1|119.65|0.00|77.77
+ventas_historicas.csv,HD0000071,Fecha inexistente o con formato inválido,HV000071|C0071|S04|2026-02-31|HD0000071|P085|1|568.89|0.00|369.78
+ventas_historicas.csv,HD0000072,Fecha inexistente o con formato inválido,HV000072|C0072|S04|2026-02-31|HD0000072|P050|3|1186.32|0.15|771.11
+ventas_historicas.csv,HD0000073,Fecha inexistente o con formato inválido,HV000073|C0073|S03|2026-02-31|HD0000073|P016|1|181.89|0.00|118.23
+ventas_historicas.csv,HD0000074,Fecha inexistente o con formato inválido,HV000074|C0074|S02|2026-02-31|HD0000074|P031|2|831.11|0.15|540.22
+ventas_historicas.csv,HD0000075,Fecha inexistente o con formato inválido,HV000075|C0075|S01|2026-02-31|HD0000075|P056|1|119.65|0.00|77.77
+ventas_historicas.csv,HD0000076,Cantidad no entera o no positiva,HV000076|C0076|S01|2026-11-15|HD0000076|P079|-2|286.34|0.15|186.12
+ventas_historicas.csv,HD0000077,Cantidad no entera o no positiva,HV000077|C0077|S04|2026-03-29|HD0000077|P001|-2|713.45|0.00|463.74
+ventas_historicas.csv,HD0000078,Cantidad no entera o no positiva,HV000078|C0078|S02|2026-08-23|HD0000078|P096|-2|13.61|0.05|8.85
+ventas_historicas.csv,HD0000079,Cantidad no entera o no positiva,HV000079|C0079|S03|2026-02-23|HD0000079|P085|-2|568.89|0.05|369.78
+ventas_historicas.csv,HD0000080,Cantidad no entera o no positiva,HV000080|C0080|S02|2026-11-01|HD0000080|P039|-2|1189.25|0.15|773.01
+ventas_historicas.csv,HD0000081,Cantidad no entera o no positiva,HV000081|C0081|S01|2026-11-17|HD0000081|P025|-2|815.44|0.10|530.04
+ventas_historicas.csv,HD0000082,Cantidad no entera o no positiva,HV000082|C0082|S02|2026-01-07|HD0000082|P024|-2|1456.29|0.15|946.59
+ventas_historicas.csv,HD0000083,Cantidad no entera o no positiva,HV000083|C0083|S01|2026-08-26|HD0000083|P021|-2|1411.61|0.00|917.55
+ventas_historicas.csv,HD0000084,Cantidad no entera o no positiva,HV000084|C0084|S01|2026-08-14|HD0000084|P093|-2|324.90|0.15|211.19
+ventas_historicas.csv,HD0000085,Cantidad no entera o no positiva,HV000085|C0085|S04|2026-11-14|HD0000085|P077|-2|460.66|0.00|299.43
+ventas_historicas.csv,HD0000086,Cantidad no entera o no positiva,HV000086|C0086|S03|2026-08-26|HD0000086|P039|-2|1189.25|0.15|773.01
+ventas_historicas.csv,HD0000087,Cantidad no entera o no positiva,HV000087|C0087|S03|2026-05-20|HD0000087|P010|-2|739.78|0.15|480.86
+ventas_historicas.csv,HD0000088,Cantidad no entera o no positiva,HV000088|C0088|S01|2026-10-05|HD0000088|P011|-2|220.92|0.10|143.60
+ventas_historicas.csv,HD0000089,Cantidad no entera o no positiva,HV000089|C0089|S02|2026-04-22|HD0000089|P017|-2|1023.44|0.05|665.24
+ventas_historicas.csv,HD0000090,Cantidad no entera o no positiva,HV000090|C0090|S03|2026-04-29|HD0000090|P028|-2|1318.21|0.15|856.84
+ventas_historicas.csv,HD0000091,Cantidad no entera o no positiva,HV000091|C0091|S04|2026-02-20|HD0000091|P077|-2|460.66|0.05|299.43
+ventas_historicas.csv,HD0000092,Cantidad no entera o no positiva,HV000092|C0092|S01|2026-07-09|HD0000092|P047|-2|1256.70|0.15|816.86
+ventas_historicas.csv,HD0000093,Cantidad no entera o no positiva,HV000093|C0093|S01|2026-06-22|HD0000093|P095|-2|542.66|0.10|352.73
+ventas_historicas.csv,HD0000094,Cantidad no entera o no positiva,HV000094|C0094|S03|2026-08-08|HD0000094|P086|-2|176.24|0.05|114.56
+ventas_historicas.csv,HD0000095,Cantidad no entera o no positiva,HV000095|C0095|S03|2026-03-17|HD0000095|P075|-2|1121.66|0.05|729.08
+ventas_historicas.csv,HD0000096,Cantidad no entera o no positiva,HV000096|C0096|S02|2026-09-02|HD0000096|P031|-2|831.11|0.00|540.22
+ventas_historicas.csv,HD0000097,Cantidad no entera o no positiva,HV000097|C0097|S02|2026-05-12|HD0000097|P068|-2|69.80|0.15|45.37
+ventas_historicas.csv,HD0000098,Cantidad no entera o no positiva,HV000098|C0098|S02|2026-10-13|HD0000098|P072|-2|1023.00|0.05|664.95
+ventas_historicas.csv,HD0000099,Cantidad no entera o no positiva,HV000099|C0099|S01|2026-09-16|HD0000099|P070|-2|1094.44|0.15|711.39
+ventas_historicas.csv,HD0000100,Cantidad no entera o no positiva,HV000100|C0100|S03|2026-09-11|HD0000100|P088|-2|101.74|0.05|66.13
+ventas_historicas.csv,HD0000101,Cantidad no entera o no positiva,HV000101|C0101|S01|2026-10-05|HD0000101|P077|-2|460.66|0.05|299.43
+ventas_historicas.csv,HD0000102,Cantidad no entera o no positiva,HV000102|C0102|S03|2026-07-22|HD0000102|P093|-2|324.90|0.00|211.19
+ventas_historicas.csv,HD0000103,Cantidad no entera o no positiva,HV000103|C0103|S02|2026-05-26|HD0000103|P038|-2|506.64|0.10|329.32
+ventas_historicas.csv,HD0000104,Cantidad no entera o no positiva,HV000104|C0104|S02|2025-12-09|HD0000104|P015|-2|485.76|0.05|315.74
+ventas_historicas.csv,HD0000105,Cantidad no entera o no positiva,HV000105|C0105|S04|2026-08-15|HD0000105|P055|-2|1343.34|0.00|873.17
+ventas_historicas.csv,HD0000106,Cantidad no entera o no positiva,HV000106|C0106|S02|2026-07-25|HD0000106|P021|-2|1411.61|0.05|917.55
+ventas_historicas.csv,HD0000107,Cantidad no entera o no positiva,HV000107|C0107|S03|2026-05-19|HD0000107|P012|-2|1118.24|0.10|726.86
+ventas_historicas.csv,HD0000108,Cantidad no entera o no positiva,HV000108|C0108|S02|2025-12-24|HD0000108|P062|-2|96.15|0.00|62.50
+ventas_historicas.csv,HD0000109,Cantidad no entera o no positiva,HV000109|C0109|S01|2026-05-30|HD0000109|P098|-2|1030.12|0.15|669.58
+ventas_historicas.csv,HD0000110,Cantidad no entera o no positiva,HV000110|C0110|S04|2026-05-22|HD0000110|P024|-2|1456.29|0.15|946.59
+ventas_historicas.csv,HD0000111,Cantidad no entera o no positiva,HV000111|C0111|S01|2026-09-29|HD0000111|P033|-2|424.27|0.05|275.78
+ventas_historicas.csv,HD0000112,Cantidad no entera o no positiva,HV000112|C0112|S02|2026-07-24|HD0000112|P076|-2|919.95|0.10|597.97
+ventas_historicas.csv,HD0000113,Cantidad no entera o no positiva,HV000113|C0113|S03|2026-11-18|HD0000113|P039|-2|1189.25|0.00|773.01
+ventas_historicas.csv,HD0000114,Cantidad no entera o no positiva,HV000114|C0114|S02|2026-02-25|HD0000114|P054|-2|243.87|0.15|158.52
+ventas_historicas.csv,HD0000115,Cantidad no entera o no positiva,HV000115|C0115|S03|2026-08-14|HD0000115|P005|-2|932.67|0.10|606.24
+ventas_historicas.csv,HD0000116,Cantidad no entera o no positiva,HV000116|C0116|S03|2026-06-27|HD0000116|P045|-2|1239.69|0.10|805.80
+ventas_historicas.csv,HD0000117,Cantidad no entera o no positiva,HV000117|C0117|S01|2026-03-15|HD0000117|P025|-2|815.44|0.10|530.04
+ventas_historicas.csv,HD0000118,Cantidad no entera o no positiva,HV000118|C0118|S02|2026-06-03|HD0000118|P071|-2|875.73|0.15|569.22
+ventas_historicas.csv,HD0000119,Cantidad no entera o no positiva,HV000119|C0119|S01|2026-10-15|HD0000119|P040|-2|706.38|0.15|459.15
+ventas_historicas.csv,HD0000120,Cantidad no entera o no positiva,HV000120|C0120|S02|2026-03-28|HD0000120|P082|-2|1029.05|0.05|668.88
+ventas_historicas.csv,HD0000121,Cantidad no entera o no positiva,HV000121|C0121|S02|2026-08-10|HD0000121|P043|-2|613.20|0.05|398.58
+ventas_historicas.csv,HD0000122,Cantidad no entera o no positiva,HV000122|C0122|S01|2025-12-04|HD0000122|P056|-2|119.65|0.05|77.77
+ventas_historicas.csv,HD0000123,Cantidad no entera o no positiva,HV000123|C0123|S01|2026-03-26|HD0000123|P064|-2|1404.03|0.05|912.62
+ventas_historicas.csv,HD0000124,Cantidad no entera o no positiva,HV000124|C0124|S02|2026-01-23|HD0000124|P062|-2|96.15|0.00|62.50
+ventas_historicas.csv,HD0000125,Cantidad no entera o no positiva,HV000125|C0125|S03|2025-12-10|HD0000125|P090|-2|29.69|0.15|19.30
+ventas_historicas.csv,HD0000126,Cantidad no entera o no positiva,HV000126|C0126|S04|2026-08-26|HD0000126|P005|-2|932.67|0.10|606.24
+ventas_historicas.csv,HD0000127,Cantidad no entera o no positiva,HV000127|C0127|S03|2026-06-01|HD0000127|P038|-2|506.64|0.10|329.32
+ventas_historicas.csv,HD0000128,Cantidad no entera o no positiva,HV000128|C0128|S04|2026-03-05|HD0000128|P029|-2|1061.00|0.05|689.65
+ventas_historicas.csv,HD0000129,Cantidad no entera o no positiva,HV000129|C0129|S04|2026-07-12|HD0000129|P056|-2|119.65|0.15|77.77
+ventas_historicas.csv,HD0000130,Cantidad no entera o no positiva,HV000130|C0130|S02|2026-10-20|HD0000130|P081|-2|576.85|0.10|374.95
+ventas_historicas.csv,HD0000131,Cantidad no entera o no positiva,HV000131|C0131|S01|2026-05-02|HD0000131|P051|-2|243.71|0.05|158.41
+ventas_historicas.csv,HD0000132,Cantidad no entera o no positiva,HV000132|C0132|S03|2026-11-23|HD0000132|P015|-2|485.76|0.00|315.74
+ventas_historicas.csv,HD0000133,Cantidad no entera o no positiva,HV000133|C0133|S03|2026-04-12|HD0000133|P016|-2|181.89|0.10|118.23
+ventas_historicas.csv,HD0000134,Cantidad no entera o no positiva,HV000134|C0134|S02|2026-10-29|HD0000134|P003|-2|762.81|0.15|495.83
+ventas_historicas.csv,HD0000135,Cantidad no entera o no positiva,HV000135|C0135|S01|2026-06-25|HD0000135|P010|-2|739.78|0.10|480.86
+ventas_historicas.csv,HD0000136,Cantidad no entera o no positiva,HV000136|C0136|S02|2026-10-07|HD0000136|P045|-2|1239.69|0.00|805.80
+ventas_historicas.csv,HD0000137,Cantidad no entera o no positiva,HV000137|C0137|S03|2026-11-28|HD0000137|P010|-2|739.78|0.15|480.86
+ventas_historicas.csv,HD0000138,Cantidad no entera o no positiva,HV000138|C0138|S01|2026-08-25|HD0000138|P073|-2|314.94|0.05|204.71
+ventas_historicas.csv,HD0000139,Cantidad no entera o no positiva,HV000139|C0139|S02|2026-11-18|HD0000139|P022|-2|120.77|0.05|78.50
+ventas_historicas.csv,HD0000140,Cantidad no entera o no positiva,HV000140|C0140|S01|2026-09-02|HD0000140|P050|-2|1186.32|0.10|771.11
+ventas_historicas.csv,HD0000141,Cantidad no entera o no positiva,HV000141|C0141|S04|2026-06-27|HD0000141|P043|-2|613.20|0.00|398.58
+ventas_historicas.csv,HD0000142,Cantidad no entera o no positiva,HV000142|C0142|S01|2025-12-19|HD0000142|P073|-2|314.94|0.05|204.71
+ventas_historicas.csv,HD0000143,Cantidad no entera o no positiva,HV000143|C0143|S01|2026-06-12|HD0000143|P072|-2|1023.00|0.15|664.95
+ventas_historicas.csv,HD0000144,Cantidad no entera o no positiva,HV000144|C0144|S02|2026-01-01|HD0000144|P009|-2|648.67|0.15|421.64
+ventas_historicas.csv,HD0000145,Cantidad no entera o no positiva,HV000145|C0145|S01|2026-08-22|HD0000145|P011|-2|220.92|0.10|143.60
+ventas_historicas.csv,HD0000146,Cantidad no entera o no positiva,HV000146|C0146|S02|2026-09-13|HD0000146|P052|-2|997.94|0.05|648.66
+ventas_historicas.csv,HD0000147,Cantidad no entera o no positiva,HV000147|C0147|S03|2026-02-19|HD0000147|P050|-2|1186.32|0.05|771.11
+ventas_historicas.csv,HD0000148,Cantidad no entera o no positiva,HV000148|C0148|S04|2026-04-05|HD0000148|P047|-2|1256.70|0.10|816.86
+ventas_historicas.csv,HD0000149,Cantidad no entera o no positiva,HV000149|C0149|S03|2026-10-08|HD0000149|P002|-2|24.92|0.00|16.20
+ventas_historicas.csv,HD0000150,Cantidad no entera o no positiva,HV000150|C0150|S02|2026-10-21|HD0000150|P002|-2|24.92|0.05|16.20
+ventas_historicas.csv,HD0000151,Producto inexistente en Odoo,HV000151|C0151|S01|2026-09-10|HD0000151|P999|5|1061.00|0.15|689.65
+ventas_historicas.csv,HD0000152,Producto inexistente en Odoo,HV000152|C0152|S04|2026-04-12|HD0000152|P999|2|733.23|0.05|476.60
+ventas_historicas.csv,HD0000153,Producto inexistente en Odoo,HV000153|C0153|S02|2026-10-03|HD0000153|P999|4|1305.70|0.15|848.71
+ventas_historicas.csv,HD0000154,Producto inexistente en Odoo,HV000154|C0154|S04|2026-11-28|HD0000154|P999|2|69.80|0.00|45.37
+ventas_historicas.csv,HD0000155,Producto inexistente en Odoo,HV000155|C0155|S03|2026-11-13|HD0000155|P999|3|1411.61|0.00|917.55
+ventas_historicas.csv,HD0000156,Producto inexistente en Odoo,HV000156|C0156|S04|2026-05-19|HD0000156|P999|3|1404.03|0.15|912.62
+ventas_historicas.csv,HD0000157,Producto inexistente en Odoo,HV000157|C0157|S04|2026-05-19|HD0000157|P999|2|919.95|0.10|597.97
+ventas_historicas.csv,HD0000158,Producto inexistente en Odoo,HV000158|C0158|S01|2026-07-16|HD0000158|P999|4|1239.55|0.05|805.71
+ventas_historicas.csv,HD0000159,Producto inexistente en Odoo,HV000159|C0159|S04|2026-03-19|HD0000159|P999|2|680.99|0.10|442.64
+ventas_historicas.csv,HD0000160,Producto inexistente en Odoo,HV000160|C0160|S02|2026-01-14|HD0000160|P999|1|1071.45|0.15|696.44
+ventas_historicas.csv,HD0000161,Producto inexistente en Odoo,HV000161|C0161|S02|2025-12-24|HD0000161|P999|4|424.27|0.15|275.78
+ventas_historicas.csv,HD0000162,Producto inexistente en Odoo,HV000162|C0162|S02|2026-09-30|HD0000162|P999|5|506.64|0.00|329.32
+ventas_historicas.csv,HD0000163,Producto inexistente en Odoo,HV000163|C0163|S02|2026-04-15|HD0000163|P999|4|309.37|0.05|201.09
+ventas_historicas.csv,HD0000164,Producto inexistente en Odoo,HV000164|C0164|S04|2026-03-10|HD0000164|P999|2|713.45|0.10|463.74
+ventas_historicas.csv,HD0000165,Producto inexistente en Odoo,HV000165|C0165|S02|2026-10-05|HD0000165|P999|2|506.64|0.05|329.32
+ventas_historicas.csv,HD0000166,Producto inexistente en Odoo,HV000166|C0166|S01|2026-08-26|HD0000166|P999|1|875.73|0.15|569.22
+ventas_historicas.csv,HD0000167,Producto inexistente en Odoo,HV000167|C0167|S04|2026-06-04|HD0000167|P999|2|1305.70|0.05|848.71
+ventas_historicas.csv,HD0000168,Producto inexistente en Odoo,HV000168|C0168|S04|2026-11-16|HD0000168|P999|5|919.95|0.05|597.97
+ventas_historicas.csv,HD0000169,Producto inexistente en Odoo,HV000169|C0169|S04|2026-07-06|HD0000169|P999|5|449.96|0.15|292.47
+ventas_historicas.csv,HD0000170,Producto inexistente en Odoo,HV000170|C0170|S01|2026-08-06|HD0000170|P999|5|934.48|0.10|607.41
+ventas_historicas.csv,HD0000171,Producto inexistente en Odoo,HV000171|C0171|S02|2026-01-24|HD0000171|P999|2|1118.24|0.05|726.86
+ventas_historicas.csv,HD0000172,Producto inexistente en Odoo,HV000172|C0172|S04|2026-07-19|HD0000172|P999|4|647.33|0.15|420.76
+ventas_historicas.csv,HD0000173,Producto inexistente en Odoo,HV000173|C0173|S02|2026-06-22|HD0000173|P999|2|152.41|0.15|99.07
+ventas_historicas.csv,HD0000174,Producto inexistente en Odoo,HV000174|C0174|S02|2026-01-23|HD0000174|P999|2|1239.55|0.00|805.71
+ventas_historicas.csv,HD0000175,Producto inexistente en Odoo,HV000175|C0175|S02|2026-05-30|HD0000175|P999|5|542.66|0.10|352.73
+ventas_historicas.csv,HD0000176,Producto inexistente en Odoo,HV000176|C0176|S02|2026-03-21|HD0000176|P999|5|1189.25|0.10|773.01
+ventas_historicas.csv,HD0000177,Producto inexistente en Odoo,HV000177|C0177|S01|2025-12-25|HD0000177|P999|3|24.92|0.00|16.20
+ventas_historicas.csv,HD0000178,Producto inexistente en Odoo,HV000178|C0178|S02|2026-03-03|HD0000178|P999|3|733.23|0.15|476.60
+ventas_historicas.csv,HD0000179,Producto inexistente en Odoo,HV000179|C0179|S03|2026-08-20|HD0000179|P999|5|1186.32|0.15|771.11
+ventas_historicas.csv,HD0000180,Producto inexistente en Odoo,HV000180|C0180|S04|2026-05-12|HD0000180|P999|4|1378.48|0.05|896.01
+ventas_historicas.csv,HD0000181,Producto inexistente en Odoo,HV000181|C0181|S01|2026-05-31|HD0000181|P999|5|1094.44|0.10|711.39
+ventas_historicas.csv,HD0000182,Producto inexistente en Odoo,HV000182|C0182|S02|2026-11-30|HD0000182|P999|5|291.20|0.15|189.28
+ventas_historicas.csv,HD0000183,Producto inexistente en Odoo,HV000183|C0183|S03|2026-03-10|HD0000183|P999|1|1023.44|0.15|665.24
+ventas_historicas.csv,HD0000184,Producto inexistente en Odoo,HV000184|C0184|S03|2026-08-17|HD0000184|P999|5|542.66|0.00|352.73
+ventas_historicas.csv,HD0000185,Producto inexistente en Odoo,HV000185|C0185|S04|2026-02-01|HD0000185|P999|2|1375.55|0.10|894.11
+ventas_historicas.csv,HD0000186,Producto inexistente en Odoo,HV000186|C0186|S03|2025-12-01|HD0000186|P999|2|932.67|0.05|606.24
+ventas_historicas.csv,HD0000187,Producto inexistente en Odoo,HV000187|C0187|S04|2026-05-16|HD0000187|P999|4|1375.55|0.10|894.11
+ventas_historicas.csv,HD0000188,Producto inexistente en Odoo,HV000188|C0188|S04|2026-08-20|HD0000188|P999|1|1459.27|0.10|948.53
+ventas_historicas.csv,HD0000189,Producto inexistente en Odoo,HV000189|C0189|S01|2026-05-07|HD0000189|P999|5|1023.00|0.15|664.95
+ventas_historicas.csv,HD0000190,Producto inexistente en Odoo,HV000190|C0190|S03|2026-05-23|HD0000190|P999|1|152.41|0.00|99.07
+ventas_historicas.csv,HD0000191,Producto inexistente en Odoo,HV000191|C0191|S01|2026-07-23|HD0000191|P999|1|613.20|0.15|398.58
+ventas_historicas.csv,HD0000192,Producto inexistente en Odoo,HV000192|C0192|S04|2026-10-12|HD0000192|P999|5|831.11|0.10|540.22
+ventas_historicas.csv,HD0000193,Producto inexistente en Odoo,HV000193|C0193|S02|2026-08-25|HD0000193|P999|3|875.73|0.10|569.22
+ventas_historicas.csv,HD0000194,Producto inexistente en Odoo,HV000194|C0194|S04|2026-11-23|HD0000194|P999|4|815.44|0.00|530.04
+ventas_historicas.csv,HD0000195,Producto inexistente en Odoo,HV000195|C0195|S02|2026-03-01|HD0000195|P999|1|119.65|0.10|77.77
+ventas_historicas.csv,HD0000196,Producto inexistente en Odoo,HV000196|C0196|S03|2026-04-12|HD0000196|P999|4|739.78|0.15|480.86
+ventas_historicas.csv,HD0000197,Producto inexistente en Odoo,HV000197|C0197|S03|2026-11-26|HD0000197|P999|3|506.64|0.10|329.32
+ventas_historicas.csv,HD0000198,Producto inexistente en Odoo,HV000198|C0198|S04|2026-09-19|HD0000198|P999|3|29.69|0.15|19.30
+ventas_historicas.csv,HD0000199,Producto inexistente en Odoo,HV000199|C0199|S02|2025-12-07|HD0000199|P999|4|13.61|0.15|8.85
+ventas_historicas.csv,HD0000200,Producto inexistente en Odoo,HV000200|C0200|S03|2026-08-31|HD0000200|P999|1|739.78|0.15|480.86
+ventas_historicas.csv,HD0000201,Descuento fuera del rango 0 a 1,HV000201|C0201|S04|2026-01-02|HD0000201|P067|2|1152.47|1.50|749.11
+ventas_historicas.csv,HD0000202,Descuento fuera del rango 0 a 1,HV000202|C0202|S03|2026-11-16|HD0000202|P085|4|568.89|1.50|369.78
+ventas_historicas.csv,HD0000203,Descuento fuera del rango 0 a 1,HV000203|C0203|S02|2026-05-17|HD0000203|P032|2|1239.55|1.50|805.71
+ventas_historicas.csv,HD0000204,Descuento fuera del rango 0 a 1,HV000204|C0204|S04|2026-03-29|HD0000204|P061|5|401.94|1.50|261.26
+ventas_historicas.csv,HD0000205,Descuento fuera del rango 0 a 1,HV000205|C0205|S01|2026-02-04|HD0000205|P006|3|609.20|1.50|395.98
+ventas_historicas.csv,HD0000206,Descuento fuera del rango 0 a 1,HV000206|C0206|S03|2026-07-15|HD0000206|P074|5|298.21|1.50|193.84
+ventas_historicas.csv,HD0000207,Descuento fuera del rango 0 a 1,HV000207|C0207|S03|2026-11-11|HD0000207|P054|3|243.87|1.50|158.52
+ventas_historicas.csv,HD0000208,Descuento fuera del rango 0 a 1,HV000208|C0208|S02|2026-02-06|HD0000208|P028|2|1318.21|1.50|856.84
+ventas_historicas.csv,HD0000209,Descuento fuera del rango 0 a 1,HV000209|C0209|S03|2026-04-04|HD0000209|P090|1|29.69|1.50|19.30
+ventas_historicas.csv,HD0000210,Descuento fuera del rango 0 a 1,HV000210|C0210|S01|2026-08-09|HD0000210|P022|4|120.77|1.50|78.50
+ventas_historicas.csv,HD0000211,Descuento fuera del rango 0 a 1,HV000211|C0211|S02|2026-03-21|HD0000211|P067|2|1152.47|1.50|749.11
+ventas_historicas.csv,HD0000212,Descuento fuera del rango 0 a 1,HV000212|C0212|S04|2025-12-12|HD0000212|P002|5|24.92|1.50|16.20
+ventas_historicas.csv,HD0000213,Descuento fuera del rango 0 a 1,HV000213|C0213|S04|2026-02-06|HD0000213|P056|5|119.65|1.50|77.77
+ventas_historicas.csv,HD0000214,Descuento fuera del rango 0 a 1,HV000214|C0214|S03|2026-11-04|HD0000214|P082|4|1029.05|1.50|668.88
+ventas_historicas.csv,HD0000215,Descuento fuera del rango 0 a 1,HV000215|C0215|S02|2026-04-23|HD0000215|P021|5|1411.61|1.50|917.55
+ventas_historicas.csv,HD0000216,Descuento fuera del rango 0 a 1,HV000216|C0216|S03|2026-01-13|HD0000216|P072|1|1023.00|1.50|664.95
+ventas_historicas.csv,HD0000217,Descuento fuera del rango 0 a 1,HV000217|C0217|S03|2026-01-23|HD0000217|P054|5|243.87|1.50|158.52
+ventas_historicas.csv,HD0000218,Descuento fuera del rango 0 a 1,HV000218|C0218|S02|2026-10-11|HD0000218|P005|4|932.67|1.50|606.24
+ventas_historicas.csv,HD0000219,Descuento fuera del rango 0 a 1,HV000219|C0219|S01|2026-08-28|HD0000219|P007|4|1373.81|1.50|892.98
+ventas_historicas.csv,HD0000220,Descuento fuera del rango 0 a 1,HV000220|C0220|S02|2026-07-07|HD0000220|P087|4|414.43|1.50|269.38
+ventas_historicas.csv,HD0000221,Descuento fuera del rango 0 a 1,HV000221|C0221|S01|2026-04-14|HD0000221|P056|3|119.65|1.50|77.77
+ventas_historicas.csv,HD0000222,Descuento fuera del rango 0 a 1,HV000222|C0222|S03|2026-10-14|HD0000222|P014|4|309.37|1.50|201.09
+ventas_historicas.csv,HD0000223,Descuento fuera del rango 0 a 1,HV000223|C0223|S02|2026-02-23|HD0000223|P089|5|474.77|1.50|308.60
+ventas_historicas.csv,HD0000224,Descuento fuera del rango 0 a 1,HV000224|C0224|S01|2026-05-17|HD0000224|P025|4|815.44|1.50|530.04
+ventas_historicas.csv,HD0000225,Descuento fuera del rango 0 a 1,HV000225|C0225|S03|2026-05-10|HD0000225|P069|5|410.74|1.50|266.98
+ventas_historicas.csv,HD0000226,Descuento fuera del rango 0 a 1,HV000226|C0226|S02|2026-05-13|HD0000226|P085|2|568.89|1.50|369.78
+ventas_historicas.csv,HD0000227,Descuento fuera del rango 0 a 1,HV000227|C0227|S03|2026-10-13|HD0000227|P015|2|485.76|1.50|315.74
+ventas_historicas.csv,HD0000228,Descuento fuera del rango 0 a 1,HV000228|C0228|S01|2026-06-27|HD0000228|P091|1|1305.70|1.50|848.71
+ventas_historicas.csv,HD0000229,Descuento fuera del rango 0 a 1,HV000229|C0229|S02|2026-10-04|HD0000229|P081|2|576.85|1.50|374.95
+ventas_historicas.csv,HD0000230,Descuento fuera del rango 0 a 1,HV000230|C0230|S04|2026-09-29|HD0000230|P046|1|1280.32|1.50|832.21
+ventas_historicas.csv,HD0000231,Descuento fuera del rango 0 a 1,HV000231|C0231|S01|2026-06-07|HD0000231|P021|3|1411.61|1.50|917.55
+ventas_historicas.csv,HD0000232,Descuento fuera del rango 0 a 1,HV000232|C0232|S03|2026-02-08|HD0000232|P098|5|1030.12|1.50|669.58
+ventas_historicas.csv,HD0000233,Descuento fuera del rango 0 a 1,HV000233|C0233|S03|2026-08-25|HD0000233|P031|1|831.11|1.50|540.22
+ventas_historicas.csv,HD0000234,Descuento fuera del rango 0 a 1,HV000234|C0234|S03|2026-01-13|HD0000234|P068|2|69.80|1.50|45.37
+ventas_historicas.csv,HD0000235,Descuento fuera del rango 0 a 1,HV000235|C0235|S03|2026-01-13|HD0000235|P097|5|680.99|1.50|442.64
+ventas_historicas.csv,HD0000236,Descuento fuera del rango 0 a 1,HV000236|C0236|S04|2026-01-13|HD0000236|P004|4|976.44|1.50|634.69
+ventas_historicas.csv,HD0000237,Descuento fuera del rango 0 a 1,HV000237|C0237|S01|2026-06-09|HD0000237|P011|5|220.92|1.50|143.60
+ventas_historicas.csv,HD0000238,Descuento fuera del rango 0 a 1,HV000238|C0238|S03|2026-07-13|HD0000238|P070|2|1094.44|1.50|711.39
+ventas_historicas.csv,HD0000239,Descuento fuera del rango 0 a 1,HV000239|C0239|S03|2026-01-30|HD0000239|P038|2|506.64|1.50|329.32
+ventas_historicas.csv,HD0000240,Descuento fuera del rango 0 a 1,HV000240|C0240|S04|2026-03-23|HD0000240|P081|3|576.85|1.50|374.95
+ventas_historicas.csv,HD0000241,Descuento fuera del rango 0 a 1,HV000241|C0241|S02|2026-02-27|HD0000241|P041|2|1369.08|1.50|889.90
+ventas_historicas.csv,HD0000242,Descuento fuera del rango 0 a 1,HV000242|C0242|S04|2026-09-22|HD0000242|P068|3|69.80|1.50|45.37
+ventas_historicas.csv,HD0000243,Descuento fuera del rango 0 a 1,HV000243|C0243|S03|2026-04-23|HD0000243|P063|2|1408.37|1.50|915.44
+ventas_historicas.csv,HD0000244,Descuento fuera del rango 0 a 1,HV000244|C0244|S03|2026-08-07|HD0000244|P047|5|1256.70|1.50|816.86
+ventas_historicas.csv,HD0000245,Descuento fuera del rango 0 a 1,HV000245|C0245|S01|2026-02-13|HD0000245|P001|3|713.45|1.50|463.74
+ventas_historicas.csv,HD0000246,Descuento fuera del rango 0 a 1,HV000246|C0246|S02|2026-11-24|HD0000246|P085|2|568.89|1.50|369.78
+ventas_historicas.csv,HD0000247,Descuento fuera del rango 0 a 1,HV000247|C0247|S01|2026-04-11|HD0000247|P035|3|1459.27|1.50|948.53
+ventas_historicas.csv,HD0000248,Descuento fuera del rango 0 a 1,HV000248|C0248|S03|2026-10-04|HD0000248|P005|5|932.67|1.50|606.24
+ventas_historicas.csv,HD0000249,Descuento fuera del rango 0 a 1,HV000249|C0249|S03|2026-10-09|HD0000249|P007|5|1373.81|1.50|892.98
+ventas_historicas.csv,HD0000250,Descuento fuera del rango 0 a 1,HV000250|C0250|S02|2026-04-01|HD0000250|P082|5|1029.05|1.50|668.88

@@ -56,3 +56,20 @@ function Get-Sc360OdooEntidad {
     } while ($offset -lt [int]$r.total)
     $filas.ToArray()
 }
+
+# Devuelve el resultado de una consulta como objetos (ODBC Driver for SQL Server, autenticación de Windows).
+function Get-Sc360SqlTabla {
+    param([string]$Base, [string]$Consulta)
+    $cfg = Get-Sc360Config
+    $drv = if ($cfg['SQL_DRIVER']) { $cfg['SQL_DRIVER'] } else { 'ODBC Driver 18 for SQL Server' }
+    $cs = "Driver={$drv};Server=$($cfg['SQL_SERVER']);Database=$Base;Trusted_Connection=yes;TrustServerCertificate=yes;"
+    $cn = [System.Data.Odbc.OdbcConnection]::new($cs)
+    try {
+        $cn.Open()
+        $da = [System.Data.Odbc.OdbcDataAdapter]::new($Consulta, $cn)
+        $dt = [System.Data.DataTable]::new()
+        [void]$da.Fill($dt)
+        $cols = @($dt.Columns | ForEach-Object ColumnName)
+        foreach ($r in $dt.Rows) { $o = [ordered]@{}; foreach ($c in $cols) { $o[$c] = if ($r[$c] -is [System.DBNull]) { $null } else { $r[$c] } }; [pscustomobject]$o }
+    } finally { $cn.Dispose() }
+}
