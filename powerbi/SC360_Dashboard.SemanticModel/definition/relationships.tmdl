@@ -1,0 +1,32 @@
+relationship 2706d2ff-267a-4aaf-ad8d-13c34c77d38d
+	fromColumn: Ventas.sk_fecha
+	toColumn: Fecha.sk_fecha
+
+relationship 1304b6dc-af54-41b6-b7c9-deef80eb78d1
+	fromColumn: Ventas.sk_cliente
+	toColumn: Cliente.sk_cliente
+
+relationship 7563966a-68de-4d64-bb88-0aae39794794
+	fromColumn: Ventas.sk_producto
+	toColumn: Producto.sk_producto
+
+relationship ff1aa5fa-0b3c-47bc-9b12-ebe000459e68
+	fromColumn: Ventas.sk_sucursal
+	toColumn: Sucursal.sk_sucursal
+
+relationship 5c5dfee4-9d7d-4a19-8b36-93dae0b4fcee
+	fromColumn: Tendencias.sk_producto
+	toColumn: Producto.sk_producto
+
+relationship 22933329-4ea0-4b71-9a2d-38fa47abf367
+	fromColumn: Tendencias.sk_fecha
+	toColumn: Fecha.sk_fecha
+
+relationship 40e1eca9-c1e6-4b4c-b513-74098711ef9b
+	fromColumn: Inventario.sk_producto
+	toColumn: Producto.sk_producto
+
+relationship dbcf92b4-d5e7-42e3-92e2-92bddc84eadb
+	fromColumn: Inventario.sk_sucursal
+	toColumn: Sucursal.sk_sucursal
+

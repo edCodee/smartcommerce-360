@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SC360_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "38b61291-a88a-4ce6-bdea-55041879d343"
+  }
+}

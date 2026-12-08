@@ -1,0 +1,73 @@
+table Producto
+	lineageTag: bb3beeab-50b3-438e-a1f3-1ab08b6348d5
+
+	column sk_producto
+		dataType: int64
+		isHidden
+		lineageTag: 861b83ae-e47e-4ec1-acee-b3650328e05e
+		summarizeBy: none
+		sourceColumn: sk_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdProducto
+		dataType: string
+		lineageTag: 8a2fe2b0-2d5d-4ab3-a9ff-44ba319499dd
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Producto
+		dataType: string
+		lineageTag: e851e7fa-204d-49dc-8847-b601708410d2
+		summarizeBy: none
+		sourceColumn: Producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCategoria
+		dataType: string
+		lineageTag: 803269a4-831a-4c5d-81ef-327a0b49d957
+		summarizeBy: none
+		sourceColumn: IdCategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: 85fd861a-ec8d-4ce7-8dce-e4511f62a17e
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrecioLista
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 09a4cefd-bdf3-4c3b-aca3-abd67a9ba2fa
+		summarizeBy: none
+		sourceColumn: PrecioLista
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostoLista
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 259fa949-ca32-4327-a4e2-d81c1184f43c
+		summarizeBy: none
+		sourceColumn: CostoLista
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Producto = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="bi",Item="Producto"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table
+

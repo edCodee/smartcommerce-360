@@ -1,0 +1,148 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "comportamientoClientes",
+  "position": {
+    "x": 1240.0,
+    "y": 670.0,
+    "z": 13000,
+    "height": 390.0,
+    "width": 660.0,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Property": "Cliente",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cliente"
+                    }
+                  }
+                }
+              },
+              "queryRef": "Cliente.Cliente",
+              "nativeQueryRef": "Cliente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Ciudad",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cliente"
+                    }
+                  }
+                }
+              },
+              "queryRef": "Cliente.Ciudad",
+              "nativeQueryRef": "Ciudad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "RangoEdad",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cliente"
+                    }
+                  }
+                }
+              },
+              "queryRef": "Cliente.RangoEdad",
+              "nativeQueryRef": "RangoEdad"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Property": "Cantidad de Ventas",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  }
+                }
+              },
+              "queryRef": "Medidas.Cantidad de Ventas",
+              "nativeQueryRef": "Cantidad de Ventas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Property": "Ingresos Netos",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  }
+                }
+              },
+              "queryRef": "Medidas.Ingresos Netos",
+              "nativeQueryRef": "Ingresos Netos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Property": "Ticket Promedio",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  }
+                }
+              },
+              "queryRef": "Medidas.Ticket Promedio",
+              "nativeQueryRef": "Ticket Promedio"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Property": "Ingresos Netos",
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                }
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Comportamiento comercial de clientes'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

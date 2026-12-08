@@ -1,0 +1,47 @@
+table Sucursal
+	lineageTag: a0a537f7-77a0-4d1c-a66a-db3d3c2b642f
+
+	column sk_sucursal
+		dataType: int64
+		isHidden
+		lineageTag: 1c87dee9-e8ba-4c33-a339-d1ffb8d9d5b0
+		summarizeBy: none
+		sourceColumn: sk_sucursal
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdSucursal
+		dataType: string
+		lineageTag: f67db6df-5717-47d9-b3b7-aa237530b9c9
+		summarizeBy: none
+		sourceColumn: IdSucursal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sucursal
+		dataType: string
+		lineageTag: 6ca8a674-ba0b-4939-8baa-e8398791ebe5
+		summarizeBy: none
+		sourceColumn: Sucursal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ciudad
+		dataType: string
+		lineageTag: fdef6c30-444a-4dbd-8a73-51669c78b746
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sucursal = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="bi",Item="Sucursal"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table
+

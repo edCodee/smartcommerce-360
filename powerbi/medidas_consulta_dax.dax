@@ -1,23 +1,6 @@
-// SmartCommerce 360 - Medidas del modelo de Power BI
-// Uso: Power BI Desktop > vista "Consulta DAX" (DAX query view) > pegar todo > Ejecutar.
-//      Luego pulsar "Actualizar modelo con cambios" (Update model with changes) para agregar las medidas al modelo.
-// El resultado de EVALUATE muestra los 5 indicadores exigidos para compararlos con evidencias/fase7/valores_esperados.txt
-DEFINE
-MEASURE Ventas[Ingresos Netos] = SUM ( Ventas[TotalNeto] )
-MEASURE Ventas[Unidades Vendidas] = SUM ( Ventas[Cantidad] )
-MEASURE Ventas[Clientes con Compras] = DISTINCTCOUNT ( Ventas[sk_cliente] )
-MEASURE Ventas[Margen Comercial] = SUM ( Ventas[MargenComercial] )
-MEASURE Ventas[Cantidad de Ventas] = DISTINCTCOUNT ( Ventas[IdVenta] )
-MEASURE Ventas[Total Bruto] = SUM ( Ventas[TotalBruto] )
-MEASURE Ventas[Descuentos] = [Total Bruto] - [Ingresos Netos]
-MEASURE Ventas[Margen %] = DIVIDE ( [Margen Comercial], [Ingresos Netos] )
-MEASURE Ventas[Ticket Promedio] = DIVIDE ( [Ingresos Netos], [Cantidad de Ventas] )
-MEASURE Ventas[Ingresos por Cliente] = DIVIDE ( [Ingresos Netos], [Clientes con Compras] )
-MEASURE Ventas[Compras por Cliente] = DIVIDE ( [Cantidad de Ventas], [Clientes con Compras] )
-MEASURE Ventas[Ingresos Mes Anterior] = CALCULATE ( [Ingresos Netos], DATEADD ( Fecha[Fecha], -1, MONTH ) )
-MEASURE Ventas[Variación Mensual %] = DIVIDE ( [Ingresos Netos] - [Ingresos Mes Anterior], [Ingresos Mes Anterior] )
-MEASURE Inventario[Stock Total] = SUM ( Inventario[Stock] )
-MEASURE Tendencias[Factor de Tendencia Promedio] = AVERAGE ( Tendencias[FactorTendencia] )
+// SmartCommerce 360 - Consulta de verificación para la vista "Consulta DAX" de Power BI Desktop.
+// Las medidas ya están definidas en el modelo (tabla Medidas). Pegar y ejecutar:
+// los 5 indicadores deben coincidir con evidencias/fase7/valores_esperados.txt
 EVALUATE
 ROW (
 "Ingresos Netos", [Ingresos Netos],

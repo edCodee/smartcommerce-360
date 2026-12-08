@@ -1,0 +1,64 @@
+table Cliente
+	lineageTag: f48d9d25-9dab-40ab-a961-d82d36d4b54b
+
+	column sk_cliente
+		dataType: int64
+		isHidden
+		lineageTag: ae3c0f52-0a27-4134-b29d-8ada6800b62e
+		summarizeBy: none
+		sourceColumn: sk_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCliente
+		dataType: string
+		lineageTag: 696aa22d-4b9d-475a-bb30-afb6dcfa70a5
+		summarizeBy: none
+		sourceColumn: IdCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: bcbc476c-37d0-4041-bb50-b86d87f71470
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Edad
+		dataType: int64
+		formatString: #,0
+		lineageTag: e3a2e8ad-d228-425d-bc2a-4d1187ea7c3f
+		summarizeBy: none
+		sourceColumn: Edad
+
+		annotation SummarizationSetBy = Automatic
+
+	column RangoEdad
+		dataType: string
+		lineageTag: c58c6364-6617-41e3-99d6-7e60bab0e8f9
+		summarizeBy: none
+		sourceColumn: RangoEdad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ciudad
+		dataType: string
+		lineageTag: d02fcb00-5bcd-4fbc-8e16-991056fc0e8f
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cliente = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="bi",Item="Cliente"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table
+

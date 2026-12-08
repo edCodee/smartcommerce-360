@@ -1,0 +1,155 @@
+table Ventas
+	lineageTag: 537d3424-7dc1-4d34-8942-76d7a1dd82ec
+
+	column sk_venta_linea
+		dataType: int64
+		isHidden
+		lineageTag: 6d71cf77-004e-4aa9-9939-4bbf58283ffc
+		summarizeBy: none
+		sourceColumn: sk_venta_linea
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_fecha
+		dataType: int64
+		isHidden
+		lineageTag: 0ba09747-de84-4ae5-8311-8ba044f5e41f
+		summarizeBy: none
+		sourceColumn: sk_fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_cliente
+		dataType: int64
+		isHidden
+		lineageTag: cd6e88d0-185f-4256-a738-6da3c58b52af
+		summarizeBy: none
+		sourceColumn: sk_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_producto
+		dataType: int64
+		isHidden
+		lineageTag: cd22fde2-d88f-455c-9612-e5664e717909
+		summarizeBy: none
+		sourceColumn: sk_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_sucursal
+		dataType: int64
+		isHidden
+		lineageTag: 1c766b69-4661-4c1d-9028-152d894bd481
+		summarizeBy: none
+		sourceColumn: sk_sucursal
+
+		annotation SummarizationSetBy = Automatic
+
+	column SistemaOrigen
+		dataType: string
+		lineageTag: adb1f0f7-2ea3-4ba8-a153-df9dc262dee4
+		summarizeBy: none
+		sourceColumn: SistemaOrigen
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdVenta
+		dataType: string
+		lineageTag: d45265ad-5fe4-4d99-abef-e05187986e0d
+		summarizeBy: none
+		sourceColumn: IdVenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdDetalle
+		dataType: string
+		lineageTag: d6a5c21a-4983-45d2-baba-0a81bf3e3d33
+		summarizeBy: none
+		sourceColumn: IdDetalle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: int64
+		formatString: #,0
+		lineageTag: b5946476-8dda-43e5-9b16-e6354d3b790e
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrecioUnitario
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 5f7d2d62-0070-4316-8791-97700137102b
+		summarizeBy: sum
+		sourceColumn: PrecioUnitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descuento
+		dataType: double
+		formatString: 0.00%
+		lineageTag: da4313ed-8aa8-4ce3-9ea9-faf58fa55ff0
+		summarizeBy: sum
+		sourceColumn: Descuento
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostoUnitario
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 49aeb33a-094b-480d-ab74-113256a755dd
+		summarizeBy: sum
+		sourceColumn: CostoUnitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalBruto
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: f6f88019-8702-42d1-a2a3-e5e1935d8edd
+		summarizeBy: sum
+		sourceColumn: TotalBruto
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalNeto
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 64cb4319-5b69-4783-84ca-5dc814bb5638
+		summarizeBy: sum
+		sourceColumn: TotalNeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostoTotal
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 2fb27d72-2981-4435-aa96-249539f822b9
+		summarizeBy: sum
+		sourceColumn: CostoTotal
+
+		annotation SummarizationSetBy = Automatic
+
+	column MargenComercial
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: f52e4596-3ad1-4c21-a466-4bbb304fd7ca
+		summarizeBy: sum
+		sourceColumn: MargenComercial
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ventas = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="bi",Item="Ventas"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table
+

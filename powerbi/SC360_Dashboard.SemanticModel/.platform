@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SC360_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3265c19f-976d-4591-a635-fe9f53c6d2bb"
+  }
+}

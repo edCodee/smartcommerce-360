@@ -33,3 +33,7 @@ desktop.ini
 
 # Workspace local de KNIME (el entregable es el .knwf exportado en knime/)
 knime/workspace/
+
+# Power BI (PBIP): caché local y configuración del usuario
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf

@@ -1,0 +1,41 @@
+table Inventario
+	lineageTag: ea1d268c-6e11-4d86-9b91-72f75fdf0c89
+
+	column sk_producto
+		dataType: int64
+		isHidden
+		lineageTag: 45094eda-fa48-422d-8c9d-f4c6091705be
+		summarizeBy: none
+		sourceColumn: sk_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_sucursal
+		dataType: int64
+		isHidden
+		lineageTag: b2ac2adb-ec82-48f3-89bc-5c41d7f8595d
+		summarizeBy: none
+		sourceColumn: sk_sucursal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stock
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1eb83477-856c-4f7f-a820-4244ff6a2736
+		summarizeBy: sum
+		sourceColumn: Stock
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Inventario = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="bi",Item="Inventario"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table
+

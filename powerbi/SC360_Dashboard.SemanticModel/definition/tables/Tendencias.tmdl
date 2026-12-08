@@ -1,0 +1,66 @@
+table Tendencias
+	lineageTag: 94140c49-f664-40ff-a101-7e38af839517
+
+	column sk_tendencia
+		dataType: int64
+		isHidden
+		lineageTag: c9eede21-6a44-4b95-a95d-a3167b4dab6a
+		summarizeBy: none
+		sourceColumn: sk_tendencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdTendencia
+		dataType: string
+		lineageTag: 0b8550f0-e576-4e9a-a6a9-9f722d3f8cf3
+		summarizeBy: none
+		sourceColumn: IdTendencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_producto
+		dataType: int64
+		isHidden
+		lineageTag: d2a9ddf9-3b98-43ed-8bf4-6af9c8a16df5
+		summarizeBy: none
+		sourceColumn: sk_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_fecha
+		dataType: int64
+		isHidden
+		lineageTag: 8678624e-705b-4f07-9547-5b6d6b242813
+		summarizeBy: none
+		sourceColumn: sk_fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column FactorTendencia
+		dataType: double
+		formatString: 0.00%
+		lineageTag: b2e9c274-c022-444a-a878-66bceaf98cc2
+		summarizeBy: sum
+		sourceColumn: FactorTendencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Justificacion
+		dataType: string
+		lineageTag: b4b6c1c7-a01a-4db2-8b22-501292a25cc3
+		summarizeBy: none
+		sourceColumn: Justificacion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tendencias = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="bi",Item="Tendencias"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table
+

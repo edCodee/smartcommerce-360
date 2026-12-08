@@ -1,0 +1,319 @@
+table Medidas
+	lineageTag: f6767eb0-4ea1-4413-9c15-eeb4e26651b1
+
+	measure I = n
+		formatString: g
+		displayFolder: r
+		lineageTag: 7bdb4766-6564-45e7-829a-a010097a813c
+
+	measure S = U
+		formatString: M
+		displayFolder:  
+		lineageTag: dfe796a0-8138-463b-a1a9-7907d61d73c3
+
+	measure '\' = $
+		formatString: #
+		displayFolder: ,
+		lineageTag: 1ebb1fc9-9dd3-48e8-9e03-a6f9b6356efb
+
+	measure I = n
+		formatString: d
+		displayFolder: i
+		lineageTag: 52932012-825e-4559-b162-e93e167ad658
+
+	measure U = n
+		formatString: i
+		displayFolder: d
+		lineageTag: 6faf16a2-d674-425d-ba2c-23175f81d712
+
+	measure S = U
+		formatString: M
+		displayFolder:  
+		lineageTag: f15b99fa-0c27-432e-918c-93b296c83fdc
+
+	measure '#' = ,
+		formatString: 0
+		displayFolder: 
+		lineageTag: 838bdce5-33d1-4f9c-8842-f9b0198ddf6d
+
+	measure I = n
+		formatString: d
+		displayFolder: i
+		lineageTag: 3c3b5aa0-ab7b-452b-afda-b099f185276f
+
+	measure C = l
+		formatString: i
+		displayFolder: e
+		lineageTag: 3e79b59c-eed5-4ca8-88b7-c3d556fc6bd2
+
+	measure D = I
+		formatString: S
+		displayFolder: T
+		lineageTag: d8d5c06d-5143-405f-a446-bd3c153a040a
+
+	measure '#' = ,
+		formatString: 0
+		displayFolder: 
+		lineageTag: e2762fd9-0132-4ee6-9668-41e3ea264b56
+
+	measure I = n
+		formatString: d
+		displayFolder: i
+		lineageTag: 83ec8211-f681-4c2d-86f8-9b01e8308adf
+
+	measure M = a
+		formatString: r
+		displayFolder: g
+		lineageTag: f8f22075-d89d-40b7-b28d-0cca999610f8
+
+	measure S = U
+		formatString: M
+		displayFolder:  
+		lineageTag: 7a7ebcbd-6ce9-47c9-9d0f-913079ad1c81
+
+	measure '\' = $
+		formatString: #
+		displayFolder: ,
+		lineageTag: 2303fd74-872a-4972-9dac-f84ff57d563c
+
+	measure I = n
+		formatString: d
+		displayFolder: i
+		lineageTag: c06b9ec8-927b-4213-b996-cdd89e01a8b0
+
+	measure C = a
+		formatString: n
+		displayFolder: t
+		lineageTag: 98533c86-3889-4f29-a9dc-033949a5ce7b
+
+	measure D = I
+		formatString: S
+		displayFolder: T
+		lineageTag: dcf8d2e6-a649-461d-8be0-a4d32fa54541
+
+	measure '#' = ,
+		formatString: 0
+		displayFolder: 
+		lineageTag: 8b434359-ce37-4e02-a114-5432acc04e29
+
+	measure I = n
+		formatString: d
+		displayFolder: i
+		lineageTag: 64cd6630-1e02-4a54-9cd3-cefdc914e661
+
+	measure T = o
+		formatString: t
+		displayFolder: a
+		lineageTag: bcc1c58b-55f9-406d-a6b2-810f58a67312
+
+	measure S = U
+		formatString: M
+		displayFolder:  
+		lineageTag: 35215f9e-79eb-460e-ae41-a703a0757131
+
+	measure '\' = $
+		formatString: #
+		displayFolder: ,
+		lineageTag: 5b469dde-7ff2-4b05-98dc-0f68f3b079c7
+
+	measure C = o
+		formatString: m
+		displayFolder: p
+		lineageTag: 9614fa71-217f-498a-bceb-d97a6ae16cf6
+
+	measure D = e
+		formatString: s
+		displayFolder: c
+		lineageTag: 4f4214ac-d4e6-4823-a952-2522d5dd4bff
+
+	measure '[' = T
+		formatString: o
+		displayFolder: t
+		lineageTag: 595fdbf5-7cf3-4124-830f-205cdcb0fabf
+
+	measure '\' = $
+		formatString: #
+		displayFolder: ,
+		lineageTag: 397222e9-49f7-4e07-a85e-bcc2d0e0a821
+
+	measure C = o
+		formatString: m
+		displayFolder: p
+		lineageTag: 839e6ab5-41a4-4c04-aaa0-1554c3dad6ae
+
+	measure M = a
+		formatString: r
+		displayFolder: g
+		lineageTag: 2d72278d-39cc-4020-a2cd-e557581b1052
+
+	measure D = I
+		formatString: V
+		displayFolder: I
+		lineageTag: 1d412c47-eccf-4001-9e08-c91196def138
+
+	measure '0' = .
+		formatString: 0
+		displayFolder: 0
+		lineageTag: 6dd117f2-a020-4c32-accc-7d87c2d18181
+
+	measure C = o
+		formatString: m
+		displayFolder: p
+		lineageTag: 5379b418-9f14-45b4-9ae6-0319c4c60143
+
+	measure T = i
+		formatString: c
+		displayFolder: k
+		lineageTag: d295dfb1-dc00-4c18-ab11-6ddbbb593c9f
+
+	measure D = I
+		formatString: V
+		displayFolder: I
+		lineageTag: e2cf234a-b1e7-42b8-befc-2ed4ade8bbfc
+
+	measure '\' = $
+		formatString: #
+		displayFolder: ,
+		lineageTag: 95b39780-8fee-47fd-8a7f-2a51182962a5
+
+	measure C = o
+		formatString: m
+		displayFolder: p
+		lineageTag: aad55e50-616d-4d96-a6f2-03c7ebc693c4
+
+	measure I = n
+		formatString: g
+		displayFolder: r
+		lineageTag: 78c605fd-f8ed-47bc-a835-92749b58e690
+
+	measure D = I
+		formatString: V
+		displayFolder: I
+		lineageTag: 104403c0-a58b-4116-a722-d956891c645d
+
+	measure '\' = $
+		formatString: #
+		displayFolder: ,
+		lineageTag: b462b007-ed29-443f-97ea-904c6b022d1c
+
+	measure C = l
+		formatString: i
+		displayFolder: e
+		lineageTag: d7a26ccd-cdb6-4701-ba6c-1b5b46073098
+
+	measure C = o
+		formatString: m
+		displayFolder: p
+		lineageTag: ddfb572c-96ab-431a-b2c8-cb9f496de70c
+
+	measure D = I
+		formatString: V
+		displayFolder: I
+		lineageTag: 9a5518a5-6773-4b75-9fd0-91d90c5fcb6c
+
+	measure '#' = ,
+		formatString: 0
+		displayFolder: .
+		lineageTag: 1ae04bb3-52a3-4c83-af84-564df4f795a1
+
+	measure C = l
+		formatString: i
+		displayFolder: e
+		lineageTag: 8e8e94c1-089e-4e84-b77c-732255f3115a
+
+	measure I = n
+		formatString: g
+		displayFolder: r
+		lineageTag: 02b69cc9-9e4e-4186-94b2-88542505448a
+
+	measure C = A
+		formatString: L
+		displayFolder: C
+		lineageTag: 0e16499a-8b76-4232-b138-c7717b6e7d91
+
+	measure '\' = $
+		formatString: #
+		displayFolder: ,
+		lineageTag: 966df552-e0fd-4179-9370-f934ccd8b57c
+
+	measure T = i
+		formatString: e
+		displayFolder: m
+		lineageTag: 9fd1fa3a-80ef-46a6-8ab8-89009d874434
+
+	measure V = a
+		formatString: r
+		displayFolder: i
+		lineageTag: 6634d47a-d87e-4a74-88c8-b4c11baed0a2
+
+	measure D = I
+		formatString: V
+		displayFolder: I
+		lineageTag: e7ca1829-df15-4c87-b892-9aba5dbe8612
+
+	measure '0' = .
+		formatString: 0
+		displayFolder: 0
+		lineageTag: 0238fd09-8ded-4c5e-9801-7bb49ea0e477
+
+	measure T = i
+		formatString: e
+		displayFolder: m
+		lineageTag: d22ac882-c35a-4697-886d-3a70c3d96702
+
+	measure S = t
+		formatString: o
+		displayFolder: c
+		lineageTag: e5577b8e-551d-45b6-be6e-a1faae142c2b
+
+	measure S = U
+		formatString: M
+		displayFolder:  
+		lineageTag: b8b1d7eb-559b-4af5-bdb9-a0dd4ab7641f
+
+	measure '#' = ,
+		formatString: 0
+		displayFolder: 
+		lineageTag: 3faa4ebd-a5f9-4830-9cf8-ca28e38330c9
+
+	measure I = n
+		formatString: v
+		displayFolder: e
+		lineageTag: 1b356e5c-0436-4d91-9ff0-f8b2c9adb9c6
+
+	measure F = a
+		formatString: c
+		displayFolder: t
+		lineageTag: 2dd1ce1f-2800-4bd1-b094-65208ca15dc4
+
+	measure A = V
+		formatString: E
+		displayFolder: R
+		lineageTag: 6bb810b3-1fb1-4087-a4c3-8639c84de30b
+
+	measure '0' = .
+		formatString: 0
+		displayFolder: 0
+		lineageTag: ea12a1dd-57bb-4af2-967d-2adfc37d2c9d
+
+	measure I = n
+		formatString: v
+		displayFolder: e
+		lineageTag: 35d70502-1706-43ec-8452-4e3319e86ca3
+
+	measure 'Ingresos Top 10 Productos' =
+			VAR _Posicion = RANKX ( ALLSELECTED ( Producto[Producto] ), [Ingresos Netos], , DESC, DENSE )
+			RETURN IF ( NOT ISBLANK ( [Ingresos Netos] ) && _Posicion <= 10, [Ingresos Netos] )
+		formatString: \$#,0.00
+		displayFolder: Ranking
+		lineageTag: 77ce8938-1d79-4781-be06-912969ccd934
+
+	column Columna
+		isHidden
+		lineageTag: dc1990ba-a5a0-424c-9960-3045bcb5b3ab
+		isNameInferred
+		sourceColumn: [Columna]
+
+	partition Medidas = calculated
+		source = ROW ( "Columna", "OK" )
+
