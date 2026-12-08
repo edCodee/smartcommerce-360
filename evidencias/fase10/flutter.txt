@@ -1,4 +1,4 @@
-=== APLICACION FLUTTER - 2026-12-08 04:00:52 ===
+=== APLICACION FLUTTER - 2026-12-08 04:14:36 ===
 Flutter 3.47.5 • channel stable • https://github.com/flutter/flutter.git
 
 Paso                                Codigo
@@ -10,10 +10,7 @@ Compilación web (flutter build web)      0
 
 --- ANALISIS ESTATICO (ultimas lineas) ---
 Analyzing app...                                                
-
-   info - Unnecessary use of multiple underscores. Try using '_' - lib\vistas\clientes_vista.dart:85:45 - unnecessary_underscores
-
-1 issue found. (ran in 3.5s)
+No issues found! (ran in 5.3s)
 
 --- PRUEBAS (ultimas lineas) ---
 00:00 +0: loading C:/dev/final/app/test/modelos_test.dart

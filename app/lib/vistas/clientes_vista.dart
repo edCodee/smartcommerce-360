@@ -82,7 +82,7 @@ class _ClientesVistaState extends State<ClientesVista> {
                   ? const VistaVacia(mensaje: 'No hay clientes para la búsqueda o el clúster seleccionado.')
                   : ListView.separated(
                       itemCount: pagina.clientes.length,
-                      separatorBuilder: (_, __) => const Divider(height: 1),
+                      separatorBuilder: (_, _) => const Divider(height: 1),
                       itemBuilder: (context, i) => _fila(context, pagina.clientes[i]),
                     ),
             ),

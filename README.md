@@ -77,6 +77,8 @@ Requisitos: KNIME 5.12 con la extensión *KNIME Microsoft JDBC Driver For SQL Se
 | 16   | pwsh scripts/12_kmeans.ps1                                                 | Segmentación K-Means (3 clústeres, semilla fija) desde el DW; guarda los resultados en el esquema ml                                                                        |
 | 17   | pwsh scripts/13_api.ps1                                                    | Prepara la API REST, sincroniza su login de solo lectura y prueba todos los servicios contra el DW                                                                          |
 | 18   | pwsh scripts/13_api.ps1 -Iniciar                                           | Levanta la API en http://localhost:8000 (documentación en /docs)                                                                                                            |
+| 19   | pwsh scripts/14_flutter.ps1                                                | Verifica la app Flutter: dependencias, análisis estático, pruebas y compilación web                                                                                         |
+| 20   | pwsh scripts/14_flutter.ps1 -Ejecutar -Dispositivo edge                    | Ejecuta la app (edge, chrome, windows o id del emulador); levanta la API si no está activa                                                                                  |
 
 Esta tabla se completa en cada fase.
 
@@ -100,20 +102,20 @@ Esta tabla se completa en cada fase.
 
 ## Estado de fases
 
-| Fase | Contenido                                               | Estado    |
-| ---- | ------------------------------------------------------- | --------- |
-| 0    | Entorno y organización                                  | Completa  |
-| 1    | Odoo 16, módulo y servicios                             | Completa  |
-| 2    | SQL Server operacional, CSV y correspondencia de claves | Completa  |
-| 3    | Staging y KNIME                                         | Completa  |
-| 4    | Data Warehouse                                          | Completa  |
-| 5    | SSIS, calidad y carga incremental                       | Completa  |
-| 6    | Procedimientos almacenados                              | Completa  |
-| 7    | Power BI                                                | Completa  |
-| 8    | K-Means                                                 | Completa  |
-| 9    | API REST                                                | Completa  |
-| 10   | Flutter                                                 | En curso  |
-| 11   | Documentación final y versión base                      | Pendiente |
+| Fase | Contenido                                               | Estado   |
+| ---- | ------------------------------------------------------- | -------- |
+| 0    | Entorno y organización                                  | Completa |
+| 1    | Odoo 16, módulo y servicios                             | Completa |
+| 2    | SQL Server operacional, CSV y correspondencia de claves | Completa |
+| 3    | Staging y KNIME                                         | Completa |
+| 4    | Data Warehouse                                          | Completa |
+| 5    | SSIS, calidad y carga incremental                       | Completa |
+| 6    | Procedimientos almacenados                              | Completa |
+| 7    | Power BI                                                | Completa |
+| 8    | K-Means                                                 | Completa |
+| 9    | API REST                                                | Completa |
+| 10   | Flutter                                                 | Completa |
+| 11   | Documentación final y versión base                      | En curso |
 
 ## Notas
 
