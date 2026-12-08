@@ -1,0 +1,13 @@
+{
+  "universidad": "[completar: universidad]",
+  "facultad": "[completar: facultad]",
+  "carrera": "[completar: carrera]",
+  "asignatura": "Integración de Sistemas",
+  "evaluacion": "Examen supletorio, Etapa 1",
+  "docente": "[completar: docente]",
+  "estudiante": "[completar: nombre completo]",
+  "periodo": "[completar: periodo académico]",
+  "ciudad": "[completar: ciudad]",
+  "fecha": "diciembre de 2026",
+  "repositorio": "https://github.com/edCodee/smartcommerce-360"
+}

@@ -83,6 +83,7 @@ Requisitos: KNIME 5.12 con la extensión *KNIME Microsoft JDBC Driver For SQL Se
 | 20   | pwsh scripts/14_flutter.ps1 -Ejecutar -Dispositivo edge                    | Ejecuta la app (edge, chrome, windows o id del emulador); levanta la API si no está activa                                                                                  |
 | 21   | pwsh scripts/15_auditoria.ps1                                              | Audita los entregables, la ausencia de secretos y la higiene del repositorio                                                                                                |
 | 22   | pwsh scripts/16_verificar_todo.ps1                                         | Verificación integral de extremo a extremo: Odoo, datos, KNIME, SSIS, procedimientos, actualización, API y Flutter                                                          |
+| 23   | pwsh scripts/17_informe.ps1                                                | Genera el informe técnico (docs/informe_tecnico.md y .pdf) con los datos de docs/informe/portada.json                                                                       |
 
 Esta tabla se completa en cada fase.
 
@@ -145,3 +146,4 @@ Esta tabla se completa en cada fase.
 | [docs/10_fase10_flutter.md](docs/10_fase10_flutter.md)             | Fase 10 - Aplicación Flutter                                                     |
 | [docs/11_guia_replicacion.md](docs/11_guia_replicacion.md)         | Guía de replicación desde cero                                                   |
 | [docs/api/openapi.json](docs/api/openapi.json)                     | Contrato OpenAPI de la API REST                                                  |
+| [docs/informe_tecnico.pdf](docs/informe_tecnico.pdf)               | Informe técnico (versión para entregar; fuente en docs/informe_tecnico.md)       |

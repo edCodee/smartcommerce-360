@@ -1,0 +1,19 @@
+@page { size: A4; margin: 2.2cm 2cm 2.2cm 2.5cm; @bottom-right { content: counter(page); font: 9pt Calibri, Arial, sans-serif; color: #555; } }
+@page :first { @bottom-right { content: none; } }
+body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.45; color: #1a1a1a; }
+.portada { min-height: 24cm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.portada h1 { font-size: 30pt; color: #0B6E4F; margin: 0 0 6pt; border: none; }
+.portada p { font-size: 12pt; margin: 4pt 0; }
+.salto { page-break-before: always; }
+h2 { color: #0B6E4F; font-size: 16pt; border-bottom: 1.5pt solid #0B6E4F; padding-bottom: 3pt; margin-top: 22pt; page-break-after: avoid; }
+h3 { color: #145A41; font-size: 12.5pt; margin-top: 14pt; page-break-after: avoid; }
+p, li { text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0 12pt; font-size: 9.5pt; }
+th { background: #0B6E4F; color: #fff; text-align: left; padding: 4pt 6pt; }
+td { border: 0.5pt solid #c8d3cd; padding: 3.5pt 6pt; vertical-align: top; text-align: left; }
+tr { page-break-inside: avoid; }
+tr:nth-child(even) td { background: #f3f7f5; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; }
+pre { background: #f4f6f5; border: 0.5pt solid #d5ddd8; padding: 8pt; white-space: pre-wrap; font-size: 9pt; page-break-inside: avoid; }
+img { max-width: 100%; max-height: 14cm; display: block; margin: 10pt auto 2pt; border: 0.5pt solid #ccc; }
+em { color: #444; }

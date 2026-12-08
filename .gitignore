@@ -37,3 +37,6 @@ knime/workspace/
 # Power BI (PBIP): caché local y configuración del usuario
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
+
+# HTML intermedio del informe (se regenera con scripts/17_informe.ps1)
+docs/informe_tecnico.html
