@@ -57,21 +57,23 @@ Requisitos: KNIME 5.12 con la extensión *KNIME Microsoft JDBC Driver For SQL Se
 
 ## Orden de ejecución
 
-| Paso | Comando                                                         | Qué hace                                                                                                                                                                    |
-| ---- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | pwsh scripts/00_preparar_entorno.ps1                            | Crea o completa .env y verifica la integridad de fuentes/                                                                                                                   |
-| 2    | pwsh scripts/01_odoo_levantar.ps1                               | Levanta Odoo 16 en Docker, crea la base e instala el módulo                                                                                                                 |
-| 3    | Manual en Odoo                                                  | Autogenerar datos y descargar el ZIP de fuentes                                                                                                                             |
-| 4    | pwsh scripts/02_verificar_api_odoo.ps1                          | Verifica autenticación, paginación, totales, claves, integridad y errores de la API                                                                                         |
-| 5    | pwsh scripts/03_sqlserver_operacional.ps1                       | Crea SC360_Operacional y ejecuta el script generado por Odoo sin modificarlo                                                                                                |
-| 6    | pwsh scripts/04_perfilar_fuentes.ps1                            | Perfila los CSV y verifica la correspondencia de claves entre fuentes                                                                                                       |
-| 7    | pwsh scripts/05_staging.ps1                                     | Crea SC360_Staging (esquema stg) y el login de ETL con mínimo privilegio. La primera vez puede requerir PowerShell como administrador para habilitar la autenticación mixta |
-| 8    | KNIME: abrir knime/SC360_ETL.knwf y ejecutar todo (Execute all) | Extrae Odoo y los CSV, limpia, valida y carga la Staging Area                                                                                                               |
-| 9    | pwsh scripts/06_verificar_etl_knime.ps1                         | Verifica la ejecución de KNIME contra Odoo y los CSV, comprueba la reejecución y exporta los CSV procesados y rechazados                                                    |
-| 10   | pwsh scripts/07_data_warehouse.ps1                              | Crea SC360_DW (dimensiones, hechos, control del ETL y Dim_Fecha) y verifica estructura, fórmulas e integridad                                                               |
-| 11   | pwsh scripts/08_integracion_dw.ps1                              | Instala la integración del DW (esquema etl) que orquesta SSIS; con -Probar la simula dos veces, la verifica y deja el DW vacío                                              |
-| 12   | pwsh scripts/09_ssis.ps1 -Ejecuciones 2                         | Ejecuta el paquete SSIS con dtexec (carga inicial e incremental) y verifica el DW contra las fuentes; -Generar recrea el paquete                                            |
-| 13   | pwsh scripts/10_procedimientos.ps1                              | Instala los procedimientos rpt (ventas por rango, ranking de productos y comportamiento de clientes) y los valida contra el DW                                              |
+| Paso | Comando                                                                    | Qué hace                                                                                                                                                                    |
+| ---- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | pwsh scripts/00_preparar_entorno.ps1                                       | Crea o completa .env y verifica la integridad de fuentes/                                                                                                                   |
+| 2    | pwsh scripts/01_odoo_levantar.ps1                                          | Levanta Odoo 16 en Docker, crea la base e instala el módulo                                                                                                                 |
+| 3    | Manual en Odoo                                                             | Autogenerar datos y descargar el ZIP de fuentes                                                                                                                             |
+| 4    | pwsh scripts/02_verificar_api_odoo.ps1                                     | Verifica autenticación, paginación, totales, claves, integridad y errores de la API                                                                                         |
+| 5    | pwsh scripts/03_sqlserver_operacional.ps1                                  | Crea SC360_Operacional y ejecuta el script generado por Odoo sin modificarlo                                                                                                |
+| 6    | pwsh scripts/04_perfilar_fuentes.ps1                                       | Perfila los CSV y verifica la correspondencia de claves entre fuentes                                                                                                       |
+| 7    | pwsh scripts/05_staging.ps1                                                | Crea SC360_Staging (esquema stg) y el login de ETL con mínimo privilegio. La primera vez puede requerir PowerShell como administrador para habilitar la autenticación mixta |
+| 8    | KNIME: abrir knime/SC360_ETL.knwf y ejecutar todo (Execute all)            | Extrae Odoo y los CSV, limpia, valida y carga la Staging Area                                                                                                               |
+| 9    | pwsh scripts/06_verificar_etl_knime.ps1                                    | Verifica la ejecución de KNIME contra Odoo y los CSV, comprueba la reejecución y exporta los CSV procesados y rechazados                                                    |
+| 10   | pwsh scripts/07_data_warehouse.ps1                                         | Crea SC360_DW (dimensiones, hechos, control del ETL y Dim_Fecha) y verifica estructura, fórmulas e integridad                                                               |
+| 11   | pwsh scripts/08_integracion_dw.ps1                                         | Instala la integración del DW (esquema etl) que orquesta SSIS; con -Probar la simula dos veces, la verifica y deja el DW vacío                                              |
+| 12   | pwsh scripts/09_ssis.ps1 -Ejecuciones 2                                    | Ejecuta el paquete SSIS con dtexec (carga inicial e incremental) y verifica el DW contra las fuentes; -Generar recrea el paquete                                            |
+| 13   | pwsh scripts/10_procedimientos.ps1                                         | Instala los procedimientos rpt (ventas por rango, ranking de productos y comportamiento de clientes) y los valida contra el DW                                              |
+| 14   | Power BI: abrir powerbi/SC360_Dashboard.pbix (o .pbip) y pulsar Actualizar | Dashboard conectado al DW; el proyecto PBIP se regenera con pwsh scripts/powerbi/generar_pbip.ps1                                                                           |
+| 15   | pwsh scripts/11_demo_actualizacion.ps1 -Agregar, luego -Revertir           | Demostración: venta de prueba cargada por SSIS y reflejada en Power BI tras Actualizar                                                                                      |
 
 Esta tabla se completa en cada fase.
 
@@ -104,8 +106,8 @@ Esta tabla se completa en cada fase.
 | 4    | Data Warehouse                                          | Completa  |
 | 5    | SSIS, calidad y carga incremental                       | Completa  |
 | 6    | Procedimientos almacenados                              | Completa  |
-| 7    | Power BI                                                | En curso  |
-| 8    | K-Means                                                 | Pendiente |
+| 7    | Power BI                                                | Completa  |
+| 8    | K-Means                                                 | En curso  |
 | 9    | API REST                                                | Pendiente |
 | 10   | Flutter                                                 | Pendiente |
 | 11   | Documentación final y versión base                      | Pendiente |

@@ -1,0 +1,12 @@
+=== DEMOSTRACION DE ACTUALIZACION - 2026-12-08 03:23:22 ===
+Venta de prueba SV-DEMO-0001 (10 unidades de P001, 10 % de descuento) agregada en SC360_Operacional y cargada por SSIS (ejecución 10).
+
+Indicador          Antes         Despues       Diferencia
+---------          -----         -------       ----------
+IngresosNetos      39,246,958.88 39,253,379.93 6,421.05
+UnidadesVendidas   58,679.00     58,689.00     10.00
+ClientesConCompras 500.00        500.00        0.00
+MargenComercial    11,672,936.93 11,674,720.58 1,783.65
+CantidadDeVentas   9,650.00      9,651.00      1.00
+
+Revertida y verificada con SSIS (ejecución 11).
