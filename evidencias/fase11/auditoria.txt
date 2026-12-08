@@ -1,4 +1,4 @@
-=== AUDITORIA DEL REPOSITORIO - 2026-12-08 04:21:59 ===
+=== AUDITORIA DEL REPOSITORIO - 2026-12-08 04:29:58 ===
 
 --- ENTREGABLES DEL ENUNCIADO ---
 Entregable                              Archivos Minimo Ejemplo                                         Estado
@@ -17,38 +17,38 @@ Power BI (.pbix y proyecto .pbip)              2      2 powerbi/SC360_Dashboard.
 Código Python de K-Means                       4      3 ml/requirements-lock.txt                        OK
 API REST                                      19     10 api/app/__init__.py                             OK
 Proyecto Flutter                              15     10 app/lib/api/cliente_api.dart                    OK
-Scripts de automatización                     25     15 scripts/00_preparar_entorno.ps1                 OK
+Scripts de automatización                     26     15 scripts/00_preparar_entorno.ps1                 OK
 README                                         1      1 README.md                                       OK
-Documentación por fase                        11     11 docs/00_fase0_entorno.md                        OK
+Documentación por fase                        12     11 docs/00_fase0_entorno.md                        OK
 Informe técnico                                0      1                                                 PENDIENTE
 
 --- CONTROLES ---
-Grupo         Control                                                                              Esperado Obtenido                                                                     Estado
------         -------                                                                              -------- --------                                                                     ------
-Datos         Filas de fuentes/generados/ventas_historicas.csv                                     5000     5000                                                                         OK
-Datos         Filas de fuentes/generados/tendencias.csv                                            50       50                                                                           OK
-Datos         Filas de datos/procesados/ventas_historicas_procesado.csv                            4650     4650                                                                         OK
-Datos         Filas de datos/procesados/tendencias_procesado.csv                                   44       44                                                                           OK
-Datos         Filas de datos/rechazados/rechazos.csv                                               254      254                                                                          OK
-Datos         Filas de datos/rechazados/duplicados.csv                                             102      102                                                                          OK
-Datos         Fuentes originales intactas (SHA256)                                                 SI       SI                                                                           OK
-Seguridad     .env publicado en git                                                                NO       NO                                                                           OK
-Seguridad     Contraseñas del .env (4) en la versión actual                                        0        0                                                                            OK
-Seguridad     Contraseñas del .env en todo el historial (28 commits)                               0        0                                                                            OK
-Seguridad     Contraseñas dentro de archivos comprimidos (2: .knwf y .pbix)                        0        0                                                                            OK
-Seguridad     Gitleaks sobre todo el historial de git (código de salida)                           0        0                                                                            OK
-Higiene       Artefactos generados publicados (.venv, bin, obj, build, caché, archivos de usuario) 0        0                                                                            OK
-Higiene       Archivos mayores a 50 MB                                                             0        0                                                                            OK
-Higiene       Archivos publicados / tamaño total                                                   INFO     290 archivos / 5 MB                                                          INFO
-Documentación Criterios de cierre sin marcar en docs/                                              0        0                                                                            OK
-Documentación Fases 0 a 10 con evidencia publicada                                                 todas    todas                                                                        OK
-README        Scripts numerados citados (15)                                                       todos    todos                                                                        OK
-README        Documentos de fase citados (11)                                                      todos    11 sin citar: 00_fase0_entorno.md, 01_fase1_odoo.md, 02_fase2_fuentes.md ... PENDIENTE
-Git           Árbol de trabajo limpio al iniciar la auditoría                                      0        0                                                                            OK
-Git           Rama main sincronizada con GitHub (atrás/adelante)                                   0/0      0/0                                                                          OK
-Git           Tag v1.0-base                                                                        existe   no existe                                                                    PENDIENTE
-GitHub        Visibilidad de edCodee/smartcommerce-360                                             PUBLIC   PUBLIC                                                                       OK
-GitHub        Issues de fase (abiertos / cerrados)                                                 INFO     1 abiertos / 11 cerrados                                                     INFO
+Grupo         Control                                                                              Esperado Obtenido                 Estado
+-----         -------                                                                              -------- --------                 ------
+Datos         Filas de fuentes/generados/ventas_historicas.csv                                     5000     5000                     OK
+Datos         Filas de fuentes/generados/tendencias.csv                                            50       50                       OK
+Datos         Filas de datos/procesados/ventas_historicas_procesado.csv                            4650     4650                     OK
+Datos         Filas de datos/procesados/tendencias_procesado.csv                                   44       44                       OK
+Datos         Filas de datos/rechazados/rechazos.csv                                               254      254                      OK
+Datos         Filas de datos/rechazados/duplicados.csv                                             102      102                      OK
+Datos         Fuentes originales intactas (SHA256)                                                 SI       SI                       OK
+Seguridad     .env publicado en git                                                                NO       NO                       OK
+Seguridad     Contraseñas del .env (4) en la versión actual                                        0        0                        OK
+Seguridad     Contraseñas del .env en todo el historial (31 commits)                               0        0                        OK
+Seguridad     Contraseñas dentro de archivos comprimidos (2: .knwf y .pbix)                        0        0                        OK
+Seguridad     Gitleaks sobre todo el historial de git (código de salida)                           0        0                        OK
+Higiene       Artefactos generados publicados (.venv, bin, obj, build, caché, archivos de usuario) 0        0                        OK
+Higiene       Archivos mayores a 50 MB                                                             0        0                        OK
+Higiene       Archivos publicados / tamaño total                                                   INFO     293 archivos / 5 MB      INFO
+Documentación Criterios de cierre sin marcar en docs/                                              0        0                        OK
+Documentación Fases 0 a 10 con evidencia publicada                                                 todas    todas                    OK
+README        Scripts numerados citados (16)                                                       todos    todos                    OK
+README        Documentos de fase citados (12)                                                      todos    todos                    OK
+Git           Árbol de trabajo limpio al iniciar la auditoría                                      0        0                        OK
+Git           Rama main sincronizada con GitHub (atrás/adelante)                                   0/0      0/0                      OK
+Git           Tag v1.0-base                                                                        existe   no existe                PENDIENTE
+GitHub        Visibilidad de edCodee/smartcommerce-360                                             PUBLIC   PUBLIC                   OK
+GitHub        Issues de fase (abiertos / cerrados)                                                 INFO     1 abiertos / 11 cerrados INFO
 
 --- ARCHIVOS MAS GRANDES ---
 Archivo                                   MB
@@ -59,4 +59,4 @@ fuentes/generados/ventas_sqlserver.sql  0.44
 knime/SC360_ETL.knwf                    0.35
 fuentes/generados/ventas_historicas.csv 0.32
 
-RESULTADO: 0 fallas, 3 pendientes
+RESULTADO: 0 fallas, 2 pendientes
