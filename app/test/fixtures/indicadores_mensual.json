@@ -1,0 +1,142 @@
+{
+  "datos": [
+    {
+      "anio_mes": "2025-12",
+      "mes": "Dic 2025",
+      "ingresos_netos": 3367560.42,
+      "unidades_vendidas": 5018,
+      "clientes_con_compras": 400,
+      "margen_comercial": 1003398.83,
+      "cantidad_ventas": 815,
+      "margen_pct": 29.8,
+      "ticket_promedio": 4131.98
+    },
+    {
+      "anio_mes": "2026-01",
+      "mes": "Ene 2026",
+      "ingresos_netos": 3580481.22,
+      "unidades_vendidas": 5197,
+      "clientes_con_compras": 411,
+      "margen_comercial": 1063199.57,
+      "cantidad_ventas": 821,
+      "margen_pct": 29.69,
+      "ticket_promedio": 4361.12
+    },
+    {
+      "anio_mes": "2026-02",
+      "mes": "Feb 2026",
+      "ingresos_netos": 3011648.47,
+      "unidades_vendidas": 4406,
+      "clientes_con_compras": 381,
+      "margen_comercial": 904346.85,
+      "cantidad_ventas": 725,
+      "margen_pct": 30.03,
+      "ticket_promedio": 4154.0
+    },
+    {
+      "anio_mes": "2026-03",
+      "mes": "Mar 2026",
+      "ingresos_netos": 3364397.39,
+      "unidades_vendidas": 5127,
+      "clientes_con_compras": 411,
+      "margen_comercial": 1000183.62,
+      "cantidad_ventas": 860,
+      "margen_pct": 29.73,
+      "ticket_promedio": 3912.09
+    },
+    {
+      "anio_mes": "2026-04",
+      "mes": "Abr 2026",
+      "ingresos_netos": 3208183.51,
+      "unidades_vendidas": 4729,
+      "clientes_con_compras": 406,
+      "margen_comercial": 952468.04,
+      "cantidad_ventas": 800,
+      "margen_pct": 29.69,
+      "ticket_promedio": 4010.23
+    },
+    {
+      "anio_mes": "2026-05",
+      "mes": "May 2026",
+      "ingresos_netos": 3417472.74,
+      "unidades_vendidas": 5197,
+      "clientes_con_compras": 406,
+      "margen_comercial": 1005382.8,
+      "cantidad_ventas": 837,
+      "margen_pct": 29.42,
+      "ticket_promedio": 4083.0
+    },
+    {
+      "anio_mes": "2026-06",
+      "mes": "Jun 2026",
+      "ingresos_netos": 3126236.89,
+      "unidades_vendidas": 4667,
+      "clientes_con_compras": 388,
+      "margen_comercial": 928725.53,
+      "cantidad_ventas": 770,
+      "margen_pct": 29.71,
+      "ticket_promedio": 4060.05
+    },
+    {
+      "anio_mes": "2026-07",
+      "mes": "Jul 2026",
+      "ingresos_netos": 3394714.91,
+      "unidades_vendidas": 5121,
+      "clientes_con_compras": 415,
+      "margen_comercial": 1009707.77,
+      "cantidad_ventas": 854,
+      "margen_pct": 29.74,
+      "ticket_promedio": 3975.08
+    },
+    {
+      "anio_mes": "2026-08",
+      "mes": "Ago 2026",
+      "ingresos_netos": 3114058.4,
+      "unidades_vendidas": 4723,
+      "clientes_con_compras": 396,
+      "margen_comercial": 925329.52,
+      "cantidad_ventas": 774,
+      "margen_pct": 29.71,
+      "ticket_promedio": 4023.33
+    },
+    {
+      "anio_mes": "2026-09",
+      "mes": "Sep 2026",
+      "ingresos_netos": 3229413.16,
+      "unidades_vendidas": 4966,
+      "clientes_con_compras": 410,
+      "margen_comercial": 964098.57,
+      "cantidad_ventas": 814,
+      "margen_pct": 29.85,
+      "ticket_promedio": 3967.34
+    },
+    {
+      "anio_mes": "2026-10",
+      "mes": "Oct 2026",
+      "ingresos_netos": 3197611.48,
+      "unidades_vendidas": 4751,
+      "clientes_con_compras": 393,
+      "margen_comercial": 952870.41,
+      "cantidad_ventas": 805,
+      "margen_pct": 29.8,
+      "ticket_promedio": 3972.19
+    },
+    {
+      "anio_mes": "2026-11",
+      "mes": "Nov 2026",
+      "ingresos_netos": 3235180.29,
+      "unidades_vendidas": 4777,
+      "clientes_con_compras": 395,
+      "margen_comercial": 963225.42,
+      "cantidad_ventas": 775,
+      "margen_pct": 29.77,
+      "ticket_promedio": 4174.43
+    }
+  ],
+  "filtros": {
+    "fecha_inicio": null,
+    "fecha_fin": null,
+    "id_sucursal": null,
+    "id_categoria": null
+  }
+}

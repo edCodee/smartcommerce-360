@@ -1,0 +1,15 @@
+{
+  "datos": {
+    "id_cliente": "C0001",
+    "cliente": "Cliente sintético 0001",
+    "edad": 40,
+    "ciudad": "LATACUNGA",
+    "gasto_total": 78267.37,
+    "frecuencia": 19,
+    "ticket_promedio": 4119.34,
+    "cluster": 1,
+    "segmento": "Bajo valor - jóvenes",
+    "distancia_centro": 1.030455
+  },
+  "modelo": 2
+}

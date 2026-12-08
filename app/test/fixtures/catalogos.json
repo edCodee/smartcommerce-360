@@ -1,0 +1,92 @@
+{
+  "datos": {
+    "sucursales": [
+      {
+        "id_sucursal": "S01",
+        "nombre": "Sucursal Ambato",
+        "ciudad": "AMBATO"
+      },
+      {
+        "id_sucursal": "S02",
+        "nombre": "Sucursal Quito",
+        "ciudad": "QUITO"
+      },
+      {
+        "id_sucursal": "S03",
+        "nombre": "Sucursal Riobamba",
+        "ciudad": "RIOBAMBA"
+      },
+      {
+        "id_sucursal": "S04",
+        "nombre": "Sucursal Latacunga",
+        "ciudad": "LATACUNGA"
+      }
+    ],
+    "categorias": [
+      {
+        "id_categoria": "CAT01",
+        "nombre": "Computación"
+      },
+      {
+        "id_categoria": "CAT02",
+        "nombre": "Telefonía"
+      },
+      {
+        "id_categoria": "CAT03",
+        "nombre": "Audio"
+      },
+      {
+        "id_categoria": "CAT04",
+        "nombre": "Hogar"
+      },
+      {
+        "id_categoria": "CAT05",
+        "nombre": "Deportes"
+      },
+      {
+        "id_categoria": "CAT06",
+        "nombre": "Moda"
+      },
+      {
+        "id_categoria": "CAT07",
+        "nombre": "Oficina"
+      },
+      {
+        "id_categoria": "CAT08",
+        "nombre": "Gaming"
+      },
+      {
+        "id_categoria": "CAT09",
+        "nombre": "Accesorios"
+      },
+      {
+        "id_categoria": "CAT10",
+        "nombre": "Electrodomésticos"
+      }
+    ],
+    "ciudades": [
+      "AMBATO",
+      "LATACUNGA",
+      "QUITO",
+      "RIOBAMBA"
+    ],
+    "rango_fechas": {
+      "desde": "2025-12-01",
+      "hasta": "2026-11-30"
+    },
+    "clusters": [
+      {
+        "cluster": 1,
+        "segmento": "Bajo valor - jóvenes"
+      },
+      {
+        "cluster": 2,
+        "segmento": "Bajo valor - mayores"
+      },
+      {
+        "cluster": 3,
+        "segmento": "Alto valor"
+      }
+    ]
+  }
+}

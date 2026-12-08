@@ -1,0 +1,33 @@
+=== APLICACION FLUTTER - 2026-12-08 04:00:52 ===
+Flutter 3.47.5 • channel stable • https://github.com/flutter/flutter.git
+
+Paso                                Codigo
+----                                ------
+Dependencias (flutter pub get)           0
+Análisis estático (flutter analyze)      0
+Pruebas (flutter test)                   0
+Compilación web (flutter build web)      0
+
+--- ANALISIS ESTATICO (ultimas lineas) ---
+Analyzing app...                                                
+
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\vistas\clientes_vista.dart:85:45 - unnecessary_underscores
+
+1 issue found. (ran in 3.5s)
+
+--- PRUEBAS (ultimas lineas) ---
+00:00 +0: loading C:/dev/final/app/test/modelos_test.dart
+00:00 +0: Modelos construidos desde respuestas reales de la API indicadores
+00:00 +1: Modelos construidos desde respuestas reales de la API indicadores mensuales
+00:00 +2: Modelos construidos desde respuestas reales de la API ranking de productos
+00:00 +3: Modelos construidos desde respuestas reales de la API sucursales
+00:00 +4: Modelos construidos desde respuestas reales de la API clústeres
+00:00 +5: Modelos construidos desde respuestas reales de la API segmentación paginada
+00:00 +6: Modelos construidos desde respuestas reales de la API catálogos
+00:00 +7: Formato moneda
+00:00 +8: Formato entero
+00:00 +9: Formato porcentaje
+00:00 +10: Formato negativos
+00:00 +11: All tests passed!
+
+RESULTADO: TODO OK

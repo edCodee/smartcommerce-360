@@ -1,0 +1,8 @@
+{
+  "error": {
+    "estado": 404,
+    "codigo": "PRODUCTO_NO_ENCONTRADO",
+    "mensaje": "No existe el producto P999.",
+    "detalle": null
+  }
+}

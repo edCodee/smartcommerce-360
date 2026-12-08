@@ -1,0 +1,66 @@
+{
+  "datos": [
+    {
+      "id_sucursal": "S02",
+      "sucursal": "Sucursal Quito",
+      "ciudad": "QUITO",
+      "ingresos_netos": 10056882.31,
+      "unidades_vendidas": 15047,
+      "clientes_con_compras": 498,
+      "margen_comercial": 2990981.22,
+      "cantidad_ventas": 2438,
+      "margen_pct": 29.74,
+      "ticket_promedio": 4125.05,
+      "posicion": 1,
+      "participacion_pct": 25.62
+    },
+    {
+      "id_sucursal": "S03",
+      "sucursal": "Sucursal Riobamba",
+      "ciudad": "RIOBAMBA",
+      "ingresos_netos": 10046791.64,
+      "unidades_vendidas": 14912,
+      "clientes_con_compras": 499,
+      "margen_comercial": 2991867.22,
+      "cantidad_ventas": 2419,
+      "margen_pct": 29.78,
+      "ticket_promedio": 4153.28,
+      "posicion": 2,
+      "participacion_pct": 25.6
+    },
+    {
+      "id_sucursal": "S04",
+      "sucursal": "Sucursal Latacunga",
+      "ciudad": "LATACUNGA",
+      "ingresos_netos": 9590237.29,
+      "unidades_vendidas": 14327,
+      "clientes_con_compras": 496,
+      "margen_comercial": 2847978.31,
+      "cantidad_ventas": 2407,
+      "margen_pct": 29.7,
+      "ticket_promedio": 3984.31,
+      "posicion": 3,
+      "participacion_pct": 24.44
+    },
+    {
+      "id_sucursal": "S01",
+      "sucursal": "Sucursal Ambato",
+      "ciudad": "AMBATO",
+      "ingresos_netos": 9553047.65,
+      "unidades_vendidas": 14393,
+      "clientes_con_compras": 495,
+      "margen_comercial": 2842110.19,
+      "cantidad_ventas": 2386,
+      "margen_pct": 29.75,
+      "ticket_promedio": 4003.79,
+      "posicion": 4,
+      "participacion_pct": 24.34
+    }
+  ],
+  "filtros": {
+    "fecha_inicio": null,
+    "fecha_fin": null,
+    "id_sucursal": null,
+    "id_categoria": null
+  }
+}

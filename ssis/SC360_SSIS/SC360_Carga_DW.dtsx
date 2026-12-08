@@ -12,8 +12,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="SC360_Carga_DW"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="2"
-  DTS:VersionGUID="{EDCFEAD9-025F-479D-B38C-E445B12FEAAD}">
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{95937F7F-C160-4B8B-B760-2F071755F5BA}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>

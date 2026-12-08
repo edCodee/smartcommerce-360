@@ -1,0 +1,17 @@
+{
+  "datos": {
+    "ingresos_netos": 39246958.88,
+    "unidades_vendidas": 58679,
+    "clientes_con_compras": 500,
+    "margen_comercial": 11672936.93,
+    "cantidad_ventas": 9650,
+    "margen_pct": 29.74,
+    "ticket_promedio": 4067.04
+  },
+  "filtros": {
+    "fecha_inicio": null,
+    "fecha_fin": null,
+    "id_sucursal": null,
+    "id_categoria": null
+  }
+}
