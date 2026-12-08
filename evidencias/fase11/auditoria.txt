@@ -1,4 +1,4 @@
-=== AUDITORIA DEL REPOSITORIO - 2026-12-08 04:36:55 ===
+=== AUDITORIA DEL REPOSITORIO - 2026-12-08 04:38:23 ===
 
 --- ENTREGABLES DEL ENUNCIADO ---
 Entregable                              Archivos Minimo Ejemplo                                         Estado
@@ -34,7 +34,7 @@ Datos         Filas de datos/rechazados/duplicados.csv                          
 Datos         Fuentes originales intactas (SHA256)                                                 SI       SI                       OK
 Seguridad     .env publicado en git                                                                NO       NO                       OK
 Seguridad     Contraseñas del .env (4) en la versión actual                                        0        0                        OK
-Seguridad     Contraseñas del .env en todo el historial (35 commits)                               0        0                        OK
+Seguridad     Contraseñas del .env en todo el historial (37 commits)                               0        0                        OK
 Seguridad     Contraseñas dentro de archivos comprimidos (2: .knwf y .pbix)                        0        0                        OK
 Seguridad     Gitleaks sobre todo el historial de git (código de salida)                           0        0                        OK
 Higiene       Artefactos generados publicados (.venv, bin, obj, build, caché, archivos de usuario) 0        0                        OK
@@ -46,9 +46,9 @@ README        Scripts numerados citados (17)                                    
 README        Documentos de fase citados (12)                                                      todos    todos                    OK
 Git           Árbol de trabajo limpio al iniciar la auditoría                                      0        0                        OK
 Git           Rama main sincronizada con GitHub (atrás/adelante)                                   0/0      0/0                      OK
-Git           Tag v1.0-base                                                                        existe   no existe                PENDIENTE
+Git           Tag v1.0-base                                                                        existe   existe                   OK
 GitHub        Visibilidad de edCodee/smartcommerce-360                                             PUBLIC   PUBLIC                   OK
-GitHub        Issues de fase (abiertos / cerrados)                                                 INFO     1 abiertos / 11 cerrados INFO
+GitHub        Issues de fase (abiertos / cerrados)                                                 INFO     0 abiertos / 12 cerrados INFO
 
 --- ARCHIVOS MAS GRANDES ---
 Archivo                                   MB
@@ -59,4 +59,4 @@ fuentes/generados/ventas_postgresql.sql 0.44
 fuentes/generados/ventas_sqlserver.sql  0.44
 knime/SC360_ETL.knwf                    0.35
 
-RESULTADO: 0 fallas, 1 pendientes
+RESULTADO: 0 fallas, 0 pendientes
