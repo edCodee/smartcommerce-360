@@ -69,6 +69,7 @@ Requisitos: KNIME 5.12 con la extensión *KNIME Microsoft JDBC Driver For SQL Se
 | 8 | KNIME: abrir knime/SC360_ETL.knwf y ejecutar todo (Execute all) | Extrae Odoo y los CSV, limpia, valida y carga la Staging Area |
 | 9 | pwsh scripts/06_verificar_etl_knime.ps1 | Verifica la ejecución de KNIME contra Odoo y los CSV, comprueba la reejecución y exporta los CSV procesados y rechazados |
 | 10 | pwsh scripts/07_data_warehouse.ps1 | Crea SC360_DW (dimensiones, hechos, control del ETL y Dim_Fecha) y verifica estructura, fórmulas e integridad |
+| 11 | pwsh scripts/08_integracion_dw.ps1 | Instala la integración del DW (esquema etl) que orquesta SSIS; con -Probar la simula dos veces, la verifica y deja el DW vacío |
 
 Esta tabla se completa en cada fase.
 

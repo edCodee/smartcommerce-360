@@ -1,0 +1,81 @@
+=== PRUEBA DE INTEGRACION DEL DW (simulación del paquete SSIS desde SQL) - 2026-12-08 02:27:11 ===
+
+--- EJECUCIONES ---
+Corrida Ejecucion Tipo        Estado  VentasInsertadas VentasActualizadas VentasSinCambios
+------- --------- ----        ------  ---------------- ------------------ ----------------
+      1         1 INICIAL     EXITOSA         19650.00               0.00             0.00
+      2         2 INCREMENTAL EXITOSA             0.00               0.00         19650.00
+
+--- CONTROL DE CARGA (carga inicial) ---
+Fuente    Destino            Extraidos Duplicados Corregidos Rechazados Validos Insertados Actualizados SinCambios
+------    -------            --------- ---------- ---------- ---------- ------- ---------- ------------ ----------
+ODOO      dw.Dim_Cliente           500          0          0          0     500        500            0          0
+ODOO      dw.Dim_Producto          100          0          0          0     100        100            0          0
+ODOO      dw.Dim_Sucursal            4          0          0          0       4          4            0          0
+ODOO      dw.Fact_Inventario       400          0          0          0     400        400            0          0
+CSV       dw.Fact_Tendencias        50          2          4          4      44         44            0          0
+CSV       dw.Fact_Ventas          5000        100        400        250    4650       4650            0          0
+ODOO      dw.Fact_Ventas          9000          0          0          0    9000       9000            0          0
+SQLSERVER dw.Fact_Ventas          6000          0          0          0    6000       6000            0          0
+
+--- CONTROL DE CARGA (reejecución) ---
+Fuente    Destino            Extraidos Duplicados Corregidos Rechazados Validos Insertados Actualizados SinCambios
+------    -------            --------- ---------- ---------- ---------- ------- ---------- ------------ ----------
+ODOO      dw.Dim_Cliente           500          0          0          0     500          0            0        500
+ODOO      dw.Dim_Producto          100          0          0          0     100          0            0        100
+ODOO      dw.Dim_Sucursal            4          0          0          0       4          0            0          4
+ODOO      dw.Fact_Inventario       400          0          0          0     400          0            0        400
+CSV       dw.Fact_Tendencias        50          2          4          4      44          0            0         44
+CSV       dw.Fact_Ventas          5000        100        400        250    4650          0            0       4650
+ODOO      dw.Fact_Ventas          9000          0          0          0    9000          0            0       9000
+SQLSERVER dw.Fact_Ventas          6000          0          0          0    6000          0            0       6000
+
+--- PRUEBAS ---
+Prueba                                                                    Esperado    Obtenido    Estado
+------                                                                    --------    --------    ------
+Carga inicial: Fact_Ventas ODOO = detalles de Odoo en staging             9000        9000        OK
+Carga inicial: Fact_Ventas SQLSERVER = detalles de la fuente operacional  6000        6000        OK
+Carga inicial: Fact_Ventas CSV = histórico procesado por KNIME            4650        4650        OK
+Carga inicial: Fact_Ventas total de líneas                                19650       19650       OK
+Carga inicial: Sin duplicados por sistema_origen + id_detalle_origen      0           0           OK
+Carga inicial: Ventas distintas (sistema + id_venta)                      9650        9650        OK
+Carga inicial: Clientes con compras                                       500         500         OK
+Carga inicial: Dim_Cliente = clientes de Odoo                             500         500         OK
+Carga inicial: Dim_Producto = productos de Odoo                           100         100         OK
+Carga inicial: Dim_Sucursal = sucursales de Odoo                          4           4           OK
+Carga inicial: Fact_Tendencias = tendencias procesadas                    44          44          OK
+Carga inicial: Fact_Inventario = inventario de Odoo                       400         400         OK
+Carga inicial: Hechos con miembro desconocido                             0           0           OK
+Carga inicial: Ingresos netos del DW = recalculados desde las fuentes     39246958.88 39246958.88 OK
+Carga inicial: Margen comercial del DW = recalculado desde las fuentes    11672936.93 11672936.93 OK
+Carga inicial: Última ejecución finalizada                                EXITOSA     EXITOSA     OK
+Carga inicial: Rechazos en el DW en la última ejecución                   0           0           OK
+Carga inicial: Control: extraídos = válidos + rechazados + duplicados     0           0           OK
+Carga inicial: Control: válidos = insertados + actualizados + sin cambios 0           0           OK
+Carga inicial: tipo de carga                                              INICIAL     INICIAL     OK
+Reejecución: tipo de carga                                                INCREMENTAL INCREMENTAL OK
+Reejecución: líneas de venta insertadas                                   0           0           OK
+Reejecución: líneas sin cambios = total cargado                           19650       19650       OK
+Reejecución: Fact_Ventas ODOO = detalles de Odoo en staging               9000        9000        OK
+Reejecución: Fact_Ventas SQLSERVER = detalles de la fuente operacional    6000        6000        OK
+Reejecución: Fact_Ventas CSV = histórico procesado por KNIME              4650        4650        OK
+Reejecución: Fact_Ventas total de líneas                                  19650       19650       OK
+Reejecución: Sin duplicados por sistema_origen + id_detalle_origen        0           0           OK
+Reejecución: Ventas distintas (sistema + id_venta)                        9650        9650        OK
+Reejecución: Clientes con compras                                         500         500         OK
+Reejecución: Dim_Cliente = clientes de Odoo                               500         500         OK
+Reejecución: Dim_Producto = productos de Odoo                             100         100         OK
+Reejecución: Dim_Sucursal = sucursales de Odoo                            4           4           OK
+Reejecución: Fact_Tendencias = tendencias procesadas                      44          44          OK
+Reejecución: Fact_Inventario = inventario de Odoo                         400         400         OK
+Reejecución: Hechos con miembro desconocido                               0           0           OK
+Reejecución: Ingresos netos del DW = recalculados desde las fuentes       39246958.88 39246958.88 OK
+Reejecución: Margen comercial del DW = recalculado desde las fuentes      11672936.93 11672936.93 OK
+Reejecución: Última ejecución finalizada                                  EXITOSA     EXITOSA     OK
+Reejecución: Rechazos en el DW en la última ejecución                     0           0           OK
+Reejecución: Control: extraídos = válidos + rechazados + duplicados       0           0           OK
+Reejecución: Control: válidos = insertados + actualizados + sin cambios   0           0           OK
+
+El DW quedó vacío para la carga inicial con SSIS.
+
+RESULTADO: TODO OK
