@@ -1,4 +1,4 @@
-=== API REST - 2026-12-08 03:47:44 ===
+=== API REST - 2026-12-08 04:27:11 ===
 Python 3.13.15 | FastAPI 0.165.2 | uvicorn 0.56.0 | pyodbc 5.5.0 | base: http://127.0.0.1:8000/api/v1 | login: sc360_api (solo lectura)
 
 --- PRUEBAS ---

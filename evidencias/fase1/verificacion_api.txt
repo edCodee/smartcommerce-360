@@ -1,16 +1,16 @@
-=== VERIFICACION API ODOO - 2026-12-07 16:21:51 ===
+=== VERIFICACION API ODOO - 2026-12-08 04:26:45 ===
 Servidor: http://127.0.0.1:8069 | Base: smartcommerce | Odoo 16.0-20250909 | limit=2000
 
 --- ENTIDADES ---
 Entidad    Esperado TotalApi Extraidos Paginas ClavesUnicas Segundos Estado
 -------    -------- -------- --------- ------- ------------ -------- ------
-clientes        500      500       500       1          500     0.05 OK
+clientes        500      500       500       1          500     0.08 OK
 categorias       10       10        10       1           10     0.01 OK
-productos       100      100       100       1          100     0.01 OK
+productos       100      100       100       1          100     0.02 OK
 sucursales        4        4         4       1            4     0.01 OK
-inventario      400      400       400       1          400     0.03 OK
-ventas         3000     3000      3000       2         3000     0.23 OK
-detalles       9000     9000      9000       5         9000     0.67 OK
+inventario      400      400       400       1          400     0.05 OK
+ventas         3000     3000      3000       2         3000     0.36 OK
+detalles       9000     9000      9000       5         9000     1.02 OK
 
 --- CAMPOS DEVUELTOS ---
 clientes: id_cliente, nombre, edad, ciudad

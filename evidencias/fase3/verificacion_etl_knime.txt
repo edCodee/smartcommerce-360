@@ -1,4 +1,4 @@
-=== VERIFICACION DEL ETL DE KNIME - 2026-12-08 02:11:44 ===
+=== VERIFICACION DEL ETL DE KNIME - 2026-12-08 04:26:48 ===
 Staging: localhost/SC360_Staging | Última ejecución: KNIME-20261208-021121 | Reejecución: KNIME-20261208-021047 y KNIME-20261208-021121: métricas idénticas en las 9 fuentes
 
 --- CONTROL DE CALIDAD (ultima ejecucion) ---

@@ -1,0 +1,47 @@
+=== VERIFICACION INTEGRAL - 2026-12-08 04:27:51 ===
+Duración total: 1.1 min
+
+--- ETAPAS ---
+N Etapa                                                        Estado Segundos Log
+- -----                                                        ------ -------- ---
+1 Odoo: API del módulo SmartCommerce 360                       OK         3.10 integral/01_odoo_api.log
+2 Cadena de datos (24 controles)                               OK         1.40 verificacion_integral.txt
+3 KNIME: última ejecución contra Odoo y los CSV                OK         1.50 integral/03_knime.log
+4 SSIS: ejecución incremental del paquete                      OK         2.40 integral/04_ssis.log
+5 Procedimientos almacenados rpt                               OK         7.70 integral/05_procedimientos.log
+6 Extremo a extremo: agregar venta de prueba y cargar con SSIS OK         2.40 integral/06_demo_agregar.log
+7 Extremo a extremo: revertir la venta de prueba               OK         1.80 integral/07_demo_revertir.log
+8 API REST: servicios, errores y seguridad                     OK         8.20 integral/08_api.log
+9 Flutter: análisis, pruebas y compilación                     OK        39.60 integral/09_flutter.log
+
+--- CONTROLES DE DATOS ---
+Grupo             Control                                      Esperado           Obtenido           Estado
+-----             -------                                      --------           --------           ------
+Operacional       Filas por tabla (ventas, detalles)           2000,6000          2000,6000          OK
+Staging           Filas de stg.csv_ventas_historicas           4650               4650               OK
+Staging           Filas de stg.csv_tendencias                  44                 44                 OK
+Staging           Filas de stg.odoo_clientes                   500                500                OK
+Staging           Filas de stg.odoo_productos                  100                100                OK
+Staging           Filas de stg.odoo_ventas                     3000               3000               OK
+Staging           Filas de stg.odoo_detalles                   9000               9000               OK
+Staging           Filas de stg.rechazos                        254                254                OK
+Staging           Filas de stg.duplicados                      102                102                OK
+Data Warehouse    Filas de bi.Cliente                          500                500                OK
+Data Warehouse    Filas de bi.Producto                         100                100                OK
+Data Warehouse    Filas de bi.Sucursal                         4                  4                  OK
+Data Warehouse    Filas de bi.Fecha                            1095               1095               OK
+Data Warehouse    Filas de bi.Ventas                           19650              19650              OK
+Data Warehouse    Filas de bi.Tendencias                       44                 44                 OK
+Data Warehouse    Filas de bi.Inventario                       400                400                OK
+Data Warehouse    Líneas de venta de Odoo                      9000               9000               OK
+Data Warehouse    Líneas de venta de SQL Server                6000               6000               OK
+Data Warehouse    Líneas de venta del CSV histórico            4650               4650               OK
+Data Warehouse    Ventas distintas                             9650               9650               OK
+Data Warehouse    Ingresos netos                               39,246,958.88      39,246,958.88      OK
+Data Warehouse    Margen comercial                             11,672,936.93      11,672,936.93      OK
+K-Means           Modelo vigente: k y clientes                 3 500              3 500              OK
+K-Means           Clientes segmentados                         500                500                OK
+Extremo a extremo DW con la venta de prueba: ventas e ingresos 9651 39,253,379.93 9651 39,253,379.93 OK
+Extremo a extremo DW después de revertir: ventas e ingresos    9650 39,246,958.88 9650 39,246,958.88 OK
+
+RESULTADO: TODO OK
