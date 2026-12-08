@@ -1,4 +1,4 @@
-=== AUDITORIA DEL REPOSITORIO - 2026-12-08 04:29:58 ===
+=== AUDITORIA DEL REPOSITORIO - 2026-12-08 04:31:55 ===
 
 --- ENTREGABLES DEL ENUNCIADO ---
 Entregable                              Archivos Minimo Ejemplo                                         Estado
@@ -34,7 +34,7 @@ Datos         Filas de datos/rechazados/duplicados.csv                          
 Datos         Fuentes originales intactas (SHA256)                                                 SI       SI                       OK
 Seguridad     .env publicado en git                                                                NO       NO                       OK
 Seguridad     Contraseñas del .env (4) en la versión actual                                        0        0                        OK
-Seguridad     Contraseñas del .env en todo el historial (31 commits)                               0        0                        OK
+Seguridad     Contraseñas del .env en todo el historial (33 commits)                               0        0                        OK
 Seguridad     Contraseñas dentro de archivos comprimidos (2: .knwf y .pbix)                        0        0                        OK
 Seguridad     Gitleaks sobre todo el historial de git (código de salida)                           0        0                        OK
 Higiene       Artefactos generados publicados (.venv, bin, obj, build, caché, archivos de usuario) 0        0                        OK
