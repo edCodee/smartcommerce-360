@@ -114,4 +114,4 @@ tendencias.csv:
 - [x] Herramientas verificadas
 - [x] Módulo analizado y copiado con verificación SHA256
 - [x] Estructura, manifiesto de hashes y repositorio git creados
-- [ ] Definir dónde se ejecuta Odoo 16 (inicio de la Fase 1)
+- [x] Definir dónde se ejecuta Odoo 16: Docker Desktop (odoo:16.0 y postgres:15), decidido al inicio de la Fase 1; ver docs/01_fase1_odoo.md
