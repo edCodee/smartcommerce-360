@@ -1,25 +1,12 @@
-=== EJECUCION DEL PAQUETE SSIS - 2026-12-08 02:39:15 ===
-Paquete: C:\dev\final\ssis\SC360_Carga_DW.dtsx | dtexec: C:\Program Files\Microsoft SQL Server\170\DTS\Binn\DTExec.exe | DW: localhost/SC360_DW
+=== EJECUCION DEL PAQUETE SSIS - 2026-12-08 02:42:27 ===
+Paquete: C:\dev\final\ssis\SC360_SSIS\SC360_Carga_DW.dtsx | dtexec: C:\Program Files\Microsoft SQL Server\170\DTS\Binn\DTExec.exe | DW: localhost/SC360_DW
 
 --- EJECUCIONES ---
 Corrida CodigoDtexec Segundos Ejecucion Tipo        Estado  VentasInsertadas VentasActualizadas VentasSinCambios
 ------- ------------ -------- --------- ----        ------  ---------------- ------------------ ----------------
-      1            0     1.40         3 INICIAL     EXITOSA            19650                  0                0
-      2            0     0.90         4 INCREMENTAL EXITOSA                0                  0            19650
+      1            0     2.60         5 INCREMENTAL EXITOSA                0                  0            19650
 
---- CONTROL DE CARGA (ejecución 1, INICIAL) ---
-Fuente    Destino            Extraidos Duplicados Corregidos Rechazados Validos Insertados Actualizados SinCambios
-------    -------            --------- ---------- ---------- ---------- ------- ---------- ------------ ----------
-ODOO      dw.Dim_Cliente           500          0          0          0     500        500            0          0
-ODOO      dw.Dim_Producto          100          0          0          0     100        100            0          0
-ODOO      dw.Dim_Sucursal            4          0          0          0       4          4            0          0
-ODOO      dw.Fact_Inventario       400          0          0          0     400        400            0          0
-CSV       dw.Fact_Tendencias        50          2          4          4      44         44            0          0
-CSV       dw.Fact_Ventas          5000        100        400        250    4650       4650            0          0
-ODOO      dw.Fact_Ventas          9000          0          0          0    9000       9000            0          0
-SQLSERVER dw.Fact_Ventas          6000          0          0          0    6000       6000            0          0
-
---- CONTROL DE CARGA (ejecución 2, INCREMENTAL) ---
+--- CONTROL DE CARGA (ejecución 1, INCREMENTAL) ---
 Fuente    Destino            Extraidos Duplicados Corregidos Rechazados Validos Insertados Actualizados SinCambios
 ------    -------            --------- ---------- ---------- ---------- ------- ---------- ------------ ----------
 ODOO      dw.Dim_Cliente           500          0          0          0     500          0            0        500
@@ -38,48 +25,24 @@ Validación del paquete con dtexec (código de salida)                          
 Ejecución 1: código de salida de dtexec                                               0              0              OK
 Ejecución 1: registrada por el paquete SSIS                                           SC360_Carga_DW SC360_Carga_DW OK
 Ejecución 1: estado                                                                   EXITOSA        EXITOSA        OK
-Ejecución 1 (INICIAL): Fact_Ventas ODOO = detalles de Odoo en staging                 9000           9000           OK
-Ejecución 1 (INICIAL): Fact_Ventas SQLSERVER = detalles de la fuente operacional      6000           6000           OK
-Ejecución 1 (INICIAL): Fact_Ventas CSV = histórico procesado por KNIME                4650           4650           OK
-Ejecución 1 (INICIAL): Fact_Ventas total de líneas                                    19650          19650          OK
-Ejecución 1 (INICIAL): Sin duplicados por sistema_origen + id_detalle_origen          0              0              OK
-Ejecución 1 (INICIAL): Ventas distintas (sistema + id_venta)                          9650           9650           OK
-Ejecución 1 (INICIAL): Clientes con compras                                           500            500            OK
-Ejecución 1 (INICIAL): Dim_Cliente = clientes de Odoo                                 500            500            OK
-Ejecución 1 (INICIAL): Dim_Producto = productos de Odoo                               100            100            OK
-Ejecución 1 (INICIAL): Dim_Sucursal = sucursales de Odoo                              4              4              OK
-Ejecución 1 (INICIAL): Fact_Tendencias = tendencias procesadas                        44             44             OK
-Ejecución 1 (INICIAL): Fact_Inventario = inventario de Odoo                           400            400            OK
-Ejecución 1 (INICIAL): Hechos con miembro desconocido                                 0              0              OK
-Ejecución 1 (INICIAL): Ingresos netos del DW = recalculados desde las fuentes         39246958.88    39246958.88    OK
-Ejecución 1 (INICIAL): Margen comercial del DW = recalculado desde las fuentes        11672936.93    11672936.93    OK
-Ejecución 1 (INICIAL): Última ejecución finalizada                                    EXITOSA        EXITOSA        OK
-Ejecución 1 (INICIAL): Rechazos en el DW en la última ejecución                       0              0              OK
-Ejecución 1 (INICIAL): Control: extraídos = válidos + rechazados + duplicados         0              0              OK
-Ejecución 1 (INICIAL): Control: válidos = insertados + actualizados + sin cambios     0              0              OK
-Ejecución 2: código de salida de dtexec                                               0              0              OK
-Ejecución 2: registrada por el paquete SSIS                                           SC360_Carga_DW SC360_Carga_DW OK
-Ejecución 2: estado                                                                   EXITOSA        EXITOSA        OK
-Ejecución 2 (INCREMENTAL): Fact_Ventas ODOO = detalles de Odoo en staging             9000           9000           OK
-Ejecución 2 (INCREMENTAL): Fact_Ventas SQLSERVER = detalles de la fuente operacional  6000           6000           OK
-Ejecución 2 (INCREMENTAL): Fact_Ventas CSV = histórico procesado por KNIME            4650           4650           OK
-Ejecución 2 (INCREMENTAL): Fact_Ventas total de líneas                                19650          19650          OK
-Ejecución 2 (INCREMENTAL): Sin duplicados por sistema_origen + id_detalle_origen      0              0              OK
-Ejecución 2 (INCREMENTAL): Ventas distintas (sistema + id_venta)                      9650           9650           OK
-Ejecución 2 (INCREMENTAL): Clientes con compras                                       500            500            OK
-Ejecución 2 (INCREMENTAL): Dim_Cliente = clientes de Odoo                             500            500            OK
-Ejecución 2 (INCREMENTAL): Dim_Producto = productos de Odoo                           100            100            OK
-Ejecución 2 (INCREMENTAL): Dim_Sucursal = sucursales de Odoo                          4              4              OK
-Ejecución 2 (INCREMENTAL): Fact_Tendencias = tendencias procesadas                    44             44             OK
-Ejecución 2 (INCREMENTAL): Fact_Inventario = inventario de Odoo                       400            400            OK
-Ejecución 2 (INCREMENTAL): Hechos con miembro desconocido                             0              0              OK
-Ejecución 2 (INCREMENTAL): Ingresos netos del DW = recalculados desde las fuentes     39246958.88    39246958.88    OK
-Ejecución 2 (INCREMENTAL): Margen comercial del DW = recalculado desde las fuentes    11672936.93    11672936.93    OK
-Ejecución 2 (INCREMENTAL): Última ejecución finalizada                                EXITOSA        EXITOSA        OK
-Ejecución 2 (INCREMENTAL): Rechazos en el DW en la última ejecución                   0              0              OK
-Ejecución 2 (INCREMENTAL): Control: extraídos = válidos + rechazados + duplicados     0              0              OK
-Ejecución 2 (INCREMENTAL): Control: válidos = insertados + actualizados + sin cambios 0              0              OK
-Ejecución 2: líneas de venta insertadas en la reejecución                             0              0              OK
-Ejecución 2: líneas sin cambios = total de Fact_Ventas                                19650          19650          OK
+Ejecución 1 (INCREMENTAL): Fact_Ventas ODOO = detalles de Odoo en staging             9000           9000           OK
+Ejecución 1 (INCREMENTAL): Fact_Ventas SQLSERVER = detalles de la fuente operacional  6000           6000           OK
+Ejecución 1 (INCREMENTAL): Fact_Ventas CSV = histórico procesado por KNIME            4650           4650           OK
+Ejecución 1 (INCREMENTAL): Fact_Ventas total de líneas                                19650          19650          OK
+Ejecución 1 (INCREMENTAL): Sin duplicados por sistema_origen + id_detalle_origen      0              0              OK
+Ejecución 1 (INCREMENTAL): Ventas distintas (sistema + id_venta)                      9650           9650           OK
+Ejecución 1 (INCREMENTAL): Clientes con compras                                       500            500            OK
+Ejecución 1 (INCREMENTAL): Dim_Cliente = clientes de Odoo                             500            500            OK
+Ejecución 1 (INCREMENTAL): Dim_Producto = productos de Odoo                           100            100            OK
+Ejecución 1 (INCREMENTAL): Dim_Sucursal = sucursales de Odoo                          4              4              OK
+Ejecución 1 (INCREMENTAL): Fact_Tendencias = tendencias procesadas                    44             44             OK
+Ejecución 1 (INCREMENTAL): Fact_Inventario = inventario de Odoo                       400            400            OK
+Ejecución 1 (INCREMENTAL): Hechos con miembro desconocido                             0              0              OK
+Ejecución 1 (INCREMENTAL): Ingresos netos del DW = recalculados desde las fuentes     39246958.88    39246958.88    OK
+Ejecución 1 (INCREMENTAL): Margen comercial del DW = recalculado desde las fuentes    11672936.93    11672936.93    OK
+Ejecución 1 (INCREMENTAL): Última ejecución finalizada                                EXITOSA        EXITOSA        OK
+Ejecución 1 (INCREMENTAL): Rechazos en el DW en la última ejecución                   0              0              OK
+Ejecución 1 (INCREMENTAL): Control: extraídos = válidos + rechazados + duplicados     0              0              OK
+Ejecución 1 (INCREMENTAL): Control: válidos = insertados + actualizados + sin cambios 0              0              OK
 
 RESULTADO: TODO OK

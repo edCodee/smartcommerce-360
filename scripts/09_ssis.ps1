@@ -18,17 +18,19 @@ New-Item -ItemType Directory -Path $evDir -Force | Out-Null
 $dtexec = Get-ChildItem -Path 'C:\Program Files\Microsoft SQL Server\*\DTS\Binn\DTExec.exe' -ErrorAction SilentlyContinue |
     Sort-Object { [int]($_.FullName -replace '.*Microsoft SQL Server\\(\d+)\\.*', '$1') } -Descending | Select-Object -First 1
 if (-not $dtexec) { throw 'No se encontró DTExec.exe' }
-$paqueteRaiz     = Join-Path $raiz 'ssis\SC360_Carga_DW.dtsx'
+$paqueteRaiz     = Join-Path $raiz 'ssis\SC360_SSIS\SC360_Carga_DW.dtsx'
 $paqueteProyecto = Join-Path $raiz 'ssis\SC360_SSIS\SC360_Carga_DW.dtsx'
 
 if ($Generar) {
     Write-Host '[SSIS] Generando el paquete con el modelo de objetos de SSIS (Windows PowerShell 5.1)...' -ForegroundColor Cyan
+    New-Item -ItemType Directory -Path (Split-Path -Parent $paqueteRaiz) -Force | Out-Null
     $gen = Join-Path $PSScriptRoot 'ssis\generar_paquete_ssis.ps1'
     $o = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $gen -Salida $paqueteRaiz -Servidor $cfg['SQL_SERVER'] -BaseOperacional $op -BaseDw $db -ArchivoConsulta (Join-Path $raiz 'sql\ssis\01_fuente_operacional.sql') 2>&1
     $texto = ($o | Out-String).Trim()
     if ($LASTEXITCODE -ne 0 -or $texto -notmatch 'PAQUETE_OK') { throw "La generación del paquete falló:`n$texto" }
     Write-Host "        $(($texto -split "`n" | Where-Object { $_ -match 'PAQUETE_OK' }) -join '')" -ForegroundColor Green
 }
+if ($Generar) { & (Join-Path $PSScriptRoot 'ssis\generar_proyecto_ssis.ps1') | Out-Host }
 $paquete = if (Test-Path -LiteralPath $paqueteProyecto) { $paqueteProyecto } else { $paqueteRaiz }
 if (-not (Test-Path -LiteralPath $paquete)) { throw "No existe el paquete $paquete (usar -Generar)" }
 
