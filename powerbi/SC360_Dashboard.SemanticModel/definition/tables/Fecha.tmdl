@@ -1,11 +1,11 @@
 table Fecha
-	lineageTag: 9b73dfca-e7ca-466d-84c1-799e8531324a
+	lineageTag: 0c70da43-4b0f-40d5-bf9a-9d75970fbc0c
 	dataCategory: Time
 
 	column sk_fecha
 		dataType: int64
 		isHidden
-		lineageTag: 8651d32e-8f4a-4ed8-b751-ec37bbdda851
+		lineageTag: c9660192-4de2-4b09-b710-5a67eade2a4a
 		summarizeBy: none
 		sourceColumn: sk_fecha
 
@@ -15,7 +15,7 @@ table Fecha
 		dataType: dateTime
 		isKey
 		formatString: dd/mm/yyyy
-		lineageTag: 7832fb81-0fed-4d71-aea8-4e0a3ac8b961
+		lineageTag: 4c5961eb-a11b-4353-bd88-b6be1a1b9956
 		summarizeBy: none
 		sourceColumn: Fecha
 
@@ -24,7 +24,7 @@ table Fecha
 	column 'Año'
 		dataType: int64
 		formatString: 0
-		lineageTag: 4707f6cf-b2c9-4926-9f86-3ee0f27a710a
+		lineageTag: 3fa529a0-7495-465e-95ab-59e5f6996164
 		summarizeBy: none
 		sourceColumn: Año
 
@@ -33,7 +33,7 @@ table Fecha
 	column Semestre
 		dataType: int64
 		formatString: #,0
-		lineageTag: b85f8839-cff9-4a30-8ba9-78d942ff4401
+		lineageTag: 214e73bb-e36c-411f-93d9-8875456746dc
 		summarizeBy: none
 		sourceColumn: Semestre
 
@@ -41,7 +41,7 @@ table Fecha
 
 	column Trimestre
 		dataType: string
-		lineageTag: 36b77f80-e417-4aa5-9fbd-4c71f040b3e4
+		lineageTag: 692a0ab4-840f-47a6-ad1c-5129566813a1
 		summarizeBy: none
 		sourceColumn: Trimestre
 
@@ -50,7 +50,7 @@ table Fecha
 	column MesNumero
 		dataType: int64
 		formatString: #,0
-		lineageTag: 13812a80-4b5d-4754-b69a-15552221cf6d
+		lineageTag: 23713da8-8fd9-4fbd-982c-f72ba84f701b
 		summarizeBy: none
 		sourceColumn: MesNumero
 
@@ -58,7 +58,7 @@ table Fecha
 
 	column Mes
 		dataType: string
-		lineageTag: b278c503-68cf-4395-a5c4-2642408c1d10
+		lineageTag: f2889499-fa7e-48fc-93b1-561a108c87e2
 		summarizeBy: none
 		sourceColumn: Mes
 		sortByColumn: MesNumero
@@ -67,7 +67,7 @@ table Fecha
 
 	column MesCorto
 		dataType: string
-		lineageTag: c3b4461b-b536-47e5-9e8a-f98b0b86ce0d
+		lineageTag: dd0c7ee7-a06a-4417-a7e6-eda69b52254b
 		summarizeBy: none
 		sourceColumn: MesCorto
 		sortByColumn: MesNumero
@@ -76,7 +76,7 @@ table Fecha
 
 	column 'AñoMes'
 		dataType: string
-		lineageTag: 5155cfd2-78c3-4e6f-9321-b4bf457c960d
+		lineageTag: dcde2b40-27c8-4d2b-82f1-769749446d46
 		summarizeBy: none
 		sourceColumn: AñoMes
 
@@ -84,7 +84,7 @@ table Fecha
 
 	column EtiquetaMes
 		dataType: string
-		lineageTag: 912213b0-6fc8-47ae-aa7d-d0c38eeea802
+		lineageTag: 71a64739-1582-4532-995a-1e864f29c742
 		summarizeBy: none
 		sourceColumn: EtiquetaMes
 		sortByColumn: 'AñoMes'
@@ -94,7 +94,7 @@ table Fecha
 	column Dia
 		dataType: int64
 		formatString: #,0
-		lineageTag: e5241757-8343-453a-a5e1-e2f535e51ddb
+		lineageTag: 95b9663b-be0f-48ba-8f56-aa43b60c953d
 		summarizeBy: none
 		sourceColumn: Dia
 
@@ -103,7 +103,7 @@ table Fecha
 	column DiaSemanaNumero
 		dataType: int64
 		formatString: #,0
-		lineageTag: 51fcb047-e716-4e95-8c33-da6793788998
+		lineageTag: f0517be5-f6b7-4882-bb39-cfc47a762362
 		summarizeBy: none
 		sourceColumn: DiaSemanaNumero
 
@@ -111,7 +111,7 @@ table Fecha
 
 	column DiaSemana
 		dataType: string
-		lineageTag: 2d63af85-fd34-4a7f-9a62-b1a6b01762be
+		lineageTag: 9b45ca3a-077c-4e68-87f4-db16eff0ed87
 		summarizeBy: none
 		sourceColumn: DiaSemana
 		sortByColumn: DiaSemanaNumero
@@ -121,7 +121,7 @@ table Fecha
 	column SemanaISO
 		dataType: int64
 		formatString: #,0
-		lineageTag: e667fcfc-1ade-41bc-8fc3-28f8a6411c53
+		lineageTag: 4bc66984-e24a-4d95-ac38-af52f2b0c56b
 		summarizeBy: none
 		sourceColumn: SemanaISO
 
@@ -129,7 +129,7 @@ table Fecha
 
 	column EsFinDeSemana
 		dataType: boolean
-		lineageTag: 7df9fffe-85b7-4e0b-bb54-0c13041d25cc
+		lineageTag: fea01bb4-ff4c-4c28-9ddd-853ade9315b1
 		summarizeBy: none
 		sourceColumn: EsFinDeSemana
 

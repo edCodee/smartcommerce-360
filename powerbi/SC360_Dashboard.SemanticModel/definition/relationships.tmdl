@@ -1,32 +1,32 @@
-relationship 2706d2ff-267a-4aaf-ad8d-13c34c77d38d
+relationship e05ae980-02aa-46a1-a629-c86e19975b52
 	fromColumn: Ventas.sk_fecha
 	toColumn: Fecha.sk_fecha
 
-relationship 1304b6dc-af54-41b6-b7c9-deef80eb78d1
+relationship 726de967-0dca-4b68-94e2-f582bf8fcd74
 	fromColumn: Ventas.sk_cliente
 	toColumn: Cliente.sk_cliente
 
-relationship 7563966a-68de-4d64-bb88-0aae39794794
+relationship 0401c7f5-538b-4f97-8bab-ddadd108b908
 	fromColumn: Ventas.sk_producto
 	toColumn: Producto.sk_producto
 
-relationship ff1aa5fa-0b3c-47bc-9b12-ebe000459e68
+relationship 2fc127af-7bc7-41f8-a74d-fb1e896ccab2
 	fromColumn: Ventas.sk_sucursal
 	toColumn: Sucursal.sk_sucursal
 
-relationship 5c5dfee4-9d7d-4a19-8b36-93dae0b4fcee
+relationship 90e405d9-5055-428f-bd45-870b1f7cb44c
 	fromColumn: Tendencias.sk_producto
 	toColumn: Producto.sk_producto
 
-relationship 22933329-4ea0-4b71-9a2d-38fa47abf367
+relationship ad049483-e44a-4a1a-9c30-d9fe3a4c705c
 	fromColumn: Tendencias.sk_fecha
 	toColumn: Fecha.sk_fecha
 
-relationship 40e1eca9-c1e6-4b4c-b513-74098711ef9b
+relationship 8a241565-c1ed-4dcc-9b92-b9acf950f2a2
 	fromColumn: Inventario.sk_producto
 	toColumn: Producto.sk_producto
 
-relationship dbcf92b4-d5e7-42e3-92e2-92bddc84eadb
+relationship 331961d6-c062-4d1b-9ef5-3df2ff8cd2c0
 	fromColumn: Inventario.sk_sucursal
 	toColumn: Sucursal.sk_sucursal
 

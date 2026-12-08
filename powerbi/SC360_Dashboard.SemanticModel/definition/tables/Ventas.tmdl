@@ -1,10 +1,10 @@
 table Ventas
-	lineageTag: 537d3424-7dc1-4d34-8942-76d7a1dd82ec
+	lineageTag: 9b4b1be1-ab1d-4934-bd03-31687c252b5a
 
 	column sk_venta_linea
 		dataType: int64
 		isHidden
-		lineageTag: 6d71cf77-004e-4aa9-9939-4bbf58283ffc
+		lineageTag: 9271d285-4658-4bbc-9f93-6aceca3d83fc
 		summarizeBy: none
 		sourceColumn: sk_venta_linea
 
@@ -13,7 +13,7 @@ table Ventas
 	column sk_fecha
 		dataType: int64
 		isHidden
-		lineageTag: 0ba09747-de84-4ae5-8311-8ba044f5e41f
+		lineageTag: 913552b4-b010-4c4e-a809-0bd6cd839e3e
 		summarizeBy: none
 		sourceColumn: sk_fecha
 
@@ -22,7 +22,7 @@ table Ventas
 	column sk_cliente
 		dataType: int64
 		isHidden
-		lineageTag: cd6e88d0-185f-4256-a738-6da3c58b52af
+		lineageTag: c63b7f22-3dba-4fed-92e0-83057b9c5c0c
 		summarizeBy: none
 		sourceColumn: sk_cliente
 
@@ -31,7 +31,7 @@ table Ventas
 	column sk_producto
 		dataType: int64
 		isHidden
-		lineageTag: cd22fde2-d88f-455c-9612-e5664e717909
+		lineageTag: ac9c28d5-f5b6-475f-b3d0-baef9289fbb7
 		summarizeBy: none
 		sourceColumn: sk_producto
 
@@ -40,7 +40,7 @@ table Ventas
 	column sk_sucursal
 		dataType: int64
 		isHidden
-		lineageTag: 1c766b69-4661-4c1d-9028-152d894bd481
+		lineageTag: 70a8271d-1890-457a-8ba7-429ae787e23d
 		summarizeBy: none
 		sourceColumn: sk_sucursal
 
@@ -48,7 +48,7 @@ table Ventas
 
 	column SistemaOrigen
 		dataType: string
-		lineageTag: adb1f0f7-2ea3-4ba8-a153-df9dc262dee4
+		lineageTag: e5b776a1-e8e7-4060-9770-7d0e7becc7b8
 		summarizeBy: none
 		sourceColumn: SistemaOrigen
 
@@ -56,7 +56,7 @@ table Ventas
 
 	column IdVenta
 		dataType: string
-		lineageTag: d45265ad-5fe4-4d99-abef-e05187986e0d
+		lineageTag: 8ec195a9-f444-4c2b-ad6e-4ef61158785c
 		summarizeBy: none
 		sourceColumn: IdVenta
 
@@ -64,7 +64,7 @@ table Ventas
 
 	column IdDetalle
 		dataType: string
-		lineageTag: d6a5c21a-4983-45d2-baba-0a81bf3e3d33
+		lineageTag: 44bf9bf0-0cfa-47e4-9acc-8f1564ab6b9f
 		summarizeBy: none
 		sourceColumn: IdDetalle
 
@@ -73,7 +73,7 @@ table Ventas
 	column Cantidad
 		dataType: int64
 		formatString: #,0
-		lineageTag: b5946476-8dda-43e5-9b16-e6354d3b790e
+		lineageTag: d71102dd-78e8-42a7-a1ad-b29f2cfc3d9d
 		summarizeBy: sum
 		sourceColumn: Cantidad
 
@@ -82,7 +82,7 @@ table Ventas
 	column PrecioUnitario
 		dataType: double
 		formatString: \$#,0.00
-		lineageTag: 5f7d2d62-0070-4316-8791-97700137102b
+		lineageTag: 9adc347a-45a4-4370-8401-3b5e06262714
 		summarizeBy: sum
 		sourceColumn: PrecioUnitario
 
@@ -91,7 +91,7 @@ table Ventas
 	column Descuento
 		dataType: double
 		formatString: 0.00%
-		lineageTag: da4313ed-8aa8-4ce3-9ea9-faf58fa55ff0
+		lineageTag: 13391e07-b464-4b2c-b218-eb1bf997518c
 		summarizeBy: sum
 		sourceColumn: Descuento
 
@@ -100,7 +100,7 @@ table Ventas
 	column CostoUnitario
 		dataType: double
 		formatString: \$#,0.00
-		lineageTag: 49aeb33a-094b-480d-ab74-113256a755dd
+		lineageTag: e25eff90-c14b-4e6b-a3a2-48f6a7c97e94
 		summarizeBy: sum
 		sourceColumn: CostoUnitario
 
@@ -109,7 +109,7 @@ table Ventas
 	column TotalBruto
 		dataType: double
 		formatString: \$#,0.00
-		lineageTag: f6f88019-8702-42d1-a2a3-e5e1935d8edd
+		lineageTag: cf13ef92-cc71-4e06-8b47-f3504fd4ae24
 		summarizeBy: sum
 		sourceColumn: TotalBruto
 
@@ -118,7 +118,7 @@ table Ventas
 	column TotalNeto
 		dataType: double
 		formatString: \$#,0.00
-		lineageTag: 64cb4319-5b69-4783-84ca-5dc814bb5638
+		lineageTag: c6b210b4-269c-494d-b880-99d8b2780223
 		summarizeBy: sum
 		sourceColumn: TotalNeto
 
@@ -127,7 +127,7 @@ table Ventas
 	column CostoTotal
 		dataType: double
 		formatString: \$#,0.00
-		lineageTag: 2fb27d72-2981-4435-aa96-249539f822b9
+		lineageTag: 8bc7b5d1-7431-4383-b395-ca1641f8fc75
 		summarizeBy: sum
 		sourceColumn: CostoTotal
 
@@ -136,7 +136,7 @@ table Ventas
 	column MargenComercial
 		dataType: double
 		formatString: \$#,0.00
-		lineageTag: f52e4596-3ad1-4c21-a466-4bbb304fd7ca
+		lineageTag: 6a0ba985-c986-414c-90de-dfd478b9fce5
 		summarizeBy: sum
 		sourceColumn: MargenComercial
 

@@ -1,10 +1,10 @@
 table Producto
-	lineageTag: bb3beeab-50b3-438e-a1f3-1ab08b6348d5
+	lineageTag: 86febbcc-9dbc-42b1-a4f6-f31e6570d874
 
 	column sk_producto
 		dataType: int64
 		isHidden
-		lineageTag: 861b83ae-e47e-4ec1-acee-b3650328e05e
+		lineageTag: f1c54bb6-1812-43f6-800b-2be4057d8861
 		summarizeBy: none
 		sourceColumn: sk_producto
 
@@ -12,7 +12,7 @@ table Producto
 
 	column IdProducto
 		dataType: string
-		lineageTag: 8a2fe2b0-2d5d-4ab3-a9ff-44ba319499dd
+		lineageTag: 1f763fd4-18d1-49a4-8522-1d25cb4ba5d0
 		summarizeBy: none
 		sourceColumn: IdProducto
 
@@ -20,7 +20,7 @@ table Producto
 
 	column Producto
 		dataType: string
-		lineageTag: e851e7fa-204d-49dc-8847-b601708410d2
+		lineageTag: 3def4a0b-71d0-46ad-98a5-2d8d3f214b6c
 		summarizeBy: none
 		sourceColumn: Producto
 
@@ -28,7 +28,7 @@ table Producto
 
 	column IdCategoria
 		dataType: string
-		lineageTag: 803269a4-831a-4c5d-81ef-327a0b49d957
+		lineageTag: 5d3f4beb-bdad-4c59-b539-3c4af9a9c15e
 		summarizeBy: none
 		sourceColumn: IdCategoria
 
@@ -36,7 +36,7 @@ table Producto
 
 	column Categoria
 		dataType: string
-		lineageTag: 85fd861a-ec8d-4ce7-8dce-e4511f62a17e
+		lineageTag: af36e950-3a9f-428a-89da-54bfc5e1ec98
 		summarizeBy: none
 		sourceColumn: Categoria
 
@@ -45,7 +45,7 @@ table Producto
 	column PrecioLista
 		dataType: double
 		formatString: \$#,0.00
-		lineageTag: 09a4cefd-bdf3-4c3b-aca3-abd67a9ba2fa
+		lineageTag: ba1bb648-7039-47fe-9dcf-0388c0eb331a
 		summarizeBy: none
 		sourceColumn: PrecioLista
 
@@ -54,7 +54,7 @@ table Producto
 	column CostoLista
 		dataType: double
 		formatString: \$#,0.00
-		lineageTag: 259fa949-ca32-4327-a4e2-d81c1184f43c
+		lineageTag: 4984ad74-be28-496c-bf17-2cf7f3152b9a
 		summarizeBy: none
 		sourceColumn: CostoLista
 

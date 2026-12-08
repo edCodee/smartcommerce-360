@@ -1,10 +1,10 @@
 table Sucursal
-	lineageTag: a0a537f7-77a0-4d1c-a66a-db3d3c2b642f
+	lineageTag: 07a2095f-0fd8-4d1b-a836-fd85b80f1c45
 
 	column sk_sucursal
 		dataType: int64
 		isHidden
-		lineageTag: 1c87dee9-e8ba-4c33-a339-d1ffb8d9d5b0
+		lineageTag: b08a05b3-dddc-410d-af65-a69f1ba0cea5
 		summarizeBy: none
 		sourceColumn: sk_sucursal
 
@@ -12,7 +12,7 @@ table Sucursal
 
 	column IdSucursal
 		dataType: string
-		lineageTag: f67db6df-5717-47d9-b3b7-aa237530b9c9
+		lineageTag: 65f0fc82-c037-4549-bf00-3a2fb8a76604
 		summarizeBy: none
 		sourceColumn: IdSucursal
 
@@ -20,7 +20,7 @@ table Sucursal
 
 	column Sucursal
 		dataType: string
-		lineageTag: 6ca8a674-ba0b-4939-8baa-e8398791ebe5
+		lineageTag: 3224034d-d95a-41de-ba38-cf4888ed7f53
 		summarizeBy: none
 		sourceColumn: Sucursal
 
@@ -28,7 +28,7 @@ table Sucursal
 
 	column Ciudad
 		dataType: string
-		lineageTag: fdef6c30-444a-4dbd-8a73-51669c78b746
+		lineageTag: 9b4c9e9f-fcea-4d8b-88c0-b4e8691f9d5c
 		summarizeBy: none
 		sourceColumn: Ciudad
 

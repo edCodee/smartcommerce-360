@@ -1,10 +1,10 @@
 expression Servidor = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: b0decd1c-b932-4ab4-8b84-4c484d09f254
+	lineageTag: 73758166-e527-4ce0-b30a-032ae1b90642
 
 	annotation PBI_ResultType = Text
 
 expression BaseDatos = "SC360_DW" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: bc4a6bfe-3ccb-4d4c-92e0-80b3b6e67d36
+	lineageTag: 84ce0ba6-e6d4-4b25-b2b1-7a015d2028be
 
 	annotation PBI_ResultType = Text
 

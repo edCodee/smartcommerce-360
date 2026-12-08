@@ -1,10 +1,10 @@
 table Cliente
-	lineageTag: f48d9d25-9dab-40ab-a961-d82d36d4b54b
+	lineageTag: 5113346b-d7da-4341-8800-6a0906630589
 
 	column sk_cliente
 		dataType: int64
 		isHidden
-		lineageTag: ae3c0f52-0a27-4134-b29d-8ada6800b62e
+		lineageTag: aa6467db-a5ce-4951-be7b-6981d1f1f4e5
 		summarizeBy: none
 		sourceColumn: sk_cliente
 
@@ -12,7 +12,7 @@ table Cliente
 
 	column IdCliente
 		dataType: string
-		lineageTag: 696aa22d-4b9d-475a-bb30-afb6dcfa70a5
+		lineageTag: a56f951e-e14a-4a19-b359-33a80908c75d
 		summarizeBy: none
 		sourceColumn: IdCliente
 
@@ -20,7 +20,7 @@ table Cliente
 
 	column Cliente
 		dataType: string
-		lineageTag: bcbc476c-37d0-4041-bb50-b86d87f71470
+		lineageTag: 7543d4c1-6e57-448a-9770-6bd96f076a0c
 		summarizeBy: none
 		sourceColumn: Cliente
 
@@ -29,7 +29,7 @@ table Cliente
 	column Edad
 		dataType: int64
 		formatString: #,0
-		lineageTag: e3a2e8ad-d228-425d-bc2a-4d1187ea7c3f
+		lineageTag: c4f219e6-586b-4bca-8a43-46281e138bd3
 		summarizeBy: none
 		sourceColumn: Edad
 
@@ -37,7 +37,7 @@ table Cliente
 
 	column RangoEdad
 		dataType: string
-		lineageTag: c58c6364-6617-41e3-99d6-7e60bab0e8f9
+		lineageTag: 1a587084-7b90-4a80-8f74-adadb648ea59
 		summarizeBy: none
 		sourceColumn: RangoEdad
 
@@ -45,7 +45,7 @@ table Cliente
 
 	column Ciudad
 		dataType: string
-		lineageTag: d02fcb00-5bcd-4fbc-8e16-991056fc0e8f
+		lineageTag: b9689f23-0e91-4ca0-a718-537ce8322e96
 		summarizeBy: none
 		sourceColumn: Ciudad
 

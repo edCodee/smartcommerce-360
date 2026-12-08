@@ -1,10 +1,10 @@
 table Tendencias
-	lineageTag: 94140c49-f664-40ff-a101-7e38af839517
+	lineageTag: a459c7e8-7635-432c-9703-11734dd0d220
 
 	column sk_tendencia
 		dataType: int64
 		isHidden
-		lineageTag: c9eede21-6a44-4b95-a95d-a3167b4dab6a
+		lineageTag: 7eda0cbe-66b7-4fb7-9c14-19f40679d662
 		summarizeBy: none
 		sourceColumn: sk_tendencia
 
@@ -12,7 +12,7 @@ table Tendencias
 
 	column IdTendencia
 		dataType: string
-		lineageTag: 0b8550f0-e576-4e9a-a6a9-9f722d3f8cf3
+		lineageTag: 20a13f43-010e-4449-9d63-fefe7791feb0
 		summarizeBy: none
 		sourceColumn: IdTendencia
 
@@ -21,7 +21,7 @@ table Tendencias
 	column sk_producto
 		dataType: int64
 		isHidden
-		lineageTag: d2a9ddf9-3b98-43ed-8bf4-6af9c8a16df5
+		lineageTag: 5134ce00-3eb3-41e0-8b73-7a3df29328f6
 		summarizeBy: none
 		sourceColumn: sk_producto
 
@@ -30,7 +30,7 @@ table Tendencias
 	column sk_fecha
 		dataType: int64
 		isHidden
-		lineageTag: 8678624e-705b-4f07-9547-5b6d6b242813
+		lineageTag: c8bce249-e764-493d-b410-e1047f34df61
 		summarizeBy: none
 		sourceColumn: sk_fecha
 
@@ -39,7 +39,7 @@ table Tendencias
 	column FactorTendencia
 		dataType: double
 		formatString: 0.00%
-		lineageTag: b2e9c274-c022-444a-a878-66bceaf98cc2
+		lineageTag: feccb2fd-81f3-4f62-91e3-ad2bd1421fff
 		summarizeBy: sum
 		sourceColumn: FactorTendencia
 
@@ -47,7 +47,7 @@ table Tendencias
 
 	column Justificacion
 		dataType: string
-		lineageTag: b4b6c1c7-a01a-4db2-8b22-501292a25cc3
+		lineageTag: 3f0c5008-f457-4f99-a12b-07e45b5b04d8
 		summarizeBy: none
 		sourceColumn: Justificacion
 

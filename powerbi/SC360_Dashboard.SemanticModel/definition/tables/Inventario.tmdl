@@ -1,10 +1,10 @@
 table Inventario
-	lineageTag: ea1d268c-6e11-4d86-9b91-72f75fdf0c89
+	lineageTag: 68067136-33ce-422b-8e86-adfd4018c0ce
 
 	column sk_producto
 		dataType: int64
 		isHidden
-		lineageTag: 45094eda-fa48-422d-8c9d-f4c6091705be
+		lineageTag: 7276fbb8-7c73-43c6-9546-b819e8ccc5bc
 		summarizeBy: none
 		sourceColumn: sk_producto
 
@@ -13,7 +13,7 @@ table Inventario
 	column sk_sucursal
 		dataType: int64
 		isHidden
-		lineageTag: b2ac2adb-ec82-48f3-89bc-5c41d7f8595d
+		lineageTag: f3b63785-45ae-45a3-ba70-f8d174b69f8e
 		summarizeBy: none
 		sourceColumn: sk_sucursal
 
@@ -22,7 +22,7 @@ table Inventario
 	column Stock
 		dataType: int64
 		formatString: #,0
-		lineageTag: 1eb83477-856c-4f7f-a820-4244ff6a2736
+		lineageTag: 937fbb41-8e7c-4185-92e6-af293663aa8d
 		summarizeBy: sum
 		sourceColumn: Stock
 
