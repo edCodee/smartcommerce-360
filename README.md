@@ -1,5 +1,7 @@
 # SmartCommerce 360
 
+> **Para replicar el proyecto desde cero: [docs/11_guia_replicacion.md](docs/11_guia_replicacion.md)**
+
 Plataforma integral de inteligencia comercial que integra Odoo 16, una base operacional en SQL Server y archivos CSV históricos en un Data Warehouse, con dashboard en Power BI, segmentación de clientes con K-Means, API REST y aplicación Flutter.
 
 Proyecto académico de Integración de Sistemas (octavo semestre).
@@ -79,6 +81,8 @@ Requisitos: KNIME 5.12 con la extensión *KNIME Microsoft JDBC Driver For SQL Se
 | 18   | pwsh scripts/13_api.ps1 -Iniciar                                           | Levanta la API en http://localhost:8000 (documentación en /docs)                                                                                                            |
 | 19   | pwsh scripts/14_flutter.ps1                                                | Verifica la app Flutter: dependencias, análisis estático, pruebas y compilación web                                                                                         |
 | 20   | pwsh scripts/14_flutter.ps1 -Ejecutar -Dispositivo edge                    | Ejecuta la app (edge, chrome, windows o id del emulador); levanta la API si no está activa                                                                                  |
+| 21   | pwsh scripts/15_auditoria.ps1                                              | Audita los entregables, la ausencia de secretos y la higiene del repositorio                                                                                                |
+| 22   | pwsh scripts/16_verificar_todo.ps1                                         | Verificación integral de extremo a extremo: Odoo, datos, KNIME, SSIS, procedimientos, actualización, API y Flutter                                                          |
 
 Esta tabla se completa en cada fase.
 
@@ -123,3 +127,21 @@ Esta tabla se completa en cada fase.
 - fuentes/ es de solo lectura. Verificación: `pwsh scripts/hash_fuentes.ps1 -Verificar`
 - Ninguna credencial va en el código; viven en .env, que genera scripts/00_preparar_entorno.ps1 y nunca se versiona.
 - El módulo smartcommerce360 fue provisto por la asignatura (licencia LGPL-3).
+
+## Documentación
+
+| Documento                                                          | Contenido                                                                        |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| [docs/00_fase0_entorno.md](docs/00_fase0_entorno.md)               | Fase 0 - Verificación del entorno y organización                                 |
+| [docs/01_fase1_odoo.md](docs/01_fase1_odoo.md)                     | Fase 1 - Odoo 16, módulo SmartCommerce 360 y servicios de extracción             |
+| [docs/02_fase2_fuentes.md](docs/02_fase2_fuentes.md)               | Fase 2 - Fuente operacional SQL Server, archivos CSV y correspondencia de claves |
+| [docs/03_fase3_knime_staging.md](docs/03_fase3_knime_staging.md)   | Fase 3 - Staging Area en SQL Server y ETL con KNIME                              |
+| [docs/04_fase4_data_warehouse.md](docs/04_fase4_data_warehouse.md) | Fase 4 - Data Warehouse dimensional (SC360_DW)                                   |
+| [docs/05_fase5_ssis.md](docs/05_fase5_ssis.md)                     | Fase 5 - SSIS: integración, calidad de datos y carga incremental                 |
+| [docs/06_fase6_procedimientos.md](docs/06_fase6_procedimientos.md) | Fase 6 - Procedimientos almacenados parametrizados                               |
+| [docs/07_fase7_power_bi.md](docs/07_fase7_power_bi.md)             | Fase 7 - Dashboard en Power BI                                                   |
+| [docs/08_fase8_kmeans.md](docs/08_fase8_kmeans.md)                 | Fase 8 - Segmentación de clientes con K-Means                                    |
+| [docs/09_fase9_api_rest.md](docs/09_fase9_api_rest.md)             | Fase 9 - API REST                                                                |
+| [docs/10_fase10_flutter.md](docs/10_fase10_flutter.md)             | Fase 10 - Aplicación Flutter                                                     |
+| [docs/11_guia_replicacion.md](docs/11_guia_replicacion.md)         | Guía de replicación desde cero                                                   |
+| [docs/api/openapi.json](docs/api/openapi.json)                     | Contrato OpenAPI de la API REST                                                  |
