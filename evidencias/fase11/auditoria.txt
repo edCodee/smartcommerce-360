@@ -1,4 +1,4 @@
-=== AUDITORIA DEL REPOSITORIO - 2026-12-08 04:31:55 ===
+=== AUDITORIA DEL REPOSITORIO - 2026-12-08 04:36:55 ===
 
 --- ENTREGABLES DEL ENUNCIADO ---
 Entregable                              Archivos Minimo Ejemplo                                         Estado
@@ -17,10 +17,10 @@ Power BI (.pbix y proyecto .pbip)              2      2 powerbi/SC360_Dashboard.
 Código Python de K-Means                       4      3 ml/requirements-lock.txt                        OK
 API REST                                      19     10 api/app/__init__.py                             OK
 Proyecto Flutter                              15     10 app/lib/api/cliente_api.dart                    OK
-Scripts de automatización                     26     15 scripts/00_preparar_entorno.ps1                 OK
+Scripts de automatización                     27     15 scripts/00_preparar_entorno.ps1                 OK
 README                                         1      1 README.md                                       OK
 Documentación por fase                        12     11 docs/00_fase0_entorno.md                        OK
-Informe técnico                                0      1                                                 PENDIENTE
+Informe técnico                                5      1 docs/informe/estilo.css                         OK
 
 --- CONTROLES ---
 Grupo         Control                                                                              Esperado Obtenido                 Estado
@@ -34,15 +34,15 @@ Datos         Filas de datos/rechazados/duplicados.csv                          
 Datos         Fuentes originales intactas (SHA256)                                                 SI       SI                       OK
 Seguridad     .env publicado en git                                                                NO       NO                       OK
 Seguridad     Contraseñas del .env (4) en la versión actual                                        0        0                        OK
-Seguridad     Contraseñas del .env en todo el historial (33 commits)                               0        0                        OK
+Seguridad     Contraseñas del .env en todo el historial (35 commits)                               0        0                        OK
 Seguridad     Contraseñas dentro de archivos comprimidos (2: .knwf y .pbix)                        0        0                        OK
 Seguridad     Gitleaks sobre todo el historial de git (código de salida)                           0        0                        OK
 Higiene       Artefactos generados publicados (.venv, bin, obj, build, caché, archivos de usuario) 0        0                        OK
 Higiene       Archivos mayores a 50 MB                                                             0        0                        OK
-Higiene       Archivos publicados / tamaño total                                                   INFO     293 archivos / 5 MB      INFO
+Higiene       Archivos publicados / tamaño total                                                   INFO     299 archivos / 6 MB      INFO
 Documentación Criterios de cierre sin marcar en docs/                                              0        0                        OK
 Documentación Fases 0 a 10 con evidencia publicada                                                 todas    todas                    OK
-README        Scripts numerados citados (16)                                                       todos    todos                    OK
+README        Scripts numerados citados (17)                                                       todos    todos                    OK
 README        Documentos de fase citados (12)                                                      todos    todos                    OK
 Git           Árbol de trabajo limpio al iniciar la auditoría                                      0        0                        OK
 Git           Rama main sincronizada con GitHub (atrás/adelante)                                   0/0      0/0                      OK
@@ -53,10 +53,10 @@ GitHub        Issues de fase (abiertos / cerrados)                              
 --- ARCHIVOS MAS GRANDES ---
 Archivo                                   MB
 -------                                   --
+docs/informe_tecnico.pdf                0.96
 powerbi/SC360_Dashboard.pbix            0.72
 fuentes/generados/ventas_postgresql.sql 0.44
 fuentes/generados/ventas_sqlserver.sql  0.44
 knime/SC360_ETL.knwf                    0.35
-fuentes/generados/ventas_historicas.csv 0.32
 
-RESULTADO: 0 fallas, 2 pendientes
+RESULTADO: 0 fallas, 1 pendientes
