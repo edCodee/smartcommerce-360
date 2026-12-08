@@ -71,6 +71,7 @@ Requisitos: KNIME 5.12 con la extensión *KNIME Microsoft JDBC Driver For SQL Se
 | 10   | pwsh scripts/07_data_warehouse.ps1                              | Crea SC360_DW (dimensiones, hechos, control del ETL y Dim_Fecha) y verifica estructura, fórmulas e integridad                                                               |
 | 11   | pwsh scripts/08_integracion_dw.ps1                              | Instala la integración del DW (esquema etl) que orquesta SSIS; con -Probar la simula dos veces, la verifica y deja el DW vacío                                              |
 | 12   | pwsh scripts/09_ssis.ps1 -Ejecuciones 2                         | Ejecuta el paquete SSIS con dtexec (carga inicial e incremental) y verifica el DW contra las fuentes; -Generar recrea el paquete                                            |
+| 13   | pwsh scripts/10_procedimientos.ps1                              | Instala los procedimientos rpt (ventas por rango, ranking de productos y comportamiento de clientes) y los valida contra el DW                                              |
 
 Esta tabla se completa en cada fase.
 
