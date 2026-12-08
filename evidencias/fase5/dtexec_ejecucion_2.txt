@@ -1,0 +1,10 @@
+Microsoft (R) SQL Server Execute Package Utility
+Version 17.0.1000.7 for 64-bit
+Copyright (C) 2025 Microsoft. All rights reserved.
+
+Started:  2:39:14 AM
+DTExec: The package execution returned DTSER_SUCCESS (0).
+Started:  2:39:14 AM
+Finished: 2:39:14 AM
+Elapsed:  0.907 seconds
+

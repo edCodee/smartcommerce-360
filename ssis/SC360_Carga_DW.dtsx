@@ -1,0 +1,799 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/8/2026 2:39:09 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-UQ76KUM"
+  DTS:CreatorName="DESKTOP-UQ76KUM\Joel"
+  DTS:Description="SmartCommerce 360: extrae ventas de SQL Server operacional, integra Odoo, SQL Server y CSV, y carga el Data Warehouse de forma incremental."
+  DTS:DTSID="{847C0F7C-9609-4B41-9D07-64C12553157F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="SC360_Carga_DW"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{2356AFE3-573E-4575-A122-A48B5034ABF2}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:Description="OLE DB Driver 19 for SQL Server, autenticación de Windows, base SC360_DW"
+      DTS:DTSID="{C9678135-C723-4ED5-9B9B-2D46A8EBC400}"
+      DTS:ObjectName="CM_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=SC360_DW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Trust Server Certificate=True;Application Name=SC360_SSIS;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Operacional]"
+      DTS:CreationName="OLEDB"
+      DTS:Description="OLE DB Driver 19 for SQL Server, autenticación de Windows, base SC360_Operacional"
+      DTS:DTSID="{A5A426D8-35FB-40C8-B4C7-6EE07FB9E7A2}"
+      DTS:ObjectName="CM_Operacional">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=SC360_Operacional;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Trust Server Certificate=True;Application Name=SC360_SSIS;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Cargar dimensiones"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Dim_Cliente, Dim_Producto y Dim_Sucursal desde Odoo (staging): MERGE por clave de negocio, SCD tipo 1"
+      DTS:DTSID="{0869DF00-8792-4C5A-9855-F4DA57DA4697}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar dimensiones"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C9678135-C723-4ED5-9B9B-2D46A8EBC400}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_cargar_dimensiones" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Cargar Fact_Ventas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Integra Odoo, SQL Server y CSV; homologa, valida relaciones y carga incremental por sistema_origen + id_detalle"
+      DTS:DTSID="{E38693BB-9289-4A50-8E86-E8BFFE6A4926}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar Fact_Ventas"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C9678135-C723-4ED5-9B9B-2D46A8EBC400}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_cargar_ventas" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Cargar tendencias e inventario"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Fact_Tendencias (producto-fecha) y Fact_Inventario (producto-sucursal)"
+      DTS:DTSID="{ED53C721-B850-47E1-907D-9D34997A16AC}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar tendencias e inventario"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C9678135-C723-4ED5-9B9B-2D46A8EBC400}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_cargar_tendencias_inventario" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extraer ventas SQL Server"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Flujo de datos: origen OLE DB (fuente operacional) hacia etl.ventas_sqlserver (DW)"
+      DTS:DTSID="{5E986B54-63CE-4D81-8376-54C77A263CC2}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extraer ventas SQL Server"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extraer ventas SQL Server\Aterrizaje DW"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="Carga rápida en etl.ventas_sqlserver; la homologación y validación las hace etl.usp_cargar_ventas"
+              name="Aterrizaje DW"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[etl].[ventas_sqlserver]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].Columns[id_detalle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="id_detalle"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[id_detalle]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_detalle]" />
+                    <inputColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].Columns[id_venta]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="id_venta"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[id_venta]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_venta]" />
+                    <inputColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].Columns[id_cliente]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="12"
+                      cachedName="id_cliente"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[id_cliente]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_cliente]" />
+                    <inputColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].Columns[id_sucursal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="12"
+                      cachedName="id_sucursal"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[id_sucursal]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_sucursal]" />
+                    <inputColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].Columns[fecha]"
+                      cachedDataType="dbDate"
+                      cachedName="fecha"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[fecha]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[fecha]" />
+                    <inputColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].Columns[id_producto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="12"
+                      cachedName="id_producto"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[id_producto]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_producto]" />
+                    <inputColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].Columns[cantidad]"
+                      cachedDataType="i4"
+                      cachedName="cantidad"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[cantidad]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[cantidad]" />
+                    <inputColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].Columns[precio_unitario]"
+                      cachedDataType="numeric"
+                      cachedName="precio_unitario"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[precio_unitario]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[precio_unitario]" />
+                    <inputColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].Columns[descuento]"
+                      cachedDataType="numeric"
+                      cachedName="descuento"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[descuento]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[descuento]" />
+                    <inputColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].Columns[costo_unitario]"
+                      cachedDataType="numeric"
+                      cachedName="costo_unitario"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[costo_unitario]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[costo_unitario]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[id_detalle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="id_detalle" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[id_venta]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="id_venta" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[id_cliente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="id_cliente" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[id_sucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="id_sucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[fecha]"
+                      dataType="dbDate"
+                      name="fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[id_producto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="id_producto" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[cantidad]"
+                      dataType="i4"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[precio_unitario]"
+                      dataType="numeric"
+                      name="precio_unitario"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[descuento]"
+                      dataType="numeric"
+                      name="descuento"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[costo_unitario]"
+                      dataType="numeric"
+                      name="costo_unitario"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input].ExternalColumns[fecha_extraccion]"
+                      dataType="dbTimeStamp2"
+                      name="fecha_extraccion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraer ventas SQL Server\Aterrizaje DW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Aterrizaje DW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraer ventas SQL Server\Aterrizaje DW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extraer ventas SQL Server\Origen operacional"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="Detalle de ventas con su cabecera (LEFT JOIN) desde la fuente operacional"
+              name="Origen operacional"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT d.id_detalle, d.id_venta, v.id_cliente, v.id_sucursal, v.fecha,
+       d.id_producto, d.cantidad, d.precio_unitario, d.descuento, d.costo_unitario
+FROM dbo.detalle_ventas AS d
+LEFT JOIN dbo.ventas AS v ON v.id_venta = d.id_venta</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraer ventas SQL Server\Origen operacional.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Operacional]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Operacional]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_detalle]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[id_detalle]"
+                      length="20"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_detalle]"
+                      name="id_detalle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_venta]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[id_venta]"
+                      length="20"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_venta]"
+                      name="id_venta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_cliente]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[id_cliente]"
+                      length="12"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_cliente]"
+                      name="id_cliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_sucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[id_sucursal]"
+                      length="12"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_sucursal]"
+                      name="id_sucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[fecha]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[fecha]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[fecha]"
+                      name="fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_producto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[id_producto]"
+                      length="12"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[id_producto]"
+                      name="id_producto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[cantidad]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[cantidad]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[cantidad]"
+                      name="cantidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[precio_unitario]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[precio_unitario]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[precio_unitario]"
+                      name="precio_unitario"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[descuento]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[descuento]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[descuento]"
+                      name="descuento"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[costo_unitario]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[costo_unitario]"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].Columns[costo_unitario]"
+                      name="costo_unitario"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[id_detalle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="id_detalle" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[id_venta]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="id_venta" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[id_cliente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="id_cliente" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[id_sucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="id_sucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[fecha]"
+                      dataType="dbDate"
+                      name="fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[id_producto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="id_producto" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[cantidad]"
+                      dataType="i4"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[precio_unitario]"
+                      dataType="numeric"
+                      name="precio_unitario"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[descuento]"
+                      dataType="numeric"
+                      name="descuento"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output].ExternalColumns[costo_unitario]"
+                      dataType="numeric"
+                      name="costo_unitario"
+                      precision="12"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[id_detalle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[id_detalle]"
+                      name="id_detalle" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[id_venta]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[id_venta]"
+                      name="id_venta" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[id_cliente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[id_cliente]"
+                      name="id_cliente" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[id_sucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[id_sucursal]"
+                      name="id_sucursal" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[fecha]"
+                      dataType="dbDate"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[fecha]"
+                      name="fecha" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[id_producto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[id_producto]"
+                      name="id_producto" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[cantidad]"
+                      dataType="i4"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[cantidad]"
+                      name="cantidad" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[precio_unitario]"
+                      dataType="numeric"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[precio_unitario]"
+                      name="precio_unitario"
+                      precision="12"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[descuento]"
+                      dataType="numeric"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[descuento]"
+                      name="descuento"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[costo_unitario]"
+                      dataType="numeric"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[costo_unitario]"
+                      name="costo_unitario"
+                      precision="12"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extraer ventas SQL Server.Paths[OLE DB Source Output]"
+              endId="Package\Extraer ventas SQL Server\Aterrizaje DW.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Extraer ventas SQL Server\Origen operacional.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Finalizar ejecución"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Marca la ejecución como EXITOSA con el resumen de la carga"
+      DTS:DTSID="{9B48E51E-02FC-449B-8748-280BF636F579}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Finalizar ejecución"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C9678135-C723-4ED5-9B9B-2D46A8EBC400}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_finalizar_ejecucion" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Iniciar ejecución"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Abre la ejecución en ctl.Ejecucion_ETL (INICIAL o INCREMENTAL) y vacía el aterrizaje"
+      DTS:DTSID="{415001E7-78B6-41B4-AC15-7499DE1C1693}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Iniciar ejecución"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C9678135-C723-4ED5-9B9B-2D46A8EBC400}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_iniciar_ejecucion @proceso = 'SC360_Carga_DW'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{243E71E1-2E70-49F4-B1F2-4FB205F2BF3A\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{243E71E1-2E70-49F4-B1F2-4FB205F2BF3A}"
+      DTS:From="Package\Cargar Fact_Ventas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{243E71E1-2E70-49F4-B1F2-4FB205F2BF3A}"
+      DTS:To="Package\Cargar tendencias e inventario" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{6FECBFA7-A7CE-49AB-AD69-95A1BEB56700\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{6FECBFA7-A7CE-49AB-AD69-95A1BEB56700}"
+      DTS:From="Package\Extraer ventas SQL Server"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{6FECBFA7-A7CE-49AB-AD69-95A1BEB56700}"
+      DTS:To="Package\Cargar dimensiones" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{84DBCF8E-F12A-4F05-AA76-4B34C4339148\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{84DBCF8E-F12A-4F05-AA76-4B34C4339148}"
+      DTS:From="Package\Iniciar ejecución"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{84DBCF8E-F12A-4F05-AA76-4B34C4339148}"
+      DTS:To="Package\Extraer ventas SQL Server" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{E247C341-AEDC-4A49-AA8D-667151DAF581\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{E247C341-AEDC-4A49-AA8D-667151DAF581}"
+      DTS:From="Package\Cargar dimensiones"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{E247C341-AEDC-4A49-AA8D-667151DAF581}"
+      DTS:To="Package\Cargar Fact_Ventas" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{EA92A797-02A7-4E5E-B916-C6910497C400\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{EA92A797-02A7-4E5E-B916-C6910497C400}"
+      DTS:From="Package\Cargar tendencias e inventario"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{EA92A797-02A7-4E5E-B916-C6910497C400}"
+      DTS:To="Package\Finalizar ejecución" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{15B13F52-DE08-4B2F-84FF-8C5D44BFA8D4}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{1BD1E3C1-045D-4D3C-8BB9-AB149916537F}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Registrar ejecución fallida"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Marca la ejecución abierta como FALLIDA en ctl.Ejecucion_ETL"
+          DTS:DTSID="{07EBD2D4-41FF-49AF-B1B8-09EEA7718226}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Registrar ejecución fallida"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{C9678135-C723-4ED5-9B9B-2D46A8EBC400}"
+              SQLTask:SqlStatementSource="EXEC etl.usp_finalizar_ejecucion @estado = 'FALLIDA', @mensaje = N'Error en el paquete SSIS: revisar el registro de ejecución'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>
