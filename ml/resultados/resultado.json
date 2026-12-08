@@ -1,0 +1,128 @@
+{
+  "id_modelo": 2,
+  "n_clientes": 500,
+  "k": 3,
+  "semilla": 3602026,
+  "variables": [
+    "edad",
+    "gasto_total",
+    "frecuencia"
+  ],
+  "silhouette": 0.309444,
+  "inercia": 691.8274,
+  "media_variables": [
+    50.9,
+    78493.9178,
+    19.3
+  ],
+  "desviacion_variables": [
+    17.9917,
+    20130.6824,
+    3.9459
+  ],
+  "evaluacion": [
+    {
+      "k": 2,
+      "inercia": 911.5069,
+      "silhouette": 0.3316
+    },
+    {
+      "k": 3,
+      "inercia": 691.8274,
+      "silhouette": 0.3094
+    },
+    {
+      "k": 4,
+      "inercia": 541.1929,
+      "silhouette": 0.3024
+    },
+    {
+      "k": 5,
+      "inercia": 454.3624,
+      "silhouette": 0.294
+    },
+    {
+      "k": 6,
+      "inercia": 402.9796,
+      "silhouette": 0.2641
+    },
+    {
+      "k": 7,
+      "inercia": 362.3771,
+      "silhouette": 0.2824
+    },
+    {
+      "k": 8,
+      "inercia": 325.3716,
+      "silhouette": 0.2753
+    }
+  ],
+  "clusters": [
+    {
+      "cluster": 1,
+      "segmento": "Bajo valor - jóvenes",
+      "clientes": 132,
+      "porcentaje_clientes": 26.4,
+      "gasto_promedio": 63132.26,
+      "frecuencia_promedio": 16.65,
+      "edad_promedio": 33.21,
+      "ticket_promedio": 3791.38,
+      "porcentaje_ingresos": 21.23,
+      "categoria_principal": "Deportes",
+      "centro_edad": 33.2121,
+      "centro_gasto": 63132.2573,
+      "centro_frecuencia": 16.6515,
+      "centro_z_edad": -0.983112,
+      "centro_z_gasto": -0.763097,
+      "centro_z_frecuencia": -0.671202,
+      "interpretacion": "132 clientes (26.4 %) con gasto promedio de $63,132.26, 16.6 compras en promedio, ticket de $3,791.38 y 33.2 años de edad promedio; generan el 21.2 % de los ingresos. Categoría principal: Deportes.",
+      "recomendacion": "Activación: promociones de entrada, cupones por segunda compra y campañas de reactivación de bajo costo. Priorizar canales digitales y mensajes orientados a un público joven."
+    },
+    {
+      "cluster": 2,
+      "segmento": "Bajo valor - mayores",
+      "clientes": 161,
+      "porcentaje_clientes": 32.2,
+      "gasto_promedio": 67086.28,
+      "frecuencia_promedio": 17.16,
+      "edad_promedio": 66.23,
+      "ticket_promedio": 3910.53,
+      "porcentaje_ingresos": 27.52,
+      "categoria_principal": "Deportes",
+      "centro_edad": 66.2298,
+      "centro_gasto": 67086.2833,
+      "centro_frecuencia": 17.1553,
+      "centro_z_edad": 0.852048,
+      "centro_z_gasto": -0.566679,
+      "centro_z_frecuencia": -0.543534,
+      "interpretacion": "161 clientes (32.2 %) con gasto promedio de $67,086.28, 17.2 compras en promedio, ticket de $3,910.53 y 66.2 años de edad promedio; generan el 27.5 % de los ingresos. Categoría principal: Deportes.",
+      "recomendacion": "Activación: promociones de entrada, cupones por segunda compra y campañas de reactivación de bajo costo. Priorizar atención personalizada y canales tradicionales."
+    },
+    {
+      "cluster": 3,
+      "segmento": "Alto valor",
+      "clientes": 207,
+      "porcentaje_clientes": 41.4,
+      "gasto_promedio": 97162.36,
+      "frecuencia_promedio": 22.66,
+      "edad_promedio": 50.26,
+      "ticket_promedio": 4288.4,
+      "porcentaje_ingresos": 51.25,
+      "categoria_principal": "Deportes",
+      "centro_edad": 50.256,
+      "centro_gasto": 97162.3638,
+      "centro_frecuencia": 22.657,
+      "centro_z_edad": -0.035792,
+      "centro_z_gasto": 0.927363,
+      "centro_z_frecuencia": 0.850761,
+      "interpretacion": "207 clientes (41.4 %) con gasto promedio de $97,162.36, 22.7 compras en promedio, ticket de $4,288.40 y 50.3 años de edad promedio; generan el 51.2 % de los ingresos. Categoría principal: Deportes.",
+      "recomendacion": "Fidelización y retención: beneficios exclusivos, preventas y atención preferente para proteger su gasto."
+    }
+  ],
+  "graficos": [
+    "kmeans_frecuencia_gasto.png",
+    "kmeans_edad_gasto.png",
+    "kmeans_perfiles.png",
+    "kmeans_evaluacion_k.png"
+  ]
+}

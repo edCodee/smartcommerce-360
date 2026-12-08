@@ -1,0 +1,501 @@
+﻿id_cliente,nombre,edad,ciudad,gasto_total,frecuencia,ticket_promedio,cluster,segmento,distancia_centro
+C0001,Cliente sintético 0001,40,LATACUNGA,78267.37,19,4119.34,1,Bajo valor - jóvenes,1.030455
+C0002,Cliente sintético 0002,34,LATACUNGA,112105.65,26,4311.76,3,Alto valor,1.444009
+C0003,Cliente sintético 0003,58,LATACUNGA,108596.76,19,5715.62,3,Alto valor,1.169116
+C0004,Cliente sintético 0004,49,LATACUNGA,100843.47,18,5602.41,3,Alto valor,1.196339
+C0005,Cliente sintético 0005,56,LATACUNGA,60953.15,18,3386.29,2,Bajo valor - mayores,0.679661
+C0006,Cliente sintético 0006,62,AMBATO,105175.18,26,4045.2,3,Alto valor,1.141173
+C0007,Cliente sintético 0007,65,AMBATO,62324.76,18,3462.49,2,Bajo valor - mayores,0.326263
+C0008,Cliente sintético 0008,42,QUITO,70922.44,15,4728.16,1,Bajo valor - jóvenes,0.750669
+C0009,Cliente sintético 0009,26,AMBATO,84015.14,25,3360.61,3,Alto valor,1.611425
+C0010,Cliente sintético 0010,41,AMBATO,64194.01,19,3378.63,1,Bajo valor - jóvenes,0.737821
+C0011,Cliente sintético 0011,54,QUITO,57658.32,18,3203.24,2,Bajo valor - mayores,0.852775
+C0012,Cliente sintético 0012,68,AMBATO,85538.62,20,4276.93,2,Bajo valor - mayores,1.170313
+C0013,Cliente sintético 0013,28,QUITO,90473.25,24,3769.72,3,Alto valor,1.325315
+C0014,Cliente sintético 0014,47,AMBATO,69344.7,18,3852.48,1,Bajo valor - jóvenes,0.894043
+C0015,Cliente sintético 0015,67,RIOBAMBA,89154.73,20,4457.74,3,Alto valor,1.215628
+C0016,Cliente sintético 0016,70,AMBATO,73677.71,16,4604.86,2,Bajo valor - mayores,0.486666
+C0017,Cliente sintético 0017,76,AMBATO,80914.89,16,5057.18,2,Bajo valor - mayores,0.923309
+C0018,Cliente sintético 0018,75,LATACUNGA,67110.52,19,3532.13,2,Bajo valor - mayores,0.675408
+C0019,Cliente sintético 0019,63,RIOBAMBA,97134.75,21,4625.46,3,Alto valor,0.823449
+C0020,Cliente sintético 0020,45,LATACUNGA,90834.37,19,4780.76,3,Alto valor,1.021321
+C0021,Cliente sintético 0021,60,RIOBAMBA,71513.13,14,5108.08,2,Bajo valor - mayores,0.898708
+C0022,Cliente sintético 0022,49,AMBATO,85297.92,23,3708.61,3,Alto valor,0.599823
+C0023,Cliente sintético 0023,78,LATACUNGA,79740.15,21,3797.15,2,Bajo valor - mayores,1.331345
+C0024,Cliente sintético 0024,54,RIOBAMBA,66013.6,19,3474.4,2,Bajo valor - mayores,0.826714
+C0025,Cliente sintético 0025,69,QUITO,64448.36,10,6444.84,2,Bajo valor - mayores,1.824589
+C0026,Cliente sintético 0026,60,QUITO,53208.52,15,3547.23,2,Bajo valor - mayores,0.945246
+C0027,Cliente sintético 0027,34,LATACUNGA,37455.69,12,3121.31,1,Bajo valor - jóvenes,1.737365
+C0028,Cliente sintético 0028,19,QUITO,103659.25,22,4711.78,3,Alto valor,1.774797
+C0029,Cliente sintético 0029,65,AMBATO,79722.78,15,5314.85,2,Bajo valor - mayores,0.834897
+C0030,Cliente sintético 0030,59,AMBATO,70108.53,21,3338.5,2,Bajo valor - mayores,1.064611
+C0031,Cliente sintético 0031,45,LATACUNGA,82843.32,19,4360.17,3,Alto valor,1.204258
+C0032,Cliente sintético 0032,38,AMBATO,85174.45,20,4258.72,3,Alto valor,1.127865
+C0033,Cliente sintético 0033,23,AMBATO,86198.56,19,4536.77,1,Bajo valor - jóvenes,1.410434
+C0034,Cliente sintético 0034,59,AMBATO,67405.22,12,5617.1,2,Bajo valor - mayores,1.366989
+C0035,Cliente sintético 0035,70,LATACUNGA,102229.22,21,4868.06,3,Alto valor,1.20165
+C0036,Cliente sintético 0036,63,RIOBAMBA,66398.86,14,4742.78,2,Bajo valor - mayores,0.820252
+C0037,Cliente sintético 0037,64,RIOBAMBA,100275.29,27,3713.9,3,Alto valor,1.348655
+C0038,Cliente sintético 0038,66,RIOBAMBA,70439.74,19,3707.35,2,Bajo valor - mayores,0.496462
+C0039,Cliente sintético 0039,40,LATACUNGA,75805.14,18,4211.4,1,Bajo valor - jóvenes,0.809591
+C0040,Cliente sintético 0040,55,QUITO,69987.73,17,4116.93,2,Bajo valor - mayores,0.641798
+C0041,Cliente sintético 0041,28,LATACUNGA,96122.29,20,4806.11,3,Alto valor,1.409359
+C0042,Cliente sintético 0042,24,QUITO,67108.31,16,4194.27,1,Bajo valor - jóvenes,0.573095
+C0043,Cliente sintético 0043,52,LATACUNGA,42190.58,12,3515.88,1,Bajo valor - jóvenes,1.887403
+C0044,Cliente sintético 0044,52,RIOBAMBA,97353.45,20,4867.67,3,Alto valor,0.680368
+C0045,Cliente sintético 0045,40,AMBATO,73265.03,22,3330.23,3,Alto valor,1.327367
+C0046,Cliente sintético 0046,73,LATACUNGA,91219.41,21,4343.78,3,Alto valor,1.364381
+C0047,Cliente sintético 0047,27,AMBATO,89276.68,22,4058.03,3,Alto valor,1.360874
+C0048,Cliente sintético 0048,18,RIOBAMBA,89494.31,14,6392.45,1,Bajo valor - jóvenes,1.69745
+C0049,Cliente sintético 0049,54,RIOBAMBA,74561.34,18,4142.3,2,Bajo valor - mayores,0.803597
+C0050,Cliente sintético 0050,68,AMBATO,78441.67,19,4128.51,2,Bajo valor - mayores,0.73921
+C0051,Cliente sintético 0051,23,RIOBAMBA,62960.38,16,3935.02,1,Bajo valor - jóvenes,0.59119
+C0052,Cliente sintético 0052,76,QUITO,74274.87,16,4642.18,2,Bajo valor - mayores,0.712831
+C0053,Cliente sintético 0053,48,LATACUNGA,68172.6,18,3787.37,1,Bajo valor - jóvenes,0.924686
+C0054,Cliente sintético 0054,71,RIOBAMBA,111678.92,24,4653.29,3,Alto valor,1.401854
+C0055,Cliente sintético 0055,75,QUITO,105697.65,23,4595.55,3,Alto valor,1.441794
+C0056,Cliente sintético 0056,48,RIOBAMBA,57975.3,13,4459.64,1,Bajo valor - jóvenes,1.263943
+C0057,Cliente sintético 0057,24,LATACUNGA,56919.82,11,5174.53,1,Bajo valor - jóvenes,1.552018
+C0058,Cliente sintético 0058,32,AMBATO,69426.47,15,4628.43,1,Bajo valor - jóvenes,0.52676
+C0059,Cliente sintético 0059,75,AMBATO,117317.42,25,4692.7,3,Alto valor,1.801789
+C0060,Cliente sintético 0060,74,RIOBAMBA,65347.77,16,4084.24,2,Bajo valor - mayores,0.528862
+C0061,Cliente sintético 0061,58,LATACUNGA,83878.66,20,4193.93,3,Alto valor,1.036392
+C0062,Cliente sintético 0062,43,AMBATO,81465.14,17,4792.07,1,Bajo valor - jóvenes,1.064482
+C0063,Cliente sintético 0063,64,QUITO,36077.39,9,4008.6,2,Bajo valor - mayores,2.580642
+C0064,Cliente sintético 0064,26,QUITO,75142.39,18,4174.58,1,Bajo valor - jóvenes,0.795875
+C0065,Cliente sintético 0065,46,LATACUNGA,58570.14,14,4183.58,1,Bajo valor - jóvenes,1.004036
+C0066,Cliente sintético 0066,71,RIOBAMBA,98136.92,21,4673.19,3,Alto valor,1.22802
+C0067,Cliente sintético 0067,45,LATACUNGA,92252.44,26,3548.17,3,Alto valor,0.928762
+C0068,Cliente sintético 0068,75,AMBATO,95231.61,24,3967.98,3,Alto valor,1.420029
+C0069,Cliente sintético 0069,69,QUITO,109993.71,19,5789.14,3,Alto valor,1.533163
+C0070,Cliente sintético 0070,43,QUITO,114239.57,24,4759.98,3,Alto valor,0.999066
+C0071,Cliente sintético 0071,66,AMBATO,84197.52,21,4009.41,3,Alto valor,1.164846
+C0072,Cliente sintético 0072,49,AMBATO,70398.12,17,4141.07,1,Bajo valor - jóvenes,0.95294
+C0073,Cliente sintético 0073,47,AMBATO,57883.81,18,3215.77,1,Bajo valor - jóvenes,0.878663
+C0074,Cliente sintético 0074,44,QUITO,62621.89,18,3478.99,1,Bajo valor - jóvenes,0.690619
+C0075,Cliente sintético 0075,79,QUITO,89941.6,20,4497.08,2,Bajo valor - mayores,1.520707
+C0076,Cliente sintético 0076,18,QUITO,92005.43,24,3833.56,3,Alto valor,1.842741
+C0077,Cliente sintético 0077,34,AMBATO,56423.61,19,2969.66,1,Bajo valor - jóvenes,0.683526
+C0078,Cliente sintético 0078,38,LATACUNGA,49855.55,14,3561.11,1,Bajo valor - jóvenes,0.978435
+C0079,Cliente sintético 0079,30,QUITO,80366.47,17,4727.44,1,Bajo valor - jóvenes,0.878982
+C0080,Cliente sintético 0080,62,LATACUNGA,102751.97,26,3952.0,3,Alto valor,1.10496
+C0081,Cliente sintético 0081,26,RIOBAMBA,64386.78,16,4024.17,1,Bajo valor - jóvenes,0.437987
+C0082,Cliente sintético 0082,76,AMBATO,40411.27,14,2886.52,2,Bajo valor - mayores,1.640177
+C0083,Cliente sintético 0083,66,RIOBAMBA,113240.86,26,4355.42,3,Alto valor,1.456516
+C0084,Cliente sintético 0084,53,LATACUNGA,90243.5,18,5013.53,3,Alto valor,1.23867
+C0085,Cliente sintético 0085,55,LATACUNGA,73035.86,18,4057.55,2,Bajo valor - mayores,0.723021
+C0086,Cliente sintético 0086,74,LATACUNGA,115282.86,30,3842.76,3,Alto valor,2.45254
+C0087,Cliente sintético 0087,23,LATACUNGA,86283.26,19,4541.22,1,Bajo valor - jóvenes,1.413854
+C0088,Cliente sintético 0088,56,AMBATO,93883.29,22,4267.42,3,Alto valor,0.395197
+C0089,Cliente sintético 0089,55,AMBATO,77948.22,18,4330.46,2,Bajo valor - mayores,0.852378
+C0090,Cliente sintético 0090,74,RIOBAMBA,104616.32,24,4359.01,3,Alto valor,1.412302
+C0091,Cliente sintético 0091,32,AMBATO,101648.44,21,4840.4,3,Alto valor,1.120537
+C0092,Cliente sintético 0092,34,QUITO,73518.09,19,3869.37,1,Bajo valor - jóvenes,0.788874
+C0093,Cliente sintético 0093,52,RIOBAMBA,92865.2,23,4037.62,3,Alto valor,0.250036
+C0094,Cliente sintético 0094,36,AMBATO,66112.38,12,5509.36,1,Bajo valor - jóvenes,1.198148
+C0095,Cliente sintético 0095,44,AMBATO,76948.79,21,3664.23,3,Alto valor,1.142586
+C0096,Cliente sintético 0096,25,AMBATO,105247.89,24,4385.33,3,Alto valor,1.499234
+C0097,Cliente sintético 0097,46,QUITO,133366.74,25,5334.67,3,Alto valor,1.90867
+C0098,Cliente sintético 0098,72,LATACUNGA,45021.81,9,5002.42,2,Bajo valor - mayores,2.361312
+C0099,Cliente sintético 0099,57,AMBATO,88378.15,19,4651.48,3,Alto valor,1.090803
+C0100,Cliente sintético 0100,21,LATACUNGA,67002.16,18,3722.34,1,Bajo valor - jóvenes,0.783878
+C0101,Cliente sintético 0101,48,LATACUNGA,56189.96,16,3511.87,1,Bajo valor - jóvenes,0.906507
+C0102,Cliente sintético 0102,26,AMBATO,80303.34,26,3088.59,3,Alto valor,1.799089
+C0103,Cliente sintético 0103,78,LATACUNGA,68191.26,20,3409.56,2,Bajo valor - mayores,0.975057
+C0104,Cliente sintético 0104,79,LATACUNGA,57240.25,16,3577.52,2,Bajo valor - mayores,0.910349
+C0105,Cliente sintético 0105,70,RIOBAMBA,52940.7,14,3781.48,2,Bajo valor - mayores,1.084944
+C0106,Cliente sintético 0106,39,LATACUNGA,103274.56,21,4917.84,3,Alto valor,0.812365
+C0107,Cliente sintético 0107,78,QUITO,95353.32,23,4145.8,3,Alto valor,1.547101
+C0108,Cliente sintético 0108,53,RIOBAMBA,76260.26,23,3315.66,3,Alto valor,1.053056
+C0109,Cliente sintético 0109,70,QUITO,64907.47,17,3818.09,2,Bajo valor - mayores,0.239113
+C0110,Cliente sintético 0110,31,RIOBAMBA,59902.38,17,3523.67,1,Bajo valor - jóvenes,0.22059
+C0111,Cliente sintético 0111,48,RIOBAMBA,97608.46,23,4243.85,3,Alto valor,0.154177
+C0112,Cliente sintético 0112,22,RIOBAMBA,57768.97,15,3851.26,1,Bajo valor - jóvenes,0.796564
+C0113,Cliente sintético 0113,48,AMBATO,74735.95,18,4152.0,1,Bajo valor - jóvenes,1.060477
+C0114,Cliente sintético 0114,35,LATACUNGA,90701.03,24,3779.21,3,Alto valor,0.968441
+C0115,Cliente sintético 0115,75,LATACUNGA,72439.28,20,3621.96,2,Bajo valor - mayores,0.909983
+C0116,Cliente sintético 0116,22,AMBATO,89785.05,25,3591.4,3,Alto valor,1.718533
+C0117,Cliente sintético 0117,66,QUITO,97549.89,22,4434.09,3,Alto valor,0.890975
+C0118,Cliente sintético 0118,69,QUITO,30972.4,9,3441.38,2,Bajo valor - mayores,2.7411
+C0119,Cliente sintético 0119,49,LATACUNGA,128345.35,22,5833.88,3,Alto valor,1.559514
+C0120,Cliente sintético 0120,36,LATACUNGA,56441.92,15,3762.79,1,Bajo valor - jóvenes,0.556454
+C0121,Cliente sintético 0121,48,AMBATO,118198.31,24,4924.93,3,Alto valor,1.106131
+C0122,Cliente sintético 0122,21,RIOBAMBA,70254.97,18,3903.05,1,Bajo valor - jóvenes,0.838272
+C0123,Cliente sintético 0123,30,LATACUNGA,82450.11,18,4580.56,1,Bajo valor - jóvenes,1.034185
+C0124,Cliente sintético 0124,79,QUITO,55989.19,16,3499.32,2,Bajo valor - mayores,0.945193
+C0125,Cliente sintético 0125,39,LATACUNGA,53108.43,18,2950.47,1,Bajo valor - jóvenes,0.684266
+C0126,Cliente sintético 0126,57,AMBATO,62493.49,13,4807.19,2,Bajo valor - mayores,1.193388
+C0127,Cliente sintético 0127,70,AMBATO,64828.66,14,4630.62,2,Bajo valor - mayores,0.834212
+C0128,Cliente sintético 0128,67,QUITO,95809.53,23,4165.63,3,Alto valor,0.937112
+C0129,Cliente sintético 0129,65,LATACUNGA,98695.53,23,4291.11,3,Alto valor,0.827595
+C0130,Cliente sintético 0130,75,RIOBAMBA,61627.72,15,4108.51,2,Bajo valor - mayores,0.780695
+C0131,Cliente sintético 0131,55,QUITO,88693.68,22,4031.53,3,Alto valor,0.523664
+C0132,Cliente sintético 0132,28,LATACUNGA,93615.46,21,4457.88,3,Alto valor,1.318179
+C0133,Cliente sintético 0133,23,QUITO,62160.69,15,4144.05,1,Bajo valor - jóvenes,0.706878
+C0134,Cliente sintético 0134,44,QUITO,86604.59,19,4558.14,3,Alto valor,1.120226
+C0135,Cliente sintético 0135,24,RIOBAMBA,83085.69,19,4372.93,1,Bajo valor - jóvenes,1.264462
+C0136,Cliente sintético 0136,43,RIOBAMBA,90306.83,26,3473.34,3,Alto valor,0.998194
+C0137,Cliente sintético 0137,70,RIOBAMBA,80493.3,20,4024.66,2,Bajo valor - mayores,1.003599
+C0138,Cliente sintético 0138,33,RIOBAMBA,125438.2,29,4325.46,3,Alto valor,2.340273
+C0139,Cliente sintético 0139,80,RIOBAMBA,53831.98,14,3845.14,2,Bajo valor - mayores,1.287909
+C0140,Cliente sintético 0140,52,QUITO,78347.26,21,3730.82,3,Alto valor,1.029226
+C0141,Cliente sintético 0141,29,QUITO,69288.01,19,3646.74,1,Bajo valor - jóvenes,0.708906
+C0142,Cliente sintético 0142,51,RIOBAMBA,51849.89,14,3703.56,1,Bajo valor - jóvenes,1.320274
+C0143,Cliente sintético 0143,44,LATACUNGA,64744.14,19,3407.59,1,Bajo valor - jóvenes,0.848626
+C0144,Cliente sintético 0144,35,QUITO,80514.57,23,3500.63,3,Alto valor,1.187635
+C0145,Cliente sintético 0145,74,LATACUNGA,64806.56,20,3240.33,2,Bajo valor - mayores,0.84799
+C0146,Cliente sintético 0146,71,QUITO,76511.86,14,5465.13,2,Bajo valor - mayores,0.963818
+C0147,Cliente sintético 0147,22,RIOBAMBA,108346.85,22,4924.86,3,Alto valor,1.674182
+C0148,Cliente sintético 0148,48,QUITO,71534.4,13,5502.65,1,Bajo valor - jóvenes,1.30619
+C0149,Cliente sintético 0149,69,LATACUNGA,93893.18,23,4082.31,3,Alto valor,1.057969
+C0150,Cliente sintético 0150,23,LATACUNGA,36580.56,10,3658.06,1,Bajo valor - jóvenes,2.214357
+C0151,Cliente sintético 0151,79,LATACUNGA,78546.63,23,3415.07,2,Bajo valor - mayores,1.738361
+C0152,Cliente sintético 0152,40,RIOBAMBA,48132.69,18,2674.04,1,Bajo valor - jóvenes,0.902395
+C0153,Cliente sintético 0153,24,LATACUNGA,92643.44,21,4411.59,3,Alto valor,1.53506
+C0154,Cliente sintético 0154,27,LATACUNGA,47480.01,15,3165.33,1,Bajo valor - jóvenes,0.948129
+C0155,Cliente sintético 0155,68,AMBATO,95738.53,23,4162.54,3,Alto valor,0.992576
+C0156,Cliente sintético 0156,55,LATACUNGA,60095.36,17,3535.02,2,Bajo valor - mayores,0.715355
+C0157,Cliente sintético 0157,69,RIOBAMBA,67204.93,18,3733.61,2,Bajo valor - mayores,0.263762
+C0158,Cliente sintético 0158,71,LATACUNGA,40353.1,17,2373.71,2,Bajo valor - mayores,1.354762
+C0159,Cliente sintético 0159,19,LATACUNGA,81297.91,20,4064.9,1,Bajo valor - jóvenes,1.469153
+C0160,Cliente sintético 0160,44,QUITO,95503.05,24,3979.29,3,Alto valor,0.4935
+C0161,Cliente sintético 0161,74,AMBATO,68025.05,24,2834.38,2,Bajo valor - mayores,1.78821
+C0162,Cliente sintético 0162,61,QUITO,96494.24,20,4824.71,3,Alto valor,0.900621
+C0163,Cliente sintético 0163,62,AMBATO,86133.47,18,4785.19,2,Bajo valor - mayores,0.998174
+C0164,Cliente sintético 0164,73,QUITO,75436.91,25,3017.48,3,Alto valor,1.76503
+C0165,Cliente sintético 0165,48,QUITO,45055.82,17,2650.34,1,Bajo valor - jóvenes,1.220527
+C0166,Cliente sintético 0166,44,RIOBAMBA,84725.9,16,5295.37,1,Bajo valor - jóvenes,1.239925
+C0167,Cliente sintético 0167,56,RIOBAMBA,64703.33,16,4043.96,2,Bajo valor - mayores,0.650401
+C0168,Cliente sintético 0168,55,QUITO,88934.58,19,4680.77,3,Alto valor,1.046668
+C0169,Cliente sintético 0169,30,AMBATO,96276.87,26,3702.96,3,Alto valor,1.409697
+C0170,Cliente sintético 0170,66,LATACUNGA,56786.46,17,3340.38,2,Bajo valor - mayores,0.513318
+C0171,Cliente sintético 0171,28,RIOBAMBA,86755.32,18,4819.74,1,Bajo valor - jóvenes,1.256097
+C0172,Cliente sintético 0172,55,AMBATO,82646.42,22,3756.66,3,Alto valor,0.785629
+C0173,Cliente sintético 0173,73,AMBATO,75246.91,13,5788.22,2,Bajo valor - mayores,1.189488
+C0174,Cliente sintético 0174,54,QUITO,43706.49,12,3642.21,2,Bajo valor - mayores,1.87559
+C0175,Cliente sintético 0175,58,LATACUNGA,71350.18,20,3567.51,2,Bajo valor - mayores,0.879684
+C0176,Cliente sintético 0176,73,LATACUNGA,58827.28,13,4525.18,2,Bajo valor - mayores,1.191163
+C0177,Cliente sintético 0177,54,LATACUNGA,92944.65,22,4224.76,3,Alto valor,0.339004
+C0178,Cliente sintético 0178,73,AMBATO,74768.61,21,3560.41,2,Bajo valor - mayores,1.112032
+C0179,Cliente sintético 0179,60,AMBATO,94629.33,21,4506.16,3,Alto valor,0.696768
+C0180,Cliente sintético 0180,77,QUITO,63002.1,18,3500.12,2,Bajo valor - mayores,0.667334
+C0181,Cliente sintético 0181,79,QUITO,91357.78,21,4350.37,3,Alto valor,1.676866
+C0182,Cliente sintético 0182,61,AMBATO,99046.47,17,5826.26,3,Alto valor,1.555862
+C0183,Cliente sintético 0183,21,LATACUNGA,101481.65,23,4412.25,3,Alto valor,1.64248
+C0184,Cliente sintético 0184,75,RIOBAMBA,63432.52,18,3524.03,2,Bajo valor - mayores,0.562482
+C0185,Cliente sintético 0185,75,LATACUNGA,59379.99,14,4241.43,2,Bajo valor - mayores,1.011722
+C0186,Cliente sintético 0186,70,AMBATO,82969.11,24,3457.05,3,Alto valor,1.34804
+C0187,Cliente sintético 0187,27,RIOBAMBA,36116.02,9,4012.89,1,Bajo valor - jóvenes,2.38337
+C0188,Cliente sintético 0188,46,QUITO,50716.48,14,3622.61,1,Bajo valor - jóvenes,1.15634
+C0189,Cliente sintético 0189,57,AMBATO,73997.48,15,4933.17,2,Bajo valor - mayores,0.824247
+C0190,Cliente sintético 0190,27,RIOBAMBA,97014.05,25,3880.56,3,Alto valor,1.422476
+C0191,Cliente sintético 0191,70,AMBATO,73397.3,20,3669.86,2,Bajo valor - mayores,0.813597
+C0192,Cliente sintético 0192,76,RIOBAMBA,81755.57,16,5109.72,2,Bajo valor - mayores,0.954787
+C0193,Cliente sintético 0193,58,AMBATO,76034.31,16,4752.14,2,Bajo valor - mayores,0.701807
+C0194,Cliente sintético 0194,61,LATACUNGA,65635.32,19,3454.49,2,Bajo valor - mayores,0.555203
+C0195,Cliente sintético 0195,67,LATACUNGA,59833.0,17,3519.59,2,Bajo valor - mayores,0.364972
+C0196,Cliente sintético 0196,20,RIOBAMBA,63468.21,24,2644.51,1,Bajo valor - jóvenes,2.00194
+C0197,Cliente sintético 0197,60,AMBATO,71421.52,19,3759.03,2,Bajo valor - mayores,0.62035
+C0198,Cliente sintético 0198,74,QUITO,77661.49,18,4314.53,2,Bajo valor - mayores,0.712962
+C0199,Cliente sintético 0199,52,AMBATO,64217.77,20,3210.89,2,Bajo valor - mayores,1.079624
+C0200,Cliente sintético 0200,29,RIOBAMBA,69132.4,17,4066.61,1,Bajo valor - jóvenes,0.389164
+C0201,Cliente sintético 0201,79,QUITO,52208.53,16,3263.03,2,Bajo valor - mayores,1.0657
+C0202,Cliente sintético 0202,68,LATACUNGA,70388.77,20,3519.44,2,Bajo valor - mayores,0.745881
+C0203,Cliente sintético 0203,24,AMBATO,62939.34,12,5244.94,1,Bajo valor - jóvenes,1.285259
+C0204,Cliente sintético 0204,61,QUITO,115852.0,24,4827.17,3,Alto valor,1.155161
+C0205,Cliente sintético 0205,43,LATACUNGA,80749.75,20,4037.49,3,Alto valor,1.131717
+C0206,Cliente sintético 0206,22,AMBATO,70700.88,20,3535.04,1,Bajo valor - jóvenes,1.117962
+C0207,Cliente sintético 0207,44,LATACUNGA,88208.98,20,4410.45,3,Alto valor,0.878713
+C0208,Cliente sintético 0208,53,QUITO,105848.46,24,4410.35,3,Alto valor,0.570334
+C0209,Cliente sintético 0209,36,LATACUNGA,62961.44,15,4197.43,1,Bajo valor - jóvenes,0.446385
+C0210,Cliente sintético 0210,22,AMBATO,45965.71,13,3535.82,1,Bajo valor - jóvenes,1.404247
+C0211,Cliente sintético 0211,50,LATACUNGA,93686.17,18,5204.79,3,Alto valor,1.192869
+C0212,Cliente sintético 0212,57,QUITO,88346.71,21,4206.99,3,Alto valor,0.713177
+C0213,Cliente sintético 0213,44,LATACUNGA,91972.17,18,5109.56,3,Alto valor,1.257099
+C0214,Cliente sintético 0214,69,AMBATO,103186.02,23,4486.35,3,Alto valor,1.087411
+C0215,Cliente sintético 0215,51,RIOBAMBA,60810.36,15,4054.02,2,Bajo valor - mayores,1.054554
+C0216,Cliente sintético 0216,47,AMBATO,77038.33,16,4814.9,1,Bajo valor - jóvenes,1.044863
+C0217,Cliente sintético 0217,80,AMBATO,43198.81,11,3927.16,2,Bajo valor - mayores,2.104094
+C0218,Cliente sintético 0218,68,QUITO,46919.11,9,5213.23,2,Bajo valor - mayores,2.29889
+C0219,Cliente sintético 0219,68,QUITO,65457.6,16,4091.1,2,Bajo valor - mayores,0.319291
+C0220,Cliente sintético 0220,25,QUITO,79461.48,25,3178.46,3,Alto valor,1.759626
+C0221,Cliente sintético 0221,22,RIOBAMBA,67683.59,16,4230.22,1,Bajo valor - jóvenes,0.68318
+C0222,Cliente sintético 0222,72,RIOBAMBA,94178.6,26,3622.25,3,Alto valor,1.483353
+C0223,Cliente sintético 0223,47,RIOBAMBA,82133.02,21,3911.1,3,Alto valor,0.875494
+C0224,Cliente sintético 0224,25,RIOBAMBA,101858.26,21,4850.39,3,Alto valor,1.483677
+C0225,Cliente sintético 0225,72,RIOBAMBA,108533.21,21,5168.25,3,Alto valor,1.398572
+C0226,Cliente sintético 0226,48,AMBATO,43352.22,13,3334.79,1,Bajo valor - jóvenes,1.580314
+C0227,Cliente sintético 0227,56,AMBATO,79892.11,18,4438.45,2,Bajo valor - mayores,0.87965
+C0228,Cliente sintético 0228,66,LATACUNGA,59918.83,14,4279.92,2,Bajo valor - mayores,0.875416
+C0229,Cliente sintético 0229,51,QUITO,78453.29,20,3922.66,3,Alto valor,1.148422
+C0230,Cliente sintético 0230,75,AMBATO,102917.45,21,4900.83,3,Alto valor,1.466123
+C0231,Cliente sintético 0231,27,LATACUNGA,108399.6,29,3737.92,3,Alto valor,2.136927
+C0232,Cliente sintético 0232,53,AMBATO,75524.83,18,4195.82,2,Bajo valor - mayores,0.873072
+C0233,Cliente sintético 0233,47,LATACUNGA,106686.11,19,5615.06,3,Alto valor,1.056177
+C0234,Cliente sintético 0234,54,QUITO,92135.14,21,4387.39,3,Alto valor,0.531047
+C0235,Cliente sintético 0235,78,QUITO,111599.3,25,4463.97,3,Alto valor,1.801329
+C0236,Cliente sintético 0236,61,RIOBAMBA,119287.73,25,4771.51,3,Alto valor,1.384619
+C0237,Cliente sintético 0237,28,LATACUNGA,63536.76,15,4235.78,1,Bajo valor - jóvenes,0.509415
+C0238,Cliente sintético 0238,48,AMBATO,111855.67,18,6214.2,3,Alto valor,1.393337
+C0239,Cliente sintético 0239,38,QUITO,95527.68,23,4153.38,3,Alto valor,0.691512
+C0240,Cliente sintético 0240,40,LATACUNGA,138247.07,23,6010.74,3,Alto valor,2.120796
+C0241,Cliente sintético 0241,75,LATACUNGA,45016.44,16,2813.53,2,Bajo valor - mayores,1.235019
+C0242,Cliente sintético 0242,57,AMBATO,81423.41,19,4285.44,2,Bajo valor - mayores,0.994468
+C0243,Cliente sintético 0243,21,QUITO,59335.12,17,3490.3,1,Bajo valor - jóvenes,0.709999
+C0244,Cliente sintético 0244,73,LATACUNGA,71793.64,17,4223.16,2,Bajo valor - mayores,0.444778
+C0245,Cliente sintético 0245,36,RIOBAMBA,89655.9,22,4075.27,3,Alto valor,0.891411
+C0246,Cliente sintético 0246,69,AMBATO,68556.54,17,4032.74,2,Bajo valor - mayores,0.174899
+C0247,Cliente sintético 0247,33,QUITO,75246.38,18,4180.35,1,Bajo valor - jóvenes,0.692142
+C0248,Cliente sintético 0248,61,AMBATO,88347.56,21,4207.03,3,Alto valor,0.851283
+C0249,Cliente sintético 0249,37,AMBATO,67300.9,15,4486.73,1,Bajo valor - jóvenes,0.512234
+C0250,Cliente sintético 0250,79,LATACUNGA,48103.57,14,3435.97,2,Bajo valor - mayores,1.425626
+C0251,Cliente sintético 0251,21,RIOBAMBA,64735.59,19,3407.14,1,Bajo valor - jóvenes,0.906253
+C0252,Cliente sintético 0252,37,RIOBAMBA,93366.97,22,4243.95,3,Alto valor,0.778539
+C0253,Cliente sintético 0253,54,LATACUNGA,100948.54,23,4389.07,3,Alto valor,0.293654
+C0254,Cliente sintético 0254,20,QUITO,37377.91,13,2875.22,1,Bajo valor - jóvenes,1.741373
+C0255,Cliente sintético 0255,45,AMBATO,118851.46,27,4401.91,3,Alto valor,1.567665
+C0256,Cliente sintético 0256,35,LATACUNGA,64766.19,17,3809.78,1,Bajo valor - jóvenes,0.155764
+C0257,Cliente sintético 0257,67,RIOBAMBA,32281.94,11,2934.72,2,Bajo valor - mayores,2.329026
+C0258,Cliente sintético 0258,63,RIOBAMBA,92118.97,22,4187.23,3,Alto valor,0.769554
+C0259,Cliente sintético 0259,50,RIOBAMBA,70915.45,19,3732.39,2,Bajo valor - mayores,1.033671
+C0260,Cliente sintético 0260,22,RIOBAMBA,76630.67,23,3331.77,1,Bajo valor - jóvenes,1.851081
+C0261,Cliente sintético 0261,55,RIOBAMBA,107573.5,21,5122.55,3,Alto valor,0.716478
+C0262,Cliente sintético 0262,47,QUITO,60588.35,16,3786.77,1,Bajo valor - jóvenes,0.794051
+C0263,Cliente sintético 0263,76,QUITO,59258.68,15,3950.58,2,Bajo valor - mayores,0.862804
+C0264,Cliente sintético 0264,48,AMBATO,93686.97,21,4461.28,3,Alto valor,0.471033
+C0265,Cliente sintético 0265,66,AMBATO,86291.51,19,4541.66,2,Bajo valor - mayores,1.062494
+C0266,Cliente sintético 0266,64,QUITO,35863.43,13,2758.73,2,Bajo valor - mayores,1.878812
+C0267,Cliente sintético 0267,20,RIOBAMBA,46002.08,14,3285.86,1,Bajo valor - jóvenes,1.309549
+C0268,Cliente sintético 0268,53,LATACUNGA,81493.18,17,4793.72,2,Bajo valor - mayores,1.026858
+C0269,Cliente sintético 0269,25,QUITO,76972.78,22,3498.76,1,Bajo valor - jóvenes,1.586918
+C0270,Cliente sintético 0270,37,AMBATO,78698.05,21,3747.53,3,Alto valor,1.249197
+C0271,Cliente sintético 0271,28,RIOBAMBA,102590.55,20,5129.53,3,Alto valor,1.433992
+C0272,Cliente sintético 0272,57,QUITO,77623.74,19,4085.46,2,Bajo valor - mayores,0.869331
+C0273,Cliente sintético 0273,30,QUITO,96851.55,22,4402.34,3,Alto valor,1.138204
+C0274,Cliente sintético 0274,56,AMBATO,104915.42,23,4561.54,3,Alto valor,0.50775
+C0275,Cliente sintético 0275,21,RIOBAMBA,63145.99,18,3508.11,1,Bajo valor - jóvenes,0.759941
+C0276,Cliente sintético 0276,63,RIOBAMBA,54321.81,13,4178.6,2,Bajo valor - mayores,1.24227
+C0277,Cliente sintético 0277,75,LATACUNGA,95443.05,15,6362.87,2,Bajo valor - mayores,1.587516
+C0278,Cliente sintético 0278,28,RIOBAMBA,66686.98,18,3704.83,1,Bajo valor - jóvenes,0.481554
+C0279,Cliente sintético 0279,31,RIOBAMBA,81329.07,22,3696.78,3,Alto valor,1.338592
+C0280,Cliente sintético 0280,80,AMBATO,93107.77,26,3581.07,3,Alto valor,1.868532
+C0281,Cliente sintético 0281,57,LATACUNGA,66107.07,20,3305.35,2,Bajo valor - mayores,0.886162
+C0282,Cliente sintético 0282,80,QUITO,132221.14,24,5509.21,3,Alto valor,2.425273
+C0283,Cliente sintético 0283,50,RIOBAMBA,103589.05,29,3572.04,3,Alto valor,1.638953
+C0284,Cliente sintético 0284,73,RIOBAMBA,58756.12,17,3456.24,2,Bajo valor - mayores,0.560696
+C0285,Cliente sintético 0285,75,QUITO,86204.63,20,4310.23,2,Bajo valor - mayores,1.288143
+C0286,Cliente sintético 0286,40,QUITO,43124.19,17,2536.72,1,Bajo valor - jóvenes,1.066768
+C0287,Cliente sintético 0287,57,QUITO,65819.49,22,2991.79,2,Bajo valor - mayores,1.332142
+C0288,Cliente sintético 0288,48,RIOBAMBA,104570.0,20,5228.5,3,Alto valor,0.777526
+C0289,Cliente sintético 0289,28,QUITO,48978.24,11,4452.57,1,Bajo valor - jóvenes,1.621616
+C0290,Cliente sintético 0290,72,QUITO,72930.76,19,3838.46,2,Bajo valor - mayores,0.636952
+C0291,Cliente sintético 0291,34,QUITO,67870.02,18,3770.56,1,Bajo valor - jóvenes,0.417249
+C0292,Cliente sintético 0292,47,LATACUNGA,63062.84,20,3153.14,1,Bajo valor - jóvenes,1.143426
+C0293,Cliente sintético 0293,33,QUITO,91937.47,27,3405.09,3,Alto valor,1.482789
+C0294,Cliente sintético 0294,58,QUITO,74888.07,21,3566.1,2,Bajo valor - mayores,1.144036
+C0295,Cliente sintético 0295,43,LATACUNGA,109830.49,20,5491.52,3,Alto valor,1.00602
+C0296,Cliente sintético 0296,26,RIOBAMBA,110869.76,24,4619.57,3,Alto valor,1.54825
+C0297,Cliente sintético 0297,73,RIOBAMBA,79774.57,22,3626.12,2,Bajo valor - mayores,1.430504
+C0298,Cliente sintético 0298,43,QUITO,62398.26,19,3284.12,1,Bajo valor - jóvenes,0.807168
+C0299,Cliente sintético 0299,73,LATACUNGA,99385.47,26,3822.52,3,Alto valor,1.525778
+C0300,Cliente sintético 0300,71,RIOBAMBA,70152.12,19,3692.22,2,Bajo valor - mayores,0.558615
+C0301,Cliente sintético 0301,47,LATACUNGA,82759.42,25,3310.38,3,Alto valor,0.947222
+C0302,Cliente sintético 0302,60,QUITO,43394.64,11,3944.97,2,Bajo valor - mayores,1.984524
+C0303,Cliente sintético 0303,53,QUITO,94209.97,20,4710.5,3,Alto valor,0.705822
+C0304,Cliente sintético 0304,45,QUITO,86328.44,18,4796.02,3,Alto valor,1.329623
+C0305,Cliente sintético 0305,29,AMBATO,64981.52,17,3822.44,1,Bajo valor - jóvenes,0.266548
+C0306,Cliente sintético 0306,42,RIOBAMBA,67069.37,20,3353.47,1,Bajo valor - jóvenes,0.998474
+C0307,Cliente sintético 0307,59,LATACUNGA,84666.96,22,3848.5,3,Alto valor,0.805733
+C0308,Cliente sintético 0308,49,QUITO,39716.23,14,2836.87,1,Bajo valor - jóvenes,1.604556
+C0309,Cliente sintético 0309,49,RIOBAMBA,76589.37,17,4505.26,2,Bajo valor - mayores,1.068408
+C0310,Cliente sintético 0310,73,AMBATO,76763.79,23,3337.56,2,Bajo valor - mayores,1.602097
+C0311,Cliente sintético 0311,67,LATACUNGA,91487.45,27,3388.42,3,Alto valor,1.468667
+C0312,Cliente sintético 0312,65,AMBATO,78146.7,25,3125.87,3,Alto valor,1.38435
+C0313,Cliente sintético 0313,69,QUITO,70880.16,17,4169.42,2,Bajo valor - mayores,0.246523
+C0314,Cliente sintético 0314,80,AMBATO,66166.93,17,3892.17,2,Bajo valor - mayores,0.767733
+C0315,Cliente sintético 0315,53,AMBATO,50842.11,15,3389.47,2,Bajo valor - mayores,1.220737
+C0316,Cliente sintético 0316,80,LATACUNGA,66808.58,19,3516.24,2,Bajo valor - mayores,0.896956
+C0317,Cliente sintético 0317,45,QUITO,68051.75,17,4003.04,1,Bajo valor - jóvenes,0.70483
+C0318,Cliente sintético 0318,62,LATACUNGA,99674.14,22,4530.64,3,Alto valor,0.685102
+C0319,Cliente sintético 0319,56,RIOBAMBA,72541.97,18,4030.11,2,Bajo valor - mayores,0.665256
+C0320,Cliente sintético 0320,74,QUITO,80765.24,18,4486.96,2,Bajo valor - mayores,0.833112
+C0321,Cliente sintético 0321,21,AMBATO,107630.64,28,3843.95,3,Alto valor,2.179005
+C0322,Cliente sintético 0322,78,QUITO,105964.25,21,5045.92,3,Alto valor,1.656927
+C0323,Cliente sintético 0323,40,AMBATO,49579.25,18,2754.4,1,Bajo valor - jóvenes,0.844035
+C0324,Cliente sintético 0324,20,LATACUNGA,64541.74,17,3796.57,1,Bajo valor - jóvenes,0.742943
+C0325,Cliente sintético 0325,29,LATACUNGA,73556.1,21,3502.67,1,Bajo valor - jóvenes,1.239922
+C0326,Cliente sintético 0326,43,RIOBAMBA,88675.42,22,4030.7,3,Alto valor,0.606724
+C0327,Cliente sintético 0327,49,LATACUNGA,73489.73,20,3674.49,2,Bajo valor - mayores,1.240172
+C0328,Cliente sintético 0328,58,AMBATO,56551.8,16,3534.49,2,Bajo valor - mayores,0.754191
+C0329,Cliente sintético 0329,68,LATACUNGA,70745.39,21,3368.83,2,Bajo valor - mayores,0.996043
+C0330,Cliente sintético 0330,26,LATACUNGA,72644.32,21,3459.25,1,Bajo valor - jóvenes,1.26429
+C0331,Cliente sintético 0331,33,AMBATO,66182.98,18,3676.83,1,Bajo valor - jóvenes,0.374025
+C0332,Cliente sintético 0332,50,RIOBAMBA,67719.55,18,3762.2,2,Bajo valor - mayores,0.927659
+C0333,Cliente sintético 0333,54,RIOBAMBA,71326.93,15,4755.13,2,Bajo valor - mayores,0.897093
+C0334,Cliente sintético 0334,24,AMBATO,60229.39,16,3764.34,1,Bajo valor - jóvenes,0.556974
+C0335,Cliente sintético 0335,28,LATACUNGA,98656.84,23,4289.43,3,Alto valor,1.242286
+C0336,Cliente sintético 0336,76,RIOBAMBA,74695.76,19,3931.36,2,Bajo valor - mayores,0.810147
+C0337,Cliente sintético 0337,61,RIOBAMBA,61701.62,17,3629.51,2,Bajo valor - mayores,0.396978
+C0338,Cliente sintético 0338,25,AMBATO,95147.55,22,4324.89,3,Alto valor,1.417138
+C0339,Cliente sintético 0339,53,LATACUNGA,83608.97,19,4400.47,3,Alto valor,1.155635
+C0340,Cliente sintético 0340,48,LATACUNGA,103454.76,20,5172.74,3,Alto valor,0.75289
+C0341,Cliente sintético 0341,72,LATACUNGA,92322.43,21,4396.31,3,Alto valor,1.301826
+C0342,Cliente sintético 0342,64,LATACUNGA,59155.14,16,3697.2,2,Bajo valor - mayores,0.506264
+C0343,Cliente sintético 0343,39,RIOBAMBA,55180.24,16,3448.77,1,Bajo valor - jóvenes,0.535529
+C0344,Cliente sintético 0344,54,RIOBAMBA,61131.42,18,3396.19,2,Bajo valor - mayores,0.771614
+C0345,Cliente sintético 0345,46,QUITO,106911.83,24,4454.66,3,Alto valor,0.637459
+C0346,Cliente sintético 0346,63,QUITO,99975.87,18,5554.21,3,Alto valor,1.383536
+C0347,Cliente sintético 0347,56,RIOBAMBA,76176.57,20,3808.83,2,Bajo valor - mayores,1.023203
+C0348,Cliente sintético 0348,44,AMBATO,89212.42,27,3304.16,3,Alto valor,1.219948
+C0349,Cliente sintético 0349,23,RIOBAMBA,55792.82,19,2936.46,1,Bajo valor - jóvenes,0.899627
+C0350,Cliente sintético 0350,20,AMBATO,63069.3,16,3941.83,1,Bajo valor - jóvenes,0.752684
+C0351,Cliente sintético 0351,76,RIOBAMBA,116119.35,22,5278.15,3,Alto valor,1.721025
+C0352,Cliente sintético 0352,46,AMBATO,65490.9,21,3118.61,1,Bajo valor - jóvenes,1.316581
+C0353,Cliente sintético 0353,57,LATACUNGA,56119.59,15,3741.31,2,Bajo valor - mayores,0.926443
+C0354,Cliente sintético 0354,59,LATACUNGA,92706.41,21,4414.59,3,Alto valor,0.679364
+C0355,Cliente sintético 0355,54,AMBATO,71917.99,25,2876.72,3,Alto valor,1.403018
+C0356,Cliente sintético 0356,21,RIOBAMBA,49328.73,13,3794.52,1,Bajo valor - jóvenes,1.336885
+C0357,Cliente sintético 0357,63,LATACUNGA,112279.47,22,5103.61,3,Alto valor,1.045643
+C0358,Cliente sintético 0358,32,RIOBAMBA,54830.29,12,4569.19,1,Bajo valor - jóvenes,1.2507
+C0359,Cliente sintético 0359,69,LATACUNGA,79229.59,18,4401.64,2,Bajo valor - mayores,0.658342
+C0360,Cliente sintético 0360,61,AMBATO,131593.39,22,5981.52,3,Alto valor,1.819261
+C0361,Cliente sintético 0361,75,QUITO,52706.75,16,3294.17,2,Bajo valor - mayores,0.913002
+C0362,Cliente sintético 0362,31,AMBATO,53169.06,14,3797.79,1,Bajo valor - jóvenes,0.843571
+C0363,Cliente sintético 0363,57,QUITO,118296.79,29,4079.2,3,Alto valor,1.95621
+C0364,Cliente sintético 0364,56,LATACUNGA,84494.85,17,4970.29,2,Bajo valor - mayores,1.035702
+C0365,Cliente sintético 0365,35,AMBATO,60170.06,18,3342.78,1,Bajo valor - jóvenes,0.385119
+C0366,Cliente sintético 0366,52,RIOBAMBA,125985.76,26,4845.61,3,Alto valor,1.666509
+C0367,Cliente sintético 0367,51,LATACUNGA,67294.68,21,3204.51,2,Bajo valor - mayores,1.29075
+C0368,Cliente sintético 0368,41,LATACUNGA,52404.19,16,3275.26,1,Bajo valor - jóvenes,0.70614
+C0369,Cliente sintético 0369,80,RIOBAMBA,74595.13,22,3390.69,2,Bajo valor - mayores,1.494116
+C0370,Cliente sintético 0370,33,AMBATO,128220.2,27,4748.9,3,Alto valor,2.124044
+C0371,Cliente sintético 0371,54,AMBATO,73923.82,19,3890.73,2,Bajo valor - mayores,0.892179
+C0372,Cliente sintético 0372,29,QUITO,41137.5,12,3428.12,1,Bajo valor - jóvenes,1.624258
+C0373,Cliente sintético 0373,79,AMBATO,97021.21,25,3880.85,3,Alto valor,1.704412
+C0374,Cliente sintético 0374,61,AMBATO,101631.16,22,4619.6,3,Alto valor,0.658487
+C0375,Cliente sintético 0375,34,LATACUNGA,104742.89,21,4987.76,3,Alto valor,1.065134
+C0376,Cliente sintético 0376,21,LATACUNGA,110026.19,24,4584.42,3,Alto valor,1.77998
+C0377,Cliente sintético 0377,57,LATACUNGA,126772.75,26,4875.88,3,Alto valor,1.738344
+C0378,Cliente sintético 0378,36,LATACUNGA,68480.42,19,3604.23,1,Bajo valor - jóvenes,0.669943
+C0379,Cliente sintético 0379,32,QUITO,92938.07,22,4224.46,3,Alto valor,1.049455
+C0380,Cliente sintético 0380,53,QUITO,71172.96,22,3235.13,3,Alto valor,1.310631
+C0381,Cliente sintético 0381,74,RIOBAMBA,117037.93,27,4334.74,3,Alto valor,1.981886
+C0382,Cliente sintético 0382,76,RIOBAMBA,101824.92,22,4628.41,3,Alto valor,1.459034
+C0383,Cliente sintético 0383,67,RIOBAMBA,95802.41,22,4354.65,3,Alto valor,0.947836
+C0384,Cliente sintético 0384,58,QUITO,71663.76,19,3771.78,2,Bajo valor - mayores,0.69246
+C0385,Cliente sintético 0385,68,QUITO,96379.48,22,4380.89,3,Alto valor,1.000942
+C0386,Cliente sintético 0386,60,LATACUNGA,69818.02,20,3490.9,2,Bajo valor - mayores,0.811206
+C0387,Cliente sintético 0387,41,RIOBAMBA,92681.21,22,4212.78,3,Alto valor,0.584761
+C0388,Cliente sintético 0388,21,QUITO,51277.21,16,3204.83,1,Bajo valor - jóvenes,0.913669
+C0389,Cliente sintético 0389,61,QUITO,91252.1,23,3967.48,3,Alto valor,0.671085
+C0390,Cliente sintético 0390,25,QUITO,50458.81,14,3604.2,1,Bajo valor - jóvenes,1.027728
+C0391,Cliente sintético 0391,69,LATACUNGA,73901.78,18,4105.65,2,Bajo valor - mayores,0.429139
+C0392,Cliente sintético 0392,37,AMBATO,75059.75,17,4415.28,1,Bajo valor - jóvenes,0.634968
+C0393,Cliente sintético 0393,50,LATACUNGA,60000.24,13,4615.4,1,Bajo valor - jóvenes,1.323338
+C0394,Cliente sintético 0394,42,RIOBAMBA,91934.91,24,3830.62,3,Alto valor,0.627569
+C0395,Cliente sintético 0395,27,LATACUNGA,106949.55,18,5941.64,3,Alto valor,1.816616
+C0396,Cliente sintético 0396,77,QUITO,61437.68,13,4725.98,2,Bajo valor - mayores,1.243394
+C0397,Cliente sintético 0397,28,LATACUNGA,67261.75,20,3363.09,1,Bajo valor - jóvenes,0.919853
+C0398,Cliente sintético 0398,65,RIOBAMBA,107205.84,20,5360.29,3,Alto valor,1.172129
+C0399,Cliente sintético 0399,18,RIOBAMBA,104707.61,25,4188.3,3,Alto valor,1.925432
+C0400,Cliente sintético 0400,46,LATACUNGA,60615.82,15,4041.05,1,Bajo valor - jóvenes,0.83426
+C0401,Cliente sintético 0401,73,LATACUNGA,108032.37,18,6001.8,3,Alto valor,1.811773
+C0402,Cliente sintético 0402,19,LATACUNGA,58269.88,17,3427.64,1,Bajo valor - jóvenes,0.830737
+C0403,Cliente sintético 0403,43,QUITO,117790.57,29,4061.74,3,Alto valor,1.948521
+C0404,Cliente sintético 0404,67,RIOBAMBA,88309.75,18,4906.1,2,Bajo valor - mayores,1.076651
+C0405,Cliente sintético 0405,42,QUITO,102594.04,21,4885.43,3,Alto valor,0.678025
+C0406,Cliente sintético 0406,59,AMBATO,86359.73,20,4317.99,3,Alto valor,0.988725
+C0407,Cliente sintético 0407,62,LATACUNGA,87523.36,23,3805.36,3,Alto valor,0.814186
+C0408,Cliente sintético 0408,75,LATACUNGA,52305.2,14,3736.09,2,Bajo valor - mayores,1.190029
+C0409,Cliente sintético 0409,18,QUITO,91229.34,20,4561.47,1,Bajo valor - jóvenes,1.839315
+C0410,Cliente sintético 0410,69,LATACUNGA,64956.72,18,3608.71,2,Bajo valor - mayores,0.284124
+C0411,Cliente sintético 0411,32,QUITO,94308.04,21,4490.86,3,Alto valor,1.107269
+C0412,Cliente sintético 0412,79,LATACUNGA,94339.53,26,3628.44,3,Alto valor,1.813787
+C0413,Cliente sintético 0413,63,RIOBAMBA,85131.89,23,3701.39,3,Alto valor,0.93082
+C0414,Cliente sintético 0414,39,LATACUNGA,97069.97,23,4220.43,3,Alto valor,0.63165
+C0415,Cliente sintético 0415,20,QUITO,76537.92,17,4502.23,1,Bajo valor - jóvenes,0.995252
+C0416,Cliente sintético 0416,62,QUITO,71701.47,17,4217.73,2,Bajo valor - mayores,0.330727
+C0417,Cliente sintético 0417,31,RIOBAMBA,95172.56,17,5598.39,1,Bajo valor - jóvenes,1.598798
+C0418,Cliente sintético 0418,35,QUITO,88629.4,24,3692.89,3,Alto valor,1.007238
+C0419,Cliente sintético 0419,39,LATACUNGA,81958.16,21,3902.77,3,Alto valor,1.066859
+C0420,Cliente sintético 0420,48,RIOBAMBA,54994.28,16,3437.14,1,Bajo valor - jóvenes,0.930725
+C0421,Cliente sintético 0421,70,AMBATO,89697.22,24,3737.38,3,Alto valor,1.207322
+C0422,Cliente sintético 0422,33,RIOBAMBA,62482.72,16,3905.17,1,Bajo valor - jóvenes,0.168648
+C0423,Cliente sintético 0423,25,LATACUNGA,103569.11,23,4503.0,3,Alto valor,1.442007
+C0424,Cliente sintético 0424,19,AMBATO,90732.73,28,3240.45,3,Alto valor,2.225654
+C0425,Cliente sintético 0425,20,QUITO,68460.83,22,3111.86,1,Bajo valor - jóvenes,1.56416
+C0426,Cliente sintético 0426,80,QUITO,89305.94,19,4700.31,2,Bajo valor - mayores,1.422199
+C0427,Cliente sintético 0427,25,AMBATO,84226.45,25,3369.06,3,Alto valor,1.6541
+C0428,Cliente sintético 0428,39,RIOBAMBA,101466.68,26,3902.56,3,Alto valor,1.074658
+C0429,Cliente sintético 0429,42,RIOBAMBA,79333.46,23,3449.28,3,Alto valor,1.001258
+C0430,Cliente sintético 0430,71,AMBATO,48235.31,15,3215.69,2,Bajo valor - mayores,1.116038
+C0431,Cliente sintético 0431,33,QUITO,81596.93,20,4079.85,1,Bajo valor - jóvenes,1.249638
+C0432,Cliente sintético 0432,70,LATACUNGA,93909.75,24,3912.91,3,Alto valor,1.160265
+C0433,Cliente sintético 0433,47,AMBATO,94861.26,21,4517.2,3,Alto valor,0.47134
+C0434,Cliente sintético 0434,62,AMBATO,88027.63,19,4633.03,2,Bajo valor - mayores,1.164471
+C0435,Cliente sintético 0435,36,LATACUNGA,58714.49,17,3453.79,1,Bajo valor - jóvenes,0.282791
+C0436,Cliente sintético 0436,45,AMBATO,104993.64,23,4564.94,3,Alto valor,0.494204
+C0437,Cliente sintético 0437,64,LATACUNGA,63164.24,20,3158.21,2,Bajo valor - mayores,0.75701
+C0438,Cliente sintético 0438,44,RIOBAMBA,122505.8,23,5326.34,3,Alto valor,1.308972
+C0439,Cliente sintético 0439,77,AMBATO,74974.66,19,3946.03,2,Bajo valor - mayores,0.854669
+C0440,Cliente sintético 0440,57,LATACUNGA,89020.5,19,4685.29,3,Alto valor,1.078435
+C0441,Cliente sintético 0441,38,QUITO,80279.53,20,4013.98,1,Bajo valor - jóvenes,1.231463
+C0442,Cliente sintético 0442,43,AMBATO,73284.81,20,3664.24,1,Bajo valor - jóvenes,1.127136
+C0443,Cliente sintético 0443,78,RIOBAMBA,86233.66,23,3749.29,3,Alto valor,1.637123
+C0444,Cliente sintético 0444,23,RIOBAMBA,55291.71,18,3071.76,1,Bajo valor - jóvenes,0.768542
+C0445,Cliente sintético 0445,23,LATACUNGA,58303.17,23,2534.92,1,Bajo valor - jóvenes,1.722857
+C0446,Cliente sintético 0446,58,AMBATO,71916.07,20,3595.8,2,Bajo valor - mayores,0.886873
+C0447,Cliente sintético 0447,52,QUITO,60122.11,16,3757.63,2,Bajo valor - mayores,0.911558
+C0448,Cliente sintético 0448,23,AMBATO,74296.78,17,4370.4,1,Bajo valor - jóvenes,0.79847
+C0449,Cliente sintético 0449,53,LATACUNGA,53125.79,17,3125.05,2,Bajo valor - mayores,1.011528
+C0450,Cliente sintético 0450,35,AMBATO,66081.46,20,3304.07,1,Bajo valor - jóvenes,0.86687
+C0451,Cliente sintético 0451,57,LATACUNGA,82826.5,18,4601.47,2,Bajo valor - mayores,0.95936
+C0452,Cliente sintético 0452,79,LATACUNGA,80637.72,22,3665.35,2,Bajo valor - mayores,1.569848
+C0453,Cliente sintético 0453,69,QUITO,88073.48,20,4403.67,2,Bajo valor - mayores,1.276854
+C0454,Cliente sintético 0454,79,QUITO,82779.91,18,4598.88,2,Bajo valor - mayores,1.075813
+C0455,Cliente sintético 0455,43,LATACUNGA,80491.28,22,3658.69,3,Alto valor,0.936053
+C0456,Cliente sintético 0456,36,LATACUNGA,49029.59,14,3502.11,1,Bajo valor - jóvenes,0.983022
+C0457,Cliente sintético 0457,73,AMBATO,89482.24,21,4261.06,3,Alto valor,1.385616
+C0458,Cliente sintético 0458,30,LATACUNGA,94481.51,23,4107.89,3,Alto valor,1.13703
+C0459,Cliente sintético 0459,59,RIOBAMBA,84296.13,22,3831.64,3,Alto valor,0.820008
+C0460,Cliente sintético 0460,34,AMBATO,108212.4,21,5152.97,3,Alto valor,1.137548
+C0461,Cliente sintético 0461,29,AMBATO,46947.18,18,2608.18,1,Bajo valor - jóvenes,0.904442
+C0462,Cliente sintético 0462,65,AMBATO,56364.48,16,3522.78,2,Bajo valor - mayores,0.61161
+C0463,Cliente sintético 0463,50,AMBATO,64029.57,15,4268.64,1,Bajo valor - jóvenes,1.02363
+C0464,Cliente sintético 0464,64,RIOBAMBA,49655.34,15,3310.36,2,Bajo valor - mayores,1.031246
+C0465,Cliente sintético 0465,58,RIOBAMBA,104595.92,26,4022.92,3,Alto valor,1.019501
+C0466,Cliente sintético 0466,39,AMBATO,56030.52,11,5093.68,1,Bajo valor - jóvenes,1.509735
+C0467,Cliente sintético 0467,20,AMBATO,66546.06,20,3327.3,1,Bajo valor - jóvenes,1.134965
+C0468,Cliente sintético 0468,34,AMBATO,94653.17,23,4115.36,3,Alto valor,0.916219
+C0469,Cliente sintético 0469,57,AMBATO,80976.47,21,3856.02,3,Alto valor,0.981493
+C0470,Cliente sintético 0470,54,AMBATO,43399.52,17,2552.91,2,Bajo valor - mayores,1.359452
+C0471,Cliente sintético 0471,60,QUITO,65242.98,17,3837.82,2,Bajo valor - mayores,0.360318
+C0472,Cliente sintético 0472,79,RIOBAMBA,52359.28,17,3079.96,2,Bajo valor - mayores,1.020065
+C0473,Cliente sintético 0473,76,LATACUNGA,69472.22,18,3859.57,2,Bajo valor - mayores,0.595623
+C0474,Cliente sintético 0474,58,QUITO,75435.58,16,4714.72,2,Bajo valor - mayores,0.683358
+C0475,Cliente sintético 0475,35,RIOBAMBA,48045.35,13,3695.8,1,Bajo valor - jóvenes,1.194952
+C0476,Cliente sintético 0476,65,QUITO,90412.29,24,3767.18,3,Alto valor,0.948595
+C0477,Cliente sintético 0477,57,QUITO,59532.19,15,3968.81,2,Bajo valor - mayores,0.838052
+C0478,Cliente sintético 0478,53,LATACUNGA,83465.43,20,4173.27,3,Alto valor,0.96934
+C0479,Cliente sintético 0479,33,AMBATO,38915.16,12,3242.93,1,Bajo valor - jóvenes,1.68433
+C0480,Cliente sintético 0480,79,QUITO,84172.41,19,4430.13,2,Bajo valor - mayores,1.201143
+C0481,Cliente sintético 0481,78,QUITO,85678.25,18,4759.9,2,Bajo valor - mayores,1.151858
+C0482,Cliente sintético 0482,40,RIOBAMBA,48784.99,13,3752.69,1,Bajo valor - jóvenes,1.227457
+C0483,Cliente sintético 0483,58,AMBATO,65257.7,21,3107.51,2,Bajo valor - mayores,1.080217
+C0484,Cliente sintético 0484,56,LATACUNGA,69484.87,15,4632.32,2,Bajo valor - mayores,0.79739
+C0485,Cliente sintético 0485,76,AMBATO,71504.42,19,3763.39,2,Bajo valor - mayores,0.749413
+C0486,Cliente sintético 0486,50,AMBATO,82973.2,26,3191.28,3,Alto valor,1.102173
+C0487,Cliente sintético 0487,54,LATACUNGA,94977.82,23,4129.47,3,Alto valor,0.25027
+C0488,Cliente sintético 0488,53,AMBATO,94300.13,21,4490.48,3,Alto valor,0.468849
+C0489,Cliente sintético 0489,51,LATACUNGA,75770.87,22,3444.13,3,Alto valor,1.076391
+C0490,Cliente sintético 0490,33,AMBATO,73097.31,20,3654.87,1,Bajo valor - jóvenes,0.982501
+C0491,Cliente sintético 0491,48,AMBATO,101658.93,21,4840.9,3,Alto valor,0.491895
+C0492,Cliente sintético 0492,70,LATACUNGA,65753.22,18,3652.96,2,Bajo valor - mayores,0.306799
+C0493,Cliente sintético 0493,38,RIOBAMBA,72927.56,19,3838.29,1,Bajo valor - jóvenes,0.81352
+C0494,Cliente sintético 0494,73,LATACUNGA,63361.59,18,3520.09,2,Bajo valor - mayores,0.470809
+C0495,Cliente sintético 0495,42,AMBATO,55985.5,15,3732.37,1,Bajo valor - jóvenes,0.734703
+C0496,Cliente sintético 0496,75,LATACUNGA,67976.65,20,3398.83,2,Bajo valor - mayores,0.871387
+C0497,Cliente sintético 0497,25,LATACUNGA,90761.67,21,4321.98,3,Alto valor,1.499326
+C0498,Cliente sintético 0498,23,AMBATO,84861.74,22,3857.35,3,Alto valor,1.641974
+C0499,Cliente sintético 0499,65,AMBATO,70791.22,19,3725.85,2,Bajo valor - mayores,0.507056
+C0500,Cliente sintético 0500,18,QUITO,93430.82,23,4062.21,3,Alto valor,1.804479

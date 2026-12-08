@@ -74,6 +74,7 @@ Requisitos: KNIME 5.12 con la extensión *KNIME Microsoft JDBC Driver For SQL Se
 | 13   | pwsh scripts/10_procedimientos.ps1                                         | Instala los procedimientos rpt (ventas por rango, ranking de productos y comportamiento de clientes) y los valida contra el DW                                              |
 | 14   | Power BI: abrir powerbi/SC360_Dashboard.pbix (o .pbip) y pulsar Actualizar | Dashboard conectado al DW; el proyecto PBIP se regenera con pwsh scripts/powerbi/generar_pbip.ps1                                                                           |
 | 15   | pwsh scripts/11_demo_actualizacion.ps1 -Agregar, luego -Revertir           | Demostración: venta de prueba cargada por SSIS y reflejada en Power BI tras Actualizar                                                                                      |
+| 16   | pwsh scripts/12_kmeans.ps1                                                 | Segmentación K-Means (3 clústeres, semilla fija) desde el DW; guarda los resultados en el esquema ml                                                                        |
 
 Esta tabla se completa en cada fase.
 
@@ -107,8 +108,8 @@ Esta tabla se completa en cada fase.
 | 5    | SSIS, calidad y carga incremental                       | Completa  |
 | 6    | Procedimientos almacenados                              | Completa  |
 | 7    | Power BI                                                | Completa  |
-| 8    | K-Means                                                 | En curso  |
-| 9    | API REST                                                | Pendiente |
+| 8    | K-Means                                                 | Completa  |
+| 9    | API REST                                                | En curso  |
 | 10   | Flutter                                                 | Pendiente |
 | 11   | Documentación final y versión base                      | Pendiente |
 
