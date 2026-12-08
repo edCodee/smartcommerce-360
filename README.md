@@ -120,7 +120,7 @@ Esta tabla se completa en cada fase.
 | 8    | K-Means                                                 | Completa |
 | 9    | API REST                                                | Completa |
 | 10   | Flutter                                                 | Completa |
-| 11   | Documentación final y versión base                      | En curso |
+| 11   | Documentación final y versión base                      | Completa |
 
 ## Notas
 
