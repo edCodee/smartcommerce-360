@@ -262,41 +262,42 @@ Ejemplo 404:
 
 Prueba integral automática (scripts/13_api.ps1): cada respuesta se compara con consultas directas al DW, además de los casos de error, la seguridad del login y la ausencia de credenciales en el código.
 
-| Prueba                                                                                       | Esperado                   | Obtenido                   | Estado |     | --- | --- | --- | --- |
-| GET /salud: HTTP 200 y estado ok                                                             | 200 ok                     | 200 ok                     | OK     |     |     |     |     |     |
-| GET /catalogos: 4 sucursales y 10 categorías                                                 | 4/10                       | 4/10                       | OK     |     |     |     |     |     |
-| GET /indicadores: ingresos netos = DW                                                        | 39,246,958.88              | 39,246,958.88              | OK     |     |     |     |     |     |
-| GET /indicadores: unidades vendidas = DW                                                     | 58679                      | 58679                      | OK     |     |     |     |     |     |
-| GET /indicadores: clientes con compras = DW                                                  | 500                        | 500                        | OK     |     |     |     |     |     |
-| GET /indicadores: margen comercial = DW                                                      | 11,672,936.93              | 11,672,936.93              | OK     |     |     |     |     |     |
-| GET /indicadores: cantidad de ventas = DW                                                    | 9650                       | 9650                       | OK     |     |     |     |     |     |
-| GET /indicadores?id_sucursal=S01: ingresos y ventas = DW                                     | 9,553,047.65 2386          | 9,553,047.65 2386          | OK     |     |     |     |     |     |
-| GET /indicadores/mensual: meses con ventas                                                   | 12                         | 12                         | OK     |     |     |     |     |     |
-| GET /indicadores/mensual: suma de meses = total (redondeo)                                   | SI                         | SI                         | OK     |     |     |     |     |     |
-| GET /productos/ranking (INGRESOS): puesto 1 = DW                                             | P100 860,612.86            | P100 860,612.86            | OK     |     |     |     |     |     |
-| GET /productos/ranking (unidades, sin distinguir mayúsculas): puesto 1 = DW                  | 200 690                    | 200 690                    | OK     |     |     |     |     |     |
-| GET /productos/P100: ingresos = DW y stock en 4 sucursales                                   | 860,612.86 4               | 860,612.86 4               | OK     |     |     |     |     |     |
-| GET /sucursales: 4 sucursales                                                                | 4                          | 4                          | OK     |     |     |     |     |     |
-| GET /sucursales: suma de ingresos = total y participación 100 %                              | SI                         | SI                         | OK     |     |     |     |     |     |
-| GET /clusters: modelo vigente, 3 clústeres y 500 clientes                                    | 2 3 500                    | 2 3 500                    | OK     |     |     |     |     |     |
-| GET /clusters/3: detalle y 5 clientes representativos                                        | 3 5                        | 3 5                        | OK     |     |     |     |     |     |
-| GET /segmentacion: total, página de 5 y páginas                                              | 500 5 100                  | 500 5 100                  | OK     |     |     |     |     |     |
-| GET /segmentacion?cluster=3: total = DW                                                      | 207                        | 207                        | OK     |     |     |     |     |     |
-| GET /segmentacion/C0001: clúster = DW                                                        | 1                          | 1                          | OK     |     |     |     |     |     |
-| Error: Rango de fechas invertido (/indicadores?fecha_inicio=2026-06-01&fecha_fin=2026-01-01) | 400 RANGO_FECHAS_INVALIDO  | 400 RANGO_FECHAS_INVALIDO  | OK     |     |     |     |     |     |
-| Error: Fecha con formato inválido (/indicadores?fecha_inicio=2026-13-01)                     | 400 PARAMETRO_INVALIDO     | 400 PARAMETRO_INVALIDO     | OK     |     |     |     |     |     |
-| Error: Criterio de ranking no válido (/productos/ranking?criterio=MARGEN)                    | 400 PARAMETRO_INVALIDO     | 400 PARAMETRO_INVALIDO     | OK     |     |     |     |     |     |
-| Error: top fuera de rango (/productos/ranking?top=0)                                         | 400 PARAMETRO_INVALIDO     | 400 PARAMETRO_INVALIDO     | OK     |     |     |     |     |     |
-| Error: Tamaño de página fuera de rango (/segmentacion?tamano=1000)                           | 400 PARAMETRO_INVALIDO     | 400 PARAMETRO_INVALIDO     | OK     |     |     |     |     |     |
-| Error: Producto inexistente (/productos/P999)                                                | 404 PRODUCTO_NO_ENCONTRADO | 404 PRODUCTO_NO_ENCONTRADO | OK     |     |     |     |     |     |
-| Error: Cliente sin segmentar (/segmentacion/C9999)                                           | 404 CLIENTE_NO_SEGMENTADO  | 404 CLIENTE_NO_SEGMENTADO  | OK     |     |     |     |     |     |
-| Error: Clúster inexistente (/clusters/9)                                                     | 404 CLUSTER_NO_ENCONTRADO  | 404 CLUSTER_NO_ENCONTRADO  | OK     |     |     |     |     |     |
-| Error: Ruta inexistente (/ruta-inexistente)                                                  | 404 RECURSO_NO_ENCONTRADO  | 404 RECURSO_NO_ENCONTRADO  | OK     |     |     |     |     |     |
-| OpenAPI: rutas documentadas                                                                  | 11                         | 11                         | OK     |     |     |     |     |     |
-| Login de la API: lectura de vistas bi                                                        | 0                          | 0                          | OK     |     |     |     |     |     |
-| Login de la API: sin acceso a las tablas dw                                                  | denegado                   | denegado                   | OK     |     |     |     |     |     |
-| Login de la API: ejecución de procedimientos rpt                                             | 0                          | 0                          | OK     |     |     |     |     |     |
-| Sin credenciales en el código fuente de la API                                               | 0                          | 0                          | OK     |     |     |     |     |     |
+| Prueba                                                                                       | Esperado                   | Obtenido                   | Estado |
+| -------------------------------------------------------------------------------------------- | -------------------------- | -------------------------- | ------ |
+| GET /salud: HTTP 200 y estado ok                                                             | 200 ok                     | 200 ok                     | OK     |
+| GET /catalogos: 4 sucursales y 10 categorías                                                 | 4/10                       | 4/10                       | OK     |
+| GET /indicadores: ingresos netos = DW                                                        | 39,246,958.88              | 39,246,958.88              | OK     |
+| GET /indicadores: unidades vendidas = DW                                                     | 58679                      | 58679                      | OK     |
+| GET /indicadores: clientes con compras = DW                                                  | 500                        | 500                        | OK     |
+| GET /indicadores: margen comercial = DW                                                      | 11,672,936.93              | 11,672,936.93              | OK     |
+| GET /indicadores: cantidad de ventas = DW                                                    | 9650                       | 9650                       | OK     |
+| GET /indicadores?id_sucursal=S01: ingresos y ventas = DW                                     | 9,553,047.65 2386          | 9,553,047.65 2386          | OK     |
+| GET /indicadores/mensual: meses con ventas                                                   | 12                         | 12                         | OK     |
+| GET /indicadores/mensual: suma de meses = total (redondeo)                                   | SI                         | SI                         | OK     |
+| GET /productos/ranking (INGRESOS): puesto 1 = DW                                             | P100 860,612.86            | P100 860,612.86            | OK     |
+| GET /productos/ranking (unidades, sin distinguir mayúsculas): puesto 1 = DW                  | 200 690                    | 200 690                    | OK     |
+| GET /productos/P100: ingresos = DW y stock en 4 sucursales                                   | 860,612.86 4               | 860,612.86 4               | OK     |
+| GET /sucursales: 4 sucursales                                                                | 4                          | 4                          | OK     |
+| GET /sucursales: suma de ingresos = total y participación 100 %                              | SI                         | SI                         | OK     |
+| GET /clusters: modelo vigente, 3 clústeres y 500 clientes                                    | 2 3 500                    | 2 3 500                    | OK     |
+| GET /clusters/3: detalle y 5 clientes representativos                                        | 3 5                        | 3 5                        | OK     |
+| GET /segmentacion: total, página de 5 y páginas                                              | 500 5 100                  | 500 5 100                  | OK     |
+| GET /segmentacion?cluster=3: total = DW                                                      | 207                        | 207                        | OK     |
+| GET /segmentacion/C0001: clúster = DW                                                        | 1                          | 1                          | OK     |
+| Error: Rango de fechas invertido (/indicadores?fecha_inicio=2026-06-01&fecha_fin=2026-01-01) | 400 RANGO_FECHAS_INVALIDO  | 400 RANGO_FECHAS_INVALIDO  | OK     |
+| Error: Fecha con formato inválido (/indicadores?fecha_inicio=2026-13-01)                     | 400 PARAMETRO_INVALIDO     | 400 PARAMETRO_INVALIDO     | OK     |
+| Error: Criterio de ranking no válido (/productos/ranking?criterio=MARGEN)                    | 400 PARAMETRO_INVALIDO     | 400 PARAMETRO_INVALIDO     | OK     |
+| Error: top fuera de rango (/productos/ranking?top=0)                                         | 400 PARAMETRO_INVALIDO     | 400 PARAMETRO_INVALIDO     | OK     |
+| Error: Tamaño de página fuera de rango (/segmentacion?tamano=1000)                           | 400 PARAMETRO_INVALIDO     | 400 PARAMETRO_INVALIDO     | OK     |
+| Error: Producto inexistente (/productos/P999)                                                | 404 PRODUCTO_NO_ENCONTRADO | 404 PRODUCTO_NO_ENCONTRADO | OK     |
+| Error: Cliente sin segmentar (/segmentacion/C9999)                                           | 404 CLIENTE_NO_SEGMENTADO  | 404 CLIENTE_NO_SEGMENTADO  | OK     |
+| Error: Clúster inexistente (/clusters/9)                                                     | 404 CLUSTER_NO_ENCONTRADO  | 404 CLUSTER_NO_ENCONTRADO  | OK     |
+| Error: Ruta inexistente (/ruta-inexistente)                                                  | 404 RECURSO_NO_ENCONTRADO  | 404 RECURSO_NO_ENCONTRADO  | OK     |
+| OpenAPI: rutas documentadas                                                                  | 11                         | 11                         | OK     |
+| Login de la API: lectura de vistas bi                                                        | 0                          | 0                          | OK     |
+| Login de la API: sin acceso a las tablas dw                                                  | denegado                   | denegado                   | OK     |
+| Login de la API: ejecución de procedimientos rpt                                             | 0                          | 0                          | OK     |
+| Sin credenciales en el código fuente de la API                                               | 0                          | 0                          | OK     |
 
 ## Evidencias
 

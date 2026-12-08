@@ -83,46 +83,50 @@ Estrategia de paginación: limit = 2000 y offset incrementado en 2000 hasta alca
 
 ## Verificación de registros (limit 2000)
 
-| Entidad    | Esperado | TotalApi | Extraidos | Paginas | ClavesUnicas | Estado |     | --- | --- | --- | --- | --- | --- | --- |
-| clientes   | 500      | 500      | 500       | 1       | 500          | OK     |     |     |     |     |     |     |     |     |
-| categorias | 10       | 10       | 10        | 1       | 10           | OK     |     |     |     |     |     |     |     |     |
-| productos  | 100      | 100      | 100       | 1       | 100          | OK     |     |     |     |     |     |     |     |     |
-| sucursales | 4        | 4        | 4         | 1       | 4            | OK     |     |     |     |     |     |     |     |     |
-| inventario | 400      | 400      | 400       | 1       | 400          | OK     |     |     |     |     |     |     |     |     |
-| ventas     | 3000     | 3000     | 3000      | 2       | 3000         | OK     |     |     |     |     |     |     |     |     |
-| detalles   | 9000     | 9000     | 9000      | 5       | 9000         | OK     |     |     |     |     |     |     |     |     |
+| Entidad    | Esperado | TotalApi | Extraidos | Paginas | ClavesUnicas | Estado |
+| ---------- | -------- | -------- | --------- | ------- | ------------ | ------ |
+| clientes   | 500      | 500      | 500       | 1       | 500          | OK     |
+| categorias | 10       | 10       | 10        | 1       | 10           | OK     |
+| productos  | 100      | 100      | 100       | 1       | 100          | OK     |
+| sucursales | 4        | 4        | 4         | 1       | 4            | OK     |
+| inventario | 400      | 400      | 400       | 1       | 400          | OK     |
+| ventas     | 3000     | 3000     | 3000      | 2       | 3000         | OK     |
+| detalles   | 9000     | 9000     | 9000      | 5       | 9000         | OK     |
 
 Clientes con al menos una venta en Odoo: 500. Rango de fechas de ventas: 2025-12-01 a 2026-11-30.
 
 ## Integridad referencial
 
-| Relacion                                          | Registros | Huerfanos | Estado |     | --- | --- | --- | --- |
-| ventas.id_cliente -> clientes.id_cliente          | 3000      | 0         | OK     |     |     |     |     |     |
-| ventas.id_sucursal -> sucursales.id_sucursal      | 3000      | 0         | OK     |     |     |     |     |     |
-| detalles.id_venta -> ventas.id_venta              | 9000      | 0         | OK     |     |     |     |     |     |
-| detalles.id_producto -> productos.id_producto     | 9000      | 0         | OK     |     |     |     |     |     |
-| productos.id_categoria -> categorias.id_categoria | 100       | 0         | OK     |     |     |     |     |     |
-| inventario.id_producto -> productos.id_producto   | 400       | 0         | OK     |     |     |     |     |     |
-| inventario.id_sucursal -> sucursales.id_sucursal  | 400       | 0         | OK     |     |     |     |     |     |
+| Relacion                                          | Registros | Huerfanos | Estado |
+| ------------------------------------------------- | --------- | --------- | ------ |
+| ventas.id_cliente -> clientes.id_cliente          | 3000      | 0         | OK     |
+| ventas.id_sucursal -> sucursales.id_sucursal      | 3000      | 0         | OK     |
+| detalles.id_venta -> ventas.id_venta              | 9000      | 0         | OK     |
+| detalles.id_producto -> productos.id_producto     | 9000      | 0         | OK     |
+| productos.id_categoria -> categorias.id_categoria | 100       | 0         | OK     |
+| inventario.id_producto -> productos.id_producto   | 400       | 0         | OK     |
+| inventario.id_sucursal -> sucursales.id_sucursal  | 400       | 0         | OK     |
 
 ## Tratamiento de errores
 
-| Prueba                      | Esperado                          | Obtenido               | Mensaje                           | Estado |     | --- | --- | --- | --- | --- |
-| Entidad inexistente         | HTTP 404                          | HTTP 404               | Entidad desconocida               | OK     |     |     |     |     |     |     |
-| limit fuera de rango (5000) | HTTP 400                          | HTTP 400               | offset >= 0; limit entre 1 y 2000 | OK     |     |     |     |     |     |     |
-| offset negativo             | HTTP 400                          | HTTP 400               | offset >= 0; limit entre 1 y 2000 | OK     |     |     |     |     |     |     |
-| limit no numérico           | HTTP 400                          | HTTP 400               | offset >= 0; limit entre 1 y 2000 | OK     |     |     |     |     |     |     |
-| Sin sesión                  | Sin datos (redirige a /web/login) | HTTP 200 -> /web/login |                                   | OK     |     |     |     |     |     |     |
+| Prueba                      | Esperado                          | Obtenido               | Mensaje                           | Estado |
+| --------------------------- | --------------------------------- | ---------------------- | --------------------------------- | ------ |
+| Entidad inexistente         | HTTP 404                          | HTTP 404               | Entidad desconocida               | OK     |
+| limit fuera de rango (5000) | HTTP 400                          | HTTP 400               | offset >= 0; limit entre 1 y 2000 | OK     |
+| offset negativo             | HTTP 400                          | HTTP 400               | offset >= 0; limit entre 1 y 2000 | OK     |
+| limit no numérico           | HTTP 400                          | HTTP 400               | offset >= 0; limit entre 1 y 2000 | OK     |
+| Sin sesión                  | Sin datos (redirige a /web/login) | HTTP 200 -> /web/login |                                   | OK     |
 
 ## Archivos generados (fuentes/generados)
 
-| Archivo                   | Bytes  | Registros                   | SHA256           |     | --- | --- | --- | --- |
-| LEEME.txt                 | 281    | -                           | b80b081549963d16 |     |     |     |     |     |
-| tendencias.csv            | 2938   | 50 filas                    | fd733c4bb5ae1a91 |     |     |     |     |     |
-| ventas_historicas.csv     | 336736 | 5000 filas                  | 802c16d04bc3f4ae |     |     |     |     |     |
-| ventas_postgresql.sql     | 457244 | alternativa, no se ejecuta  | f103aa88474c75c8 |     |     |     |     |     |
-| ventas_sqlserver.sql      | 457332 | 2000 ventas + 6000 detalles | 58331eacfdbbf471 |     |     |     |     |     |
-| fuentes_smartcommerce.zip | 241935 | -                           | 87b8cc59367e57c4 |     |     |     |     |     |
+| Archivo                   | Bytes  | Registros                   | SHA256           |
+| ------------------------- | ------ | --------------------------- | ---------------- |
+| LEEME.txt                 | 281    | -                           | b80b081549963d16 |
+| tendencias.csv            | 2938   | 50 filas                    | fd733c4bb5ae1a91 |
+| ventas_historicas.csv     | 336736 | 5000 filas                  | 802c16d04bc3f4ae |
+| ventas_postgresql.sql     | 457244 | alternativa, no se ejecuta  | f103aa88474c75c8 |
+| ventas_sqlserver.sql      | 457332 | 2000 ventas + 6000 detalles | 58331eacfdbbf471 |
+| fuentes_smartcommerce.zip | 241935 | -                           | 87b8cc59367e57c4 |
 
 Reproducibilidad comprobada: los 4 archivos regenerados localmente con generador.py y exportaciones.py del módulo (semilla 3602026) coinciden byte a byte (SHA256) con los descargados desde Odoo.
 

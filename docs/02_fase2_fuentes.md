@@ -13,30 +13,32 @@ Configurar la fuente operacional independiente en SQL Server con el script gener
 - No se ejecutó el script alternativo de PostgreSQL ni se modificó la base interna de Odoo.
 - Verificación reproducible: pwsh scripts/03_sqlserver_operacional.ps1 (consultas en sql/operacional/02_verificar_operacional.sql).
 
-| Control                                                   | Resultado               |     | --- | --- |
-| Registros en dbo.ventas                                   | 2000                    |     |     |     |
-| Registros en dbo.detalle_ventas                           | 6000                    |     |     |     |
-| Claves primarias                                          | 2                       |     |     |     |
-| Claves foráneas (detalle_ventas -> ventas)                | 1                       |     |     |     |
-| Restricciones CHECK (cantidad > 0, descuento entre 0 y 1) | 2                       |     |     |     |
-| Detalles sin venta                                        | 0                       |     |     |     |
-| Ventas sin detalle                                        | 0                       |     |     |     |
-| Rango de fechas                                           | 2025-12-01 a 2026-11-30 |     |     |     |
+| Control                                                   | Resultado               |
+| --------------------------------------------------------- | ----------------------- |
+| Registros en dbo.ventas                                   | 2000                    |
+| Registros en dbo.detalle_ventas                           | 6000                    |
+| Claves primarias                                          | 2                       |
+| Claves foráneas (detalle_ventas -> ventas)                | 1                       |
+| Restricciones CHECK (cantidad > 0, descuento entre 0 y 1) | 2                       |
+| Detalles sin venta                                        | 0                       |
+| Ventas sin detalle                                        | 0                       |
+| Rango de fechas                                           | 2025-12-01 a 2026-11-30 |
 
 Estructura:
 
-| Tabla          | Columna         | Tipo          | AdmiteNulos | Clave |     | --- | --- | --- | --- | --- |
-| ventas         | id_venta        | varchar(20)   | NO          | PK    |     |     |     |     |     |     |
-| ventas         | id_cliente      | varchar(12)   | NO          |       |     |     |     |     |     |     |
-| ventas         | id_sucursal     | varchar(12)   | NO          |       |     |     |     |     |     |     |
-| ventas         | fecha           | date          | NO          |       |     |     |     |     |     |     |
-| detalle_ventas | id_detalle      | varchar(20)   | NO          | PK    |     |     |     |     |     |     |
-| detalle_ventas | id_venta        | varchar(20)   | NO          | FK    |     |     |     |     |     |     |
-| detalle_ventas | id_producto     | varchar(12)   | NO          |       |     |     |     |     |     |     |
-| detalle_ventas | cantidad        | int           | NO          |       |     |     |     |     |     |     |
-| detalle_ventas | precio_unitario | decimal(12,2) | NO          |       |     |     |     |     |     |     |
-| detalle_ventas | descuento       | decimal(5,2)  | NO          |       |     |     |     |     |     |     |
-| detalle_ventas | costo_unitario  | decimal(12,2) | NO          |       |     |     |     |     |     |     |
+| Tabla          | Columna         | Tipo          | AdmiteNulos | Clave |
+| -------------- | --------------- | ------------- | ----------- | ----- |
+| ventas         | id_venta        | varchar(20)   | NO          | PK    |
+| ventas         | id_cliente      | varchar(12)   | NO          |       |
+| ventas         | id_sucursal     | varchar(12)   | NO          |       |
+| ventas         | fecha           | date          | NO          |       |
+| detalle_ventas | id_detalle      | varchar(20)   | NO          | PK    |
+| detalle_ventas | id_venta        | varchar(20)   | NO          | FK    |
+| detalle_ventas | id_producto     | varchar(12)   | NO          |       |
+| detalle_ventas | cantidad        | int           | NO          |       |
+| detalle_ventas | precio_unitario | decimal(12,2) | NO          |       |
+| detalle_ventas | descuento       | decimal(5,2)  | NO          |       |
+| detalle_ventas | costo_unitario  | decimal(12,2) | NO          |       |
 
 La relación local es detalle_ventas.id_venta -> ventas.id_venta (clave foránea). id_cliente, id_sucursal e id_producto no tienen clave foránea local porque referencian los maestros que viven en Odoo; su correspondencia se verifica más abajo.
 
@@ -60,49 +62,52 @@ Claves de negocio:
 
 Perfil por columna (tipo inferido sobre los valores con TRIM):
 
-| Archivo               | Columna          | Tipo             | Vacios | ConEspacios | Distintos | FechasInvalidas | Min        | Max        |     | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ventas_historicas.csv | id_venta         | texto            | 0      | 0           | 4900      | 0               | -          | -          |     |     |     |     |     |     |     |     |     |     |
-| ventas_historicas.csv | id_cliente       | texto            | 0      | 0           | 500       | 0               | -          | -          |     |     |     |     |     |     |     |     |     |     |
-| ventas_historicas.csv | id_sucursal      | texto            | 0      | 0           | 4         | 0               | -          | -          |     |     |     |     |     |     |     |     |     |     |
-| ventas_historicas.csv | fecha            | fecha yyyy-MM-dd | 0      | 0           | 366       | 75              | 2025-12-01 | 2026-11-30 |     |     |     |     |     |     |     |     |     |     |
-| ventas_historicas.csv | id_detalle       | texto            | 0      | 0           | 4900      | 0               | -          | -          |     |     |     |     |     |     |     |     |     |     |
-| ventas_historicas.csv | id_producto      | texto            | 0      | 400         | 101       | 0               | -          | -          |     |     |     |     |     |     |     |     |     |     |
-| ventas_historicas.csv | cantidad         | entero           | 0      | 0           | 6         | 0               | -2         | 5          |     |     |     |     |     |     |     |     |     |     |
-| ventas_historicas.csv | precio_unitario  | decimal          | 0      | 0           | 100       | 0               | 13.61      | 1463.44    |     |     |     |     |     |     |     |     |     |     |
-| ventas_historicas.csv | descuento        | decimal          | 0      | 0           | 5         | 0               | 0.00       | 1.50       |     |     |     |     |     |     |     |     |     |     |
-| ventas_historicas.csv | costo_unitario   | decimal          | 0      | 0           | 100       | 0               | 8.85       | 951.24     |     |     |     |     |     |     |     |     |     |     |
-| tendencias.csv        | id_tendencia     | texto            | 0      | 0           | 48        | 0               | -          | -          |     |     |     |     |     |     |     |     |     |     |
-| tendencias.csv        | id_producto      | texto            | 0      | 2           | 38        | 0               | -          | -          |     |     |     |     |     |     |     |     |     |     |
-| tendencias.csv        | fecha            | fecha yyyy-MM-dd | 0      | 0           | 30        | 0               | 2026-09-01 | 2026-09-30 |     |     |     |     |     |     |     |     |     |     |
-| tendencias.csv        | factor_tendencia | decimal          | 0      | 0           | 5         | 0               | -0.20      | 1.50       |     |     |     |     |     |     |     |     |     |     |
-| tendencias.csv        | justificacion    | texto            | 2      | 0           | 1         | 0               | -          | -          |     |     |     |     |     |     |     |     |     |     |
+| Archivo               | Columna          | Tipo             | Vacios | ConEspacios | Distintos | FechasInvalidas | Min        | Max        |
+| --------------------- | ---------------- | ---------------- | ------ | ----------- | --------- | --------------- | ---------- | ---------- |
+| ventas_historicas.csv | id_venta         | texto            | 0      | 0           | 4900      | 0               | -          | -          |
+| ventas_historicas.csv | id_cliente       | texto            | 0      | 0           | 500       | 0               | -          | -          |
+| ventas_historicas.csv | id_sucursal      | texto            | 0      | 0           | 4         | 0               | -          | -          |
+| ventas_historicas.csv | fecha            | fecha yyyy-MM-dd | 0      | 0           | 366       | 75              | 2025-12-01 | 2026-11-30 |
+| ventas_historicas.csv | id_detalle       | texto            | 0      | 0           | 4900      | 0               | -          | -          |
+| ventas_historicas.csv | id_producto      | texto            | 0      | 400         | 101       | 0               | -          | -          |
+| ventas_historicas.csv | cantidad         | entero           | 0      | 0           | 6         | 0               | -2         | 5          |
+| ventas_historicas.csv | precio_unitario  | decimal          | 0      | 0           | 100       | 0               | 13.61      | 1463.44    |
+| ventas_historicas.csv | descuento        | decimal          | 0      | 0           | 5         | 0               | 0.00       | 1.50       |
+| ventas_historicas.csv | costo_unitario   | decimal          | 0      | 0           | 100       | 0               | 8.85       | 951.24     |
+| tendencias.csv        | id_tendencia     | texto            | 0      | 0           | 48        | 0               | -          | -          |
+| tendencias.csv        | id_producto      | texto            | 0      | 2           | 38        | 0               | -          | -          |
+| tendencias.csv        | fecha            | fecha yyyy-MM-dd | 0      | 0           | 30        | 0               | 2026-09-01 | 2026-09-30 |
+| tendencias.csv        | factor_tendencia | decimal          | 0      | 0           | 5         | 0               | -0.20      | 1.50       |
+| tendencias.csv        | justificacion    | texto            | 2      | 0           | 1         | 0               | -          | -          |
 
 Anomalías detectadas sobre todas las filas, con reglas generales que no dependen de la posición de las filas:
 
-| Archivo               | Regla                                         | Tipo       | Filas | Tratamiento                               |     | --- | --- | --- | --- | --- |
-| ventas_historicas.csv | Duplicado por id_detalle (100 copias exactas) | Duplicado  | 100   | Eliminar; conservar la primera ocurrencia |     |     |     |     |     |     |
-| ventas_historicas.csv | Campo obligatorio vacío                       | Rechazo    | 0     | Rechazar con motivo                       |     |     |     |     |     |     |
-| ventas_historicas.csv | Fecha inexistente o con formato inválido      | Rechazo    | 75    | Rechazar con motivo                       |     |     |     |     |     |     |
-| ventas_historicas.csv | Cantidad no entera o no positiva              | Rechazo    | 75    | Rechazar con motivo                       |     |     |     |     |     |     |
-| ventas_historicas.csv | Descuento fuera del rango 0 a 1               | Rechazo    | 50    | Rechazar con motivo                       |     |     |     |     |     |     |
-| ventas_historicas.csv | Precio o costo no positivo                    | Rechazo    | 0     | Rechazar con motivo                       |     |     |     |     |     |     |
-| ventas_historicas.csv | Cliente inexistente en Odoo                   | Rechazo    | 0     | Rechazar con motivo                       |     |     |     |     |     |     |
-| ventas_historicas.csv | Producto inexistente en Odoo                  | Rechazo    | 50    | Rechazar con motivo                       |     |     |     |     |     |     |
-| ventas_historicas.csv | Sucursal inexistente en Odoo                  | Rechazo    | 0     | Rechazar con motivo                       |     |     |     |     |     |     |
-| ventas_historicas.csv | Espacios al inicio o final en identificadores | Corrección | 400   | Corregir con TRIM                         |     |     |     |     |     |     |
-| tendencias.csv        | Duplicado por id_tendencia (2 copias exactas) | Duplicado  | 2     | Eliminar; conservar la primera ocurrencia |     |     |     |     |     |     |
-| tendencias.csv        | Campo obligatorio vacío                       | Rechazo    | 0     | Rechazar con motivo                       |     |     |     |     |     |     |
-| tendencias.csv        | Fecha inexistente o con formato inválido      | Rechazo    | 0     | Rechazar con motivo                       |     |     |     |     |     |     |
-| tendencias.csv        | Factor de tendencia fuera del rango -1 a 1    | Rechazo    | 2     | Rechazar con motivo                       |     |     |     |     |     |     |
-| tendencias.csv        | Producto inexistente en Odoo                  | Rechazo    | 2     | Rechazar con motivo                       |     |     |     |     |     |     |
-| tendencias.csv        | Espacios al inicio o final en identificadores | Corrección | 2     | Corregir con TRIM                         |     |     |     |     |     |     |
-| tendencias.csv        | Justificación vacía                           | Corrección | 2     | Imputar 'SIN JUSTIFICACION'               |     |     |     |     |     |     |
+| Archivo               | Regla                                         | Tipo       | Filas | Tratamiento                               |
+| --------------------- | --------------------------------------------- | ---------- | ----- | ----------------------------------------- |
+| ventas_historicas.csv | Duplicado por id_detalle (100 copias exactas) | Duplicado  | 100   | Eliminar; conservar la primera ocurrencia |
+| ventas_historicas.csv | Campo obligatorio vacío                       | Rechazo    | 0     | Rechazar con motivo                       |
+| ventas_historicas.csv | Fecha inexistente o con formato inválido      | Rechazo    | 75    | Rechazar con motivo                       |
+| ventas_historicas.csv | Cantidad no entera o no positiva              | Rechazo    | 75    | Rechazar con motivo                       |
+| ventas_historicas.csv | Descuento fuera del rango 0 a 1               | Rechazo    | 50    | Rechazar con motivo                       |
+| ventas_historicas.csv | Precio o costo no positivo                    | Rechazo    | 0     | Rechazar con motivo                       |
+| ventas_historicas.csv | Cliente inexistente en Odoo                   | Rechazo    | 0     | Rechazar con motivo                       |
+| ventas_historicas.csv | Producto inexistente en Odoo                  | Rechazo    | 50    | Rechazar con motivo                       |
+| ventas_historicas.csv | Sucursal inexistente en Odoo                  | Rechazo    | 0     | Rechazar con motivo                       |
+| ventas_historicas.csv | Espacios al inicio o final en identificadores | Corrección | 400   | Corregir con TRIM                         |
+| tendencias.csv        | Duplicado por id_tendencia (2 copias exactas) | Duplicado  | 2     | Eliminar; conservar la primera ocurrencia |
+| tendencias.csv        | Campo obligatorio vacío                       | Rechazo    | 0     | Rechazar con motivo                       |
+| tendencias.csv        | Fecha inexistente o con formato inválido      | Rechazo    | 0     | Rechazar con motivo                       |
+| tendencias.csv        | Factor de tendencia fuera del rango -1 a 1    | Rechazo    | 2     | Rechazar con motivo                       |
+| tendencias.csv        | Producto inexistente en Odoo                  | Rechazo    | 2     | Rechazar con motivo                       |
+| tendencias.csv        | Espacios al inicio o final en identificadores | Corrección | 2     | Corregir con TRIM                         |
+| tendencias.csv        | Justificación vacía                           | Corrección | 2     | Imputar 'SIN JUSTIFICACION'               |
 
 Proyección de calidad, que sirve como línea base que el ETL de la Fase 3 debe reproducir. Primero se eliminan los duplicados por clave de negocio, conservando la primera ocurrencia; después se aplican las reglas de rechazo, y los registros corregidos que pasan las validaciones cuentan como válidos:
 
-| Archivo               | Extraidos | Duplicados | Corregidos | Rechazados | Validos |     | --- | --- | --- | --- | --- | --- |
-| ventas_historicas.csv | 5000      | 100        | 400        | 250        | 4650    |     |     |     |     |     |     |     |
-| tendencias.csv        | 50        | 2          | 4          | 4          | 44      |     |     |     |     |     |     |     |
+| Archivo               | Extraidos | Duplicados | Corregidos | Rechazados | Validos |
+| --------------------- | --------- | ---------- | ---------- | ---------- | ------- |
+| ventas_historicas.csv | 5000      | 100        | 400        | 250        | 4650    |
+| tendencias.csv        | 50        | 2          | 4          | 4          | 44      |
 
 Decisiones:
 
@@ -130,37 +135,41 @@ Sistemas de origen definidos para el DW: ODOO, SQLSERVER y CSV.
 
 Verificación de la correspondencia contra los maestros de Odoo:
 
-| Concepto | Fuente                                   | Distintos | SinCorrespondencia | Ejemplos | Estado               |     | --- | --- | --- | --- | --- | --- |
-| Cliente  | SQL Server ventas.id_cliente             | 500       | 0                  |          | OK                   |     |     |     |     |     |     |     |
-| Cliente  | CSV ventas_historicas.id_cliente         | 500       | 0                  |          | OK                   |     |     |     |     |     |     |     |
-| Sucursal | SQL Server ventas.id_sucursal            | 4         | 0                  |          | OK                   |     |     |     |     |     |     |     |
-| Sucursal | CSV ventas_historicas.id_sucursal        | 4         | 0                  |          | OK                   |     |     |     |     |     |     |     |
-| Producto | SQL Server detalle_ventas.id_producto    | 100       | 0                  |          | OK                   |     |     |     |     |     |     |     |
-| Producto | CSV ventas_historicas.id_producto (TRIM) | 101       | 1                  | P999     | Se rechaza en el ETL |     |     |     |     |     |     |     |
-| Producto | CSV tendencias.id_producto (TRIM)        | 38        | 1                  | P999     | Se rechaza en el ETL |     |     |     |     |     |     |     |
+| Concepto | Fuente                                   | Distintos | SinCorrespondencia | Ejemplos | Estado               |
+| -------- | ---------------------------------------- | --------- | ------------------ | -------- | -------------------- |
+| Cliente  | SQL Server ventas.id_cliente             | 500       | 0                  |          | OK                   |
+| Cliente  | CSV ventas_historicas.id_cliente         | 500       | 0                  |          | OK                   |
+| Sucursal | SQL Server ventas.id_sucursal            | 4         | 0                  |          | OK                   |
+| Sucursal | CSV ventas_historicas.id_sucursal        | 4         | 0                  |          | OK                   |
+| Producto | SQL Server detalle_ventas.id_producto    | 100       | 0                  |          | OK                   |
+| Producto | CSV ventas_historicas.id_producto (TRIM) | 101       | 1                  | P999     | Se rechaza en el ETL |
+| Producto | CSV tendencias.id_producto (TRIM)        | 38        | 1                  | P999     | Se rechaza en el ETL |
 
 Identificadores de venta y detalle por sistema:
 
-| Sistema    | PrefijoVenta | PrefijoDetalle | VentasDistintas | Lineas |     | --- | --- | --- | --- | --- |
-| Odoo       | OV           | OD             | 3000            | 9000   |     |     |     |     |     |     |
-| SQL Server | SV           | SD             | 2000            | 6000   |     |     |     |     |     |     |
-| CSV        | HV           | HD             | 4900            | 5000   |     |     |     |     |     |     |
+| Sistema    | PrefijoVenta | PrefijoDetalle | VentasDistintas | Lineas |
+| ---------- | ------------ | -------------- | --------------- | ------ |
+| Odoo       | OV           | OD             | 3000            | 9000   |
+| SQL Server | SV           | SD             | 2000            | 6000   |
+| CSV        | HV           | HD             | 4900            | 5000   |
 
 Identificadores compartidos entre sistemas:
 
-| Sistemas          | IdVentaCompartidos | IdDetalleCompartidos |     | --- | --- | --- |
-| Odoo / SQL Server | 0                  | 0                    |     |     |     |     |
-| Odoo / CSV        | 0                  | 0                    |     |     |     |     |
-| SQL Server / CSV  | 0                  | 0                    |     |     |     |     |
+| Sistemas          | IdVentaCompartidos | IdDetalleCompartidos |
+| ----------------- | ------------------ | -------------------- |
+| Odoo / SQL Server | 0                  | 0                    |
+| Odoo / CSV        | 0                  | 0                    |
+| SQL Server / CSV  | 0                  | 0                    |
 
 Aunque los prefijos distinguen los sistemas, la unicidad en el DW no depende de ellos: la clave de negocio de Fact_Ventas es la combinación del sistema de origen y el identificador original del detalle, tal como exige el enunciado.
 
 Consistencia de precio y costo con el catálogo de Odoo:
 
-| Fuente                    | LineasEvaluadas | PrecioDistinto | CostoDistinto | Estado |     | --- | --- | --- | --- | --- |
-| Odoo detalles             | 9000            | 0              | 0             | OK     |     |     |     |     |     |     |
-| SQL Server detalle_ventas | 6000            | 0              | 0             | OK     |     |     |     |     |     |     |
-| CSV ventas_historicas     | 4950            | 0              | 0             | OK     |     |     |     |     |     |     |
+| Fuente                    | LineasEvaluadas | PrecioDistinto | CostoDistinto | Estado |
+| ------------------------- | --------------- | -------------- | ------------- | ------ |
+| Odoo detalles             | 9000            | 0              | 0             | OK     |
+| SQL Server detalle_ventas | 6000            | 0              | 0             | OK     |
+| CSV ventas_historicas     | 4950            | 0              | 0             | OK     |
 
 ## Evidencias
 

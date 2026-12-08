@@ -34,23 +34,24 @@ erDiagram
 
 Medidas:
 
-| Medida                       | Expresion                                                                                                                                                                           | Formato    |     | --- | --- | --- |
-| Ingresos Netos               | `SUM ( Ventas[TotalNeto] )`                                                                                                                                                         | `\$#,0.00` |     |     |     |     |
-| Unidades Vendidas            | `SUM ( Ventas[Cantidad] )`                                                                                                                                                          | `#,0`      |     |     |     |     |
-| Clientes con Compras         | `DISTINCTCOUNT ( Ventas[sk_cliente] )`                                                                                                                                              | `#,0`      |     |     |     |     |
-| Margen Comercial             | `SUM ( Ventas[MargenComercial] )`                                                                                                                                                   | `\$#,0.00` |     |     |     |     |
-| Cantidad de Ventas           | `DISTINCTCOUNT ( Ventas[IdVenta] )`                                                                                                                                                 | `#,0`      |     |     |     |     |
-| Total Bruto                  | `SUM ( Ventas[TotalBruto] )`                                                                                                                                                        | `\$#,0.00` |     |     |     |     |
-| Descuentos                   | `[Total Bruto] - [Ingresos Netos]`                                                                                                                                                  | `\$#,0.00` |     |     |     |     |
-| Margen %                     | `DIVIDE ( [Margen Comercial], [Ingresos Netos] )`                                                                                                                                   | `0.00%`    |     |     |     |     |
-| Ticket Promedio              | `DIVIDE ( [Ingresos Netos], [Cantidad de Ventas] )`                                                                                                                                 | `\$#,0.00` |     |     |     |     |
-| Ingresos por Cliente         | `DIVIDE ( [Ingresos Netos], [Clientes con Compras] )`                                                                                                                               | `\$#,0.00` |     |     |     |     |
-| Compras por Cliente          | `DIVIDE ( [Cantidad de Ventas], [Clientes con Compras] )`                                                                                                                           | `#,0.00`   |     |     |     |     |
-| Ingresos Mes Anterior        | `CALCULATE ( [Ingresos Netos], DATEADD ( Fecha[Fecha], -1, MONTH ) )`                                                                                                               | `\$#,0.00` |     |     |     |     |
-| Variación Mensual %          | `DIVIDE ( [Ingresos Netos] - [Ingresos Mes Anterior], [Ingresos Mes Anterior] )`                                                                                                    | `0.00%`    |     |     |     |     |
-| Stock Total                  | `SUM ( Inventario[Stock] )`                                                                                                                                                         | `#,0`      |     |     |     |     |
-| Factor de Tendencia Promedio | `AVERAGE ( Tendencias[FactorTendencia] )`                                                                                                                                           | `0.00%`    |     |     |     |     |
-| Ingresos Top 10 Productos    | `VAR _Posicion = RANKX ( ALLSELECTED ( Producto[Producto] ), [Ingresos Netos], , DESC, DENSE ) RETURN IF ( NOT ISBLANK ( [Ingresos Netos] ) && _Posicion <= 10, [Ingresos Netos] )` | `\$#,0.00` |     |     |     |     |
+| Medida                       | Expresion                                                                                                                                                                           | Formato    |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Ingresos Netos               | `SUM ( Ventas[TotalNeto] )`                                                                                                                                                         | `\$#,0.00` |
+| Unidades Vendidas            | `SUM ( Ventas[Cantidad] )`                                                                                                                                                          | `#,0`      |
+| Clientes con Compras         | `DISTINCTCOUNT ( Ventas[sk_cliente] )`                                                                                                                                              | `#,0`      |
+| Margen Comercial             | `SUM ( Ventas[MargenComercial] )`                                                                                                                                                   | `\$#,0.00` |
+| Cantidad de Ventas           | `DISTINCTCOUNT ( Ventas[IdVenta] )`                                                                                                                                                 | `#,0`      |
+| Total Bruto                  | `SUM ( Ventas[TotalBruto] )`                                                                                                                                                        | `\$#,0.00` |
+| Descuentos                   | `[Total Bruto] - [Ingresos Netos]`                                                                                                                                                  | `\$#,0.00` |
+| Margen %                     | `DIVIDE ( [Margen Comercial], [Ingresos Netos] )`                                                                                                                                   | `0.00%`    |
+| Ticket Promedio              | `DIVIDE ( [Ingresos Netos], [Cantidad de Ventas] )`                                                                                                                                 | `\$#,0.00` |
+| Ingresos por Cliente         | `DIVIDE ( [Ingresos Netos], [Clientes con Compras] )`                                                                                                                               | `\$#,0.00` |
+| Compras por Cliente          | `DIVIDE ( [Cantidad de Ventas], [Clientes con Compras] )`                                                                                                                           | `#,0.00`   |
+| Ingresos Mes Anterior        | `CALCULATE ( [Ingresos Netos], DATEADD ( Fecha[Fecha], -1, MONTH ) )`                                                                                                               | `\$#,0.00` |
+| Variación Mensual %          | `DIVIDE ( [Ingresos Netos] - [Ingresos Mes Anterior], [Ingresos Mes Anterior] )`                                                                                                    | `0.00%`    |
+| Stock Total                  | `SUM ( Inventario[Stock] )`                                                                                                                                                         | `#,0`      |
+| Factor de Tendencia Promedio | `AVERAGE ( Tendencias[FactorTendencia] )`                                                                                                                                           | `0.00%`    |
+| Ingresos Top 10 Productos    | `VAR _Posicion = RANKX ( ALLSELECTED ( Producto[Producto] ), [Ingresos Netos], , DESC, DENSE ) RETURN IF ( NOT ISBLANK ( [Ingresos Netos] ) && _Posicion <= 10, [Ingresos Netos] )` | `\$#,0.00` |
 
 ## Reporte (página Resumen comercial)
 
@@ -70,12 +71,13 @@ Medidas:
 
 Indicadores sin filtros (coinciden con las tarjetas y con la fila Total de la tabla de clientes):
 
-| Indicador          | ValorEnElDW   |     | --- | --- |
-| IngresosNetos      | 39,246,958.88 |     |     |     |
-| UnidadesVendidas   | 58,679.00     |     |     |     |
-| ClientesConCompras | 500.00        |     |     |     |
-| MargenComercial    | 11,672,936.93 |     |     |     |
-| CantidadDeVentas   | 9,650.00      |     |     |     |
+| Indicador          | ValorEnElDW   |
+| ------------------ | ------------- |
+| IngresosNetos      | 39,246,958.88 |
+| UnidadesVendidas   | 58,679.00     |
+| ClientesConCompras | 500.00        |
+| MargenComercial    | 11,672,936.93 |
+| CantidadDeVentas   | 9,650.00      |
 
 Valores esperados con filtros, calculados en el DW y comparados con el dashboard:
 
@@ -93,12 +95,13 @@ Caso                                  IngresosNetos Unidades Clientes Margen    
 
 Se agregó una venta de prueba (SV-DEMO-0001: 10 unidades de P001 con 10 % de descuento) en la fuente operacional de SQL Server, se ejecutó el paquete SSIS (carga incremental de 1 línea) y se actualizó el reporte. Los indicadores pasaron a reflejar el DW:
 
-| Indicador          | Antes         | Despues       | Diferencia |     | --- | --- | --- | --- |
-| IngresosNetos      | 39,246,958.88 | 39,253,379.93 | 6,421.05   |     |     |     |     |     |
-| UnidadesVendidas   | 58,679.00     | 58,689.00     | 10.00      |     |     |     |     |     |
-| ClientesConCompras | 500.00        | 500.00        | 0.00       |     |     |     |     |     |
-| MargenComercial    | 11,672,936.93 | 11,674,720.58 | 1,783.65   |     |     |     |     |     |
-| CantidadDeVentas   | 9,650.00      | 9,651.00      | 1.00       |     |     |     |     |     |
+| Indicador          | Antes         | Despues       | Diferencia |
+| ------------------ | ------------- | ------------- | ---------- |
+| IngresosNetos      | 39,246,958.88 | 39,253,379.93 | 6,421.05   |
+| UnidadesVendidas   | 58,679.00     | 58,689.00     | 10.00      |
+| ClientesConCompras | 500.00        | 500.00        | 0.00       |
+| MargenComercial    | 11,672,936.93 | 11,674,720.58 | 1,783.65   |
+| CantidadDeVentas   | 9,650.00      | 9,651.00      | 1.00       |
 
 Después se revirtió la venta (fuente y DW), se verificó el DW contra las fuentes con SSIS y se actualizó el reporte nuevamente. Reproducible con pwsh scripts/11_demo_actualizacion.ps1 -Agregar y luego -Revertir.
 

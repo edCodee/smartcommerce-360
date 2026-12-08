@@ -14,10 +14,11 @@ Identificar patrones de comportamiento comercial mediante aprendizaje no supervi
 - Frecuencia = ventas distintas identificadas por sistema de origen + id de venta (no cantidad de líneas de detalle).
 - Variables del modelo: edad, gasto total y frecuencia, estandarizadas con StandardScaler (z-score) para que ninguna domine por su escala.
 
-| Variable    | Media       | Desviacion  |     | --- | --- | --- |
-| edad        | 50.9000     | 17.9917     |     |     |     |     |
-| gasto_total | 78,493.9178 | 20,130.6824 |     |     |     |     |
-| frecuencia  | 19.3000     | 3.9459      |     |     |     |     |
+| Variable    | Media       | Desviacion  |
+| ----------- | ----------- | ----------- |
+| edad        | 50.9000     | 17.9917     |
+| gasto_total | 78,493.9178 | 20,130.6824 |
+| frecuencia  | 19.3000     | 3.9459      |
 
 ## Entrenamiento
 
@@ -34,30 +35,33 @@ Los clústeres se numeran de menor a mayor gasto promedio, de modo que la numera
 
 Evaluación de k como referencia (el enunciado fija k = 3):
 
-| k   | Inercia | Silhouette |     | --- | --- | --- |
-| 2   | 911.51  | 0.3316     |     |     |     |     |
-| 3   | 691.83  | 0.3094     |     |     |     |     |
-| 4   | 541.19  | 0.3024     |     |     |     |     |
-| 5   | 454.36  | 0.2940     |     |     |     |     |
-| 6   | 402.98  | 0.2641     |     |     |     |     |
-| 7   | 362.38  | 0.2824     |     |     |     |     |
-| 8   | 325.37  | 0.2753     |     |     |     |     |
+| k   | Inercia | Silhouette |
+| --- | ------- | ---------- |
+| 2   | 911.51  | 0.3316     |
+| 3   | 691.83  | 0.3094     |
+| 4   | 541.19  | 0.3024     |
+| 5   | 454.36  | 0.2940     |
+| 6   | 402.98  | 0.2641     |
+| 7   | 362.38  | 0.2824     |
+| 8   | 325.37  | 0.2753     |
 
 ![Evaluación de k](../evidencias/fase8/kmeans_evaluacion_k.png)
 
 ## Resultados por clúster
 
-| Cluster | Segmento             | Clientes | PctClientes | GastoPromedio | FrecuenciaPromedio | EdadPromedio | TicketPromedio | PctIngresos | CategoriaPrincipal |     | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1       | Bajo valor - jóvenes | 132      | 26.40 %     | 63,132.26     | 16.65              | 33.2         | 3,791.38       | 21.23 %     | Deportes           |     |     |     |     |     |     |     |     |     |     |     |
-| 2       | Bajo valor - mayores | 161      | 32.20 %     | 67,086.28     | 17.16              | 66.2         | 3,910.53       | 27.52 %     | Deportes           |     |     |     |     |     |     |     |     |     |     |     |
-| 3       | Alto valor           | 207      | 41.40 %     | 97,162.36     | 22.66              | 50.3         | 4,288.40       | 51.25 %     | Deportes           |     |     |     |     |     |     |     |     |     |     |     |
+| Cluster | Segmento             | Clientes | PctClientes | GastoPromedio | FrecuenciaPromedio | EdadPromedio | TicketPromedio | PctIngresos | CategoriaPrincipal |
+| ------- | -------------------- | -------- | ----------- | ------------- | ------------------ | ------------ | -------------- | ----------- | ------------------ |
+| 1       | Bajo valor - jóvenes | 132      | 26.40 %     | 63,132.26     | 16.65              | 33.2         | 3,791.38       | 21.23 %     | Deportes           |
+| 2       | Bajo valor - mayores | 161      | 32.20 %     | 67,086.28     | 17.16              | 66.2         | 3,910.53       | 27.52 %     | Deportes           |
+| 3       | Alto valor           | 207      | 41.40 %     | 97,162.36     | 22.66              | 50.3         | 4,288.40       | 51.25 %     | Deportes           |
 
 Centros de los clústeres (escala original y estandarizada):
 
-| Cluster | Edad  | Gasto     | Frecuencia | Z_Edad | Z_Gasto | Z_Frecuencia |     | --- | --- | --- | --- | --- | --- | --- |
-| 1       | 33.21 | 63,132.26 | 16.65      | -0.983 | -0.763  | -0.671       |     |     |     |     |     |     |     |     |
-| 2       | 66.23 | 67,086.28 | 17.16      | 0.852  | -0.567  | -0.544       |     |     |     |     |     |     |     |     |
-| 3       | 50.26 | 97,162.36 | 22.66      | -0.036 | 0.927   | 0.851        |     |     |     |     |     |     |     |     |
+| Cluster | Edad  | Gasto     | Frecuencia | Z_Edad | Z_Gasto | Z_Frecuencia |
+| ------- | ----- | --------- | ---------- | ------ | ------- | ------------ |
+| 1       | 33.21 | 63,132.26 | 16.65      | -0.983 | -0.763  | -0.671       |
+| 2       | 66.23 | 67,086.28 | 17.16      | 0.852  | -0.567  | -0.544       |
+| 3       | 50.26 | 97,162.36 | 22.66      | -0.036 | 0.927   | 0.851        |
 
 ![Frecuencia vs gasto](../evidencias/fase8/kmeans_frecuencia_gasto.png)
 
@@ -88,18 +92,19 @@ Archivos: ml/resultados (segmentacion_clientes.csv, resumen_clusters.csv, evalua
 
 ## Verificación
 
-| Prueba                                                                    | Esperado | Obtenido | Estado |     | --- | --- | --- | --- |
-| Un registro por cliente con compras válidas                               | 500      | 500      | OK     |     |     |     |     |     |
-| Clústeres del modelo (k = 3)                                              | 3        | 3        | OK     |     |     |     |     |     |
-| Suma de clientes por clúster = clientes segmentados                       | 500      | 500      | OK     |     |     |     |     |     |
-| Frecuencia = ventas distintas (sistema + id venta) del DW                 | 9650     | 9650     | OK     |     |     |     |     |     |
-| Gasto total = ingresos netos del DW (redondeo)                            | SI       | SI       | OK     |     |     |     |     |     |
-| Un único modelo vigente                                                   | 1        | 1        | OK     |     |     |     |     |     |
-| Silhouette guardado = calculado                                           | 0.309444 | 0.309444 | OK     |     |     |     |     |     |
-| Silhouette en el rango válido (-1 a 1)                                    | SI       | SI       | OK     |     |     |     |     |     |
-| Todos los clústeres tienen clientes                                       | SI       | SI       | OK     |     |     |     |     |     |
-| Reproducibilidad: clientes que cambian de clúster entre los modelos 1 y 2 | 0        | 0        | OK     |     |     |     |     |     |
-| Mismo Silhouette en ambos entrenamientos                                  | 0.309444 | 0.309444 | OK     |     |     |     |     |     |
+| Prueba                                                                    | Esperado | Obtenido | Estado |
+| ------------------------------------------------------------------------- | -------- | -------- | ------ |
+| Un registro por cliente con compras válidas                               | 500      | 500      | OK     |
+| Clústeres del modelo (k = 3)                                              | 3        | 3        | OK     |
+| Suma de clientes por clúster = clientes segmentados                       | 500      | 500      | OK     |
+| Frecuencia = ventas distintas (sistema + id venta) del DW                 | 9650     | 9650     | OK     |
+| Gasto total = ingresos netos del DW (redondeo)                            | SI       | SI       | OK     |
+| Un único modelo vigente                                                   | 1        | 1        | OK     |
+| Silhouette guardado = calculado                                           | 0.309444 | 0.309444 | OK     |
+| Silhouette en el rango válido (-1 a 1)                                    | SI       | SI       | OK     |
+| Todos los clústeres tienen clientes                                       | SI       | SI       | OK     |
+| Reproducibilidad: clientes que cambian de clúster entre los modelos 1 y 2 | 0        | 0        | OK     |
+| Mismo Silhouette en ambos entrenamientos                                  | 0.309444 | 0.309444 | OK     |
 
 ## Reproducción
 
