@@ -41,6 +41,14 @@ Después:
 2. Abrir http://127.0.0.1:8069 con el usuario `admin`.
 3. Ir a SmartCommerce 360 > Generador de datos > Autogenerar datos. La semilla es fija, así que todos obtienen exactamente los mismos datos. Los archivos generados (CSV y SQL) ya están versionados en fuentes/generados.
 
+## Workflow de KNIME
+
+Requisitos: KNIME 5.12 con la extensión *KNIME Microsoft JDBC Driver For SQL Server*, y haber ejecutado los pasos 1 a 7 del orden de ejecución.
+
+1. Ejecutar `pwsh scripts/00_preparar_entorno.ps1`: define la variable de usuario SC360_RAIZ, que el workflow usa para encontrar el proyecto. Reiniciar KNIME después.
+2. En KNIME, arrastrar `knime/SC360_ETL.knwf` al *Local space*, o usar Import.
+3. Abrir el workflow y ejecutar todo (Execute all). Lee las credenciales desde `.env` en cada ejecución; el workflow no guarda contraseñas.
+
 ## Actualizar
 
 ```powershell
