@@ -1,0 +1,8 @@
+{
+  "error": {
+    "estado": 400,
+    "codigo": "RANGO_FECHAS_INVALIDO",
+    "mensaje": "fecha_inicio no puede ser mayor que fecha_fin.",
+    "detalle": null
+  }
+}

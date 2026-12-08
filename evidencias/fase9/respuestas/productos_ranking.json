@@ -1,0 +1,72 @@
+{
+  "datos": [
+    {
+      "posicion": 1,
+      "id_producto": "P100",
+      "producto": "Electrodomésticos 100",
+      "categoria": "Electrodomésticos",
+      "unidades": 681,
+      "ingresos_netos": 860612.86,
+      "margen_comercial": 251723.95,
+      "margen_pct": 29.25,
+      "ventas": 217,
+      "participacion_pct": 2.19
+    },
+    {
+      "posicion": 2,
+      "id_producto": "P007",
+      "producto": "Computación 007",
+      "categoria": "Computación",
+      "unidades": 669,
+      "ingresos_netos": 850182.32,
+      "margen_comercial": 252778.7,
+      "margen_pct": 29.73,
+      "ventas": 216,
+      "participacion_pct": 2.17
+    },
+    {
+      "posicion": 3,
+      "id_producto": "P024",
+      "producto": "Audio 024",
+      "categoria": "Audio",
+      "unidades": 620,
+      "ingresos_netos": 837148.31,
+      "margen_comercial": 250262.51,
+      "margen_pct": 29.89,
+      "ventas": 211,
+      "participacion_pct": 2.13
+    },
+    {
+      "posicion": 4,
+      "id_producto": "P028",
+      "producto": "Audio 028",
+      "categoria": "Audio",
+      "unidades": 682,
+      "ingresos_netos": 827901.79,
+      "margen_comercial": 243536.91,
+      "margen_pct": 29.42,
+      "ventas": 230,
+      "participacion_pct": 2.11
+    },
+    {
+      "posicion": 5,
+      "id_producto": "P045",
+      "producto": "Deportes 045",
+      "categoria": "Deportes",
+      "unidades": 690,
+      "ingresos_netos": 800715.77,
+      "margen_comercial": 244713.77,
+      "margen_pct": 30.56,
+      "ventas": 227,
+      "participacion_pct": 2.04
+    }
+  ],
+  "criterio": "INGRESOS",
+  "top": 5,
+  "filtros": {
+    "fecha_inicio": "2025-12-01",
+    "fecha_fin": "2026-11-30",
+    "id_sucursal": null,
+    "id_categoria": null
+  }
+}

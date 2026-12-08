@@ -1,0 +1,71 @@
+{
+  "datos": [
+    {
+      "id_cliente": "C0240",
+      "cliente": "Cliente sintético 0240",
+      "edad": 40,
+      "ciudad": "LATACUNGA",
+      "gasto_total": 138247.07,
+      "frecuencia": 23,
+      "ticket_promedio": 6010.74,
+      "cluster": 3,
+      "segmento": "Alto valor",
+      "distancia_centro": 2.120796
+    },
+    {
+      "id_cliente": "C0097",
+      "cliente": "Cliente sintético 0097",
+      "edad": 46,
+      "ciudad": "QUITO",
+      "gasto_total": 133366.74,
+      "frecuencia": 25,
+      "ticket_promedio": 5334.67,
+      "cluster": 3,
+      "segmento": "Alto valor",
+      "distancia_centro": 1.90867
+    },
+    {
+      "id_cliente": "C0282",
+      "cliente": "Cliente sintético 0282",
+      "edad": 80,
+      "ciudad": "QUITO",
+      "gasto_total": 132221.14,
+      "frecuencia": 24,
+      "ticket_promedio": 5509.21,
+      "cluster": 3,
+      "segmento": "Alto valor",
+      "distancia_centro": 2.425273
+    },
+    {
+      "id_cliente": "C0360",
+      "cliente": "Cliente sintético 0360",
+      "edad": 61,
+      "ciudad": "AMBATO",
+      "gasto_total": 131593.39,
+      "frecuencia": 22,
+      "ticket_promedio": 5981.52,
+      "cluster": 3,
+      "segmento": "Alto valor",
+      "distancia_centro": 1.819261
+    },
+    {
+      "id_cliente": "C0119",
+      "cliente": "Cliente sintético 0119",
+      "edad": 49,
+      "ciudad": "LATACUNGA",
+      "gasto_total": 128345.35,
+      "frecuencia": 22,
+      "ticket_promedio": 5833.88,
+      "cluster": 3,
+      "segmento": "Alto valor",
+      "distancia_centro": 1.559514
+    }
+  ],
+  "paginacion": {
+    "pagina": 1,
+    "tamano": 5,
+    "total": 500,
+    "paginas": 100
+  },
+  "modelo": 2
+}

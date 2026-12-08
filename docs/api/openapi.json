@@ -1,0 +1,901 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SmartCommerce 360 API",
+    "description": "Indicadores comerciales, productos, sucursales, clústeres y segmentación de clientes del Data Warehouse SmartCommerce 360. Errores con formato {\"error\": {\"estado\", \"codigo\", \"mensaje\", \"detalle\"}}.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/salud": {
+      "get": {
+        "tags": [
+          "Salud"
+        ],
+        "summary": "Estado de la API y del Data Warehouse",
+        "operationId": "salud_api_v1_salud_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalogos": {
+      "get": {
+        "tags": [
+          "Catálogos"
+        ],
+        "summary": "Valores para filtros: sucursales, categorías, ciudades, rango de fechas y clústeres",
+        "operationId": "catalogos_api_v1_catalogos_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/indicadores": {
+      "get": {
+        "tags": [
+          "Indicadores"
+        ],
+        "summary": "Indicadores comerciales: ingresos, unidades, clientes, margen y ventas",
+        "operationId": "indicadores_api_v1_indicadores_get",
+        "parameters": [
+          {
+            "name": "fecha_inicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fecha inicial AAAA-MM-DD (inclusive).",
+              "title": "Fecha Inicio"
+            },
+            "description": "Fecha inicial AAAA-MM-DD (inclusive)."
+          },
+          {
+            "name": "fecha_fin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fecha final AAAA-MM-DD (inclusive).",
+              "title": "Fecha Fin"
+            },
+            "description": "Fecha final AAAA-MM-DD (inclusive)."
+          },
+          {
+            "name": "id_sucursal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sucursal, p. ej. S01.",
+              "title": "Id Sucursal"
+            },
+            "description": "Sucursal, p. ej. S01."
+          },
+          {
+            "name": "id_categoria",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Categoría, p. ej. CAT01.",
+              "title": "Id Categoria"
+            },
+            "description": "Categoría, p. ej. CAT01."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/indicadores/mensual": {
+      "get": {
+        "tags": [
+          "Indicadores"
+        ],
+        "summary": "Evolución mensual de los indicadores",
+        "operationId": "mensual_api_v1_indicadores_mensual_get",
+        "parameters": [
+          {
+            "name": "fecha_inicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fecha inicial AAAA-MM-DD (inclusive).",
+              "title": "Fecha Inicio"
+            },
+            "description": "Fecha inicial AAAA-MM-DD (inclusive)."
+          },
+          {
+            "name": "fecha_fin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fecha final AAAA-MM-DD (inclusive).",
+              "title": "Fecha Fin"
+            },
+            "description": "Fecha final AAAA-MM-DD (inclusive)."
+          },
+          {
+            "name": "id_sucursal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sucursal, p. ej. S01.",
+              "title": "Id Sucursal"
+            },
+            "description": "Sucursal, p. ej. S01."
+          },
+          {
+            "name": "id_categoria",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Categoría, p. ej. CAT01.",
+              "title": "Id Categoria"
+            },
+            "description": "Categoría, p. ej. CAT01."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/productos/ranking": {
+      "get": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Ranking de productos por ingresos o unidades (procedimiento rpt.usp_ranking_productos)",
+        "operationId": "ranking_api_v1_productos_ranking_get",
+        "parameters": [
+          {
+            "name": "criterio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(?i)(ingresos|unidades)$",
+              "description": "INGRESOS o UNIDADES.",
+              "default": "INGRESOS",
+              "title": "Criterio"
+            },
+            "description": "INGRESOS o UNIDADES."
+          },
+          {
+            "name": "top",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Cantidad de posiciones (1 a 100).",
+              "default": 10,
+              "title": "Top"
+            },
+            "description": "Cantidad de posiciones (1 a 100)."
+          },
+          {
+            "name": "fecha_inicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fecha inicial AAAA-MM-DD (inclusive).",
+              "title": "Fecha Inicio"
+            },
+            "description": "Fecha inicial AAAA-MM-DD (inclusive)."
+          },
+          {
+            "name": "fecha_fin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fecha final AAAA-MM-DD (inclusive).",
+              "title": "Fecha Fin"
+            },
+            "description": "Fecha final AAAA-MM-DD (inclusive)."
+          },
+          {
+            "name": "id_sucursal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sucursal, p. ej. S01.",
+              "title": "Id Sucursal"
+            },
+            "description": "Sucursal, p. ej. S01."
+          },
+          {
+            "name": "id_categoria",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Categoría, p. ej. CAT01.",
+              "title": "Id Categoria"
+            },
+            "description": "Categoría, p. ej. CAT01."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/productos/{id_producto}": {
+      "get": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Información comercial de un producto",
+        "operationId": "producto_api_v1_productos__id_producto__get",
+        "parameters": [
+          {
+            "name": "id_producto",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 12,
+              "description": "Identificador, p. ej. P001.",
+              "title": "Id Producto"
+            },
+            "description": "Identificador, p. ej. P001."
+          },
+          {
+            "name": "fecha_inicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fecha inicial AAAA-MM-DD (inclusive).",
+              "title": "Fecha Inicio"
+            },
+            "description": "Fecha inicial AAAA-MM-DD (inclusive)."
+          },
+          {
+            "name": "fecha_fin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fecha final AAAA-MM-DD (inclusive).",
+              "title": "Fecha Fin"
+            },
+            "description": "Fecha final AAAA-MM-DD (inclusive)."
+          },
+          {
+            "name": "id_sucursal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sucursal, p. ej. S01.",
+              "title": "Id Sucursal"
+            },
+            "description": "Sucursal, p. ej. S01."
+          },
+          {
+            "name": "id_categoria",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Categoría, p. ej. CAT01.",
+              "title": "Id Categoria"
+            },
+            "description": "Categoría, p. ej. CAT01."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sucursales": {
+      "get": {
+        "tags": [
+          "Sucursales"
+        ],
+        "summary": "Indicadores de rendimiento comercial por sucursal",
+        "operationId": "sucursales_api_v1_sucursales_get",
+        "parameters": [
+          {
+            "name": "fecha_inicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fecha inicial AAAA-MM-DD (inclusive).",
+              "title": "Fecha Inicio"
+            },
+            "description": "Fecha inicial AAAA-MM-DD (inclusive)."
+          },
+          {
+            "name": "fecha_fin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fecha final AAAA-MM-DD (inclusive).",
+              "title": "Fecha Fin"
+            },
+            "description": "Fecha final AAAA-MM-DD (inclusive)."
+          },
+          {
+            "name": "id_sucursal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sucursal, p. ej. S01.",
+              "title": "Id Sucursal"
+            },
+            "description": "Sucursal, p. ej. S01."
+          },
+          {
+            "name": "id_categoria",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Categoría, p. ej. CAT01.",
+              "title": "Id Categoria"
+            },
+            "description": "Categoría, p. ej. CAT01."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/clusters": {
+      "get": {
+        "tags": [
+          "Clústeres"
+        ],
+        "summary": "Resumen de los clústeres del modelo K-Means vigente",
+        "operationId": "clusters_api_v1_clusters_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/clusters/{cluster}": {
+      "get": {
+        "tags": [
+          "Clústeres"
+        ],
+        "summary": "Detalle de un clúster con sus clientes más representativos",
+        "operationId": "cluster_api_v1_clusters__cluster__get",
+        "parameters": [
+          {
+            "name": "cluster",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 1,
+              "description": "Número de clúster.",
+              "title": "Cluster"
+            },
+            "description": "Número de clúster."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/segmentacion": {
+      "get": {
+        "tags": [
+          "Segmentación"
+        ],
+        "summary": "Clientes segmentados con su clúster (paginado)",
+        "operationId": "segmentacion_api_v1_segmentacion_get",
+        "parameters": [
+          {
+            "name": "cluster",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 20,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filtra por clúster.",
+              "title": "Cluster"
+            },
+            "description": "Filtra por clúster."
+          },
+          {
+            "name": "ciudad",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filtra por ciudad del cliente.",
+              "title": "Ciudad"
+            },
+            "description": "Filtra por ciudad del cliente."
+          },
+          {
+            "name": "buscar",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Texto contenido en el nombre o el identificador.",
+              "title": "Buscar"
+            },
+            "description": "Texto contenido en el nombre o el identificador."
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Página, desde 1.",
+              "default": 1,
+              "title": "Pagina"
+            },
+            "description": "Página, desde 1."
+          },
+          {
+            "name": "tamano",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "description": "Registros por página (1 a 200).",
+              "default": 50,
+              "title": "Tamano"
+            },
+            "description": "Registros por página (1 a 200)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/segmentacion/{id_cliente}": {
+      "get": {
+        "tags": [
+          "Segmentación"
+        ],
+        "summary": "Clúster asignado a un cliente",
+        "operationId": "cliente_api_v1_segmentacion__id_cliente__get",
+        "parameters": [
+          {
+            "name": "id_cliente",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 12,
+              "description": "Identificador, p. ej. C0001.",
+              "title": "Id Cliente"
+            },
+            "description": "Identificador, p. ej. C0001."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

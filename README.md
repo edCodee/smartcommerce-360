@@ -75,6 +75,8 @@ Requisitos: KNIME 5.12 con la extensión *KNIME Microsoft JDBC Driver For SQL Se
 | 14   | Power BI: abrir powerbi/SC360_Dashboard.pbix (o .pbip) y pulsar Actualizar | Dashboard conectado al DW; el proyecto PBIP se regenera con pwsh scripts/powerbi/generar_pbip.ps1                                                                           |
 | 15   | pwsh scripts/11_demo_actualizacion.ps1 -Agregar, luego -Revertir           | Demostración: venta de prueba cargada por SSIS y reflejada en Power BI tras Actualizar                                                                                      |
 | 16   | pwsh scripts/12_kmeans.ps1                                                 | Segmentación K-Means (3 clústeres, semilla fija) desde el DW; guarda los resultados en el esquema ml                                                                        |
+| 17   | pwsh scripts/13_api.ps1                                                    | Prepara la API REST, sincroniza su login de solo lectura y prueba todos los servicios contra el DW                                                                          |
+| 18   | pwsh scripts/13_api.ps1 -Iniciar                                           | Levanta la API en http://localhost:8000 (documentación en /docs)                                                                                                            |
 
 Esta tabla se completa en cada fase.
 
@@ -109,8 +111,8 @@ Esta tabla se completa en cada fase.
 | 6    | Procedimientos almacenados                              | Completa  |
 | 7    | Power BI                                                | Completa  |
 | 8    | K-Means                                                 | Completa  |
-| 9    | API REST                                                | En curso  |
-| 10   | Flutter                                                 | Pendiente |
+| 9    | API REST                                                | Completa  |
+| 10   | Flutter                                                 | En curso  |
 | 11   | Documentación final y versión base                      | Pendiente |
 
 ## Notas

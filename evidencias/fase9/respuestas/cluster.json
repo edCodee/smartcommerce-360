@@ -1,0 +1,81 @@
+{
+  "modelo": {
+    "id_modelo": 2,
+    "fecha": "2026-12-08T03:36:49",
+    "algoritmo": "KMeans",
+    "k": 3,
+    "semilla": 3602026,
+    "variables": "edad, gasto_total, frecuencia",
+    "estandarizacion": "StandardScaler (z-score)",
+    "n_clientes": 500,
+    "silhouette": 0.309444,
+    "inercia": 691.827373
+  },
+  "datos": {
+    "cluster": 3,
+    "segmento": "Alto valor",
+    "clientes": 207,
+    "porcentaje_clientes": 41.4,
+    "gasto_promedio": 97162.36,
+    "frecuencia_promedio": 22.66,
+    "edad_promedio": 50.26,
+    "ticket_promedio": 4288.4,
+    "porcentaje_ingresos": 51.25,
+    "categoria_principal": "Deportes",
+    "centro_edad": 50.256,
+    "centro_gasto": 97162.3638,
+    "centro_frecuencia": 22.657,
+    "centro_z_edad": -0.035792,
+    "centro_z_gasto": 0.927363,
+    "centro_z_frecuencia": 0.850761,
+    "interpretacion": "207 clientes (41.4 %) con gasto promedio de $97,162.36, 22.7 compras en promedio, ticket de $4,288.40 y 50.3 años de edad promedio; generan el 51.2 % de los ingresos. Categoría principal: Deportes.",
+    "recomendacion": "Fidelización y retención: beneficios exclusivos, preventas y atención preferente para proteger su gasto.",
+    "clientes_representativos": [
+      {
+        "id_cliente": "C0111",
+        "cliente": "Cliente sintético 0111",
+        "edad": 48,
+        "ciudad": "RIOBAMBA",
+        "gasto_total": 97608.46,
+        "frecuencia": 23,
+        "distancia_centro": 0.154177
+      },
+      {
+        "id_cliente": "C0093",
+        "cliente": "Cliente sintético 0093",
+        "edad": 52,
+        "ciudad": "RIOBAMBA",
+        "gasto_total": 92865.2,
+        "frecuencia": 23,
+        "distancia_centro": 0.250036
+      },
+      {
+        "id_cliente": "C0487",
+        "cliente": "Cliente sintético 0487",
+        "edad": 54,
+        "ciudad": "LATACUNGA",
+        "gasto_total": 94977.82,
+        "frecuencia": 23,
+        "distancia_centro": 0.25027
+      },
+      {
+        "id_cliente": "C0253",
+        "cliente": "Cliente sintético 0253",
+        "edad": 54,
+        "ciudad": "LATACUNGA",
+        "gasto_total": 100948.54,
+        "frecuencia": 23,
+        "distancia_centro": 0.293654
+      },
+      {
+        "id_cliente": "C0177",
+        "cliente": "Cliente sintético 0177",
+        "edad": 54,
+        "ciudad": "LATACUNGA",
+        "gasto_total": 92944.65,
+        "frecuencia": 22,
+        "distancia_centro": 0.339004
+      }
+    ]
+  }
+}

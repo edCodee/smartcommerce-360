@@ -1,0 +1,49 @@
+{
+  "datos": {
+    "id_producto": "P100",
+    "nombre": "Electrodomésticos 100",
+    "id_categoria": "CAT10",
+    "categoria": "Electrodomésticos",
+    "precio_lista": 1375.55,
+    "costo_lista": 894.11,
+    "indicadores": {
+      "ingresos_netos": 860612.86,
+      "unidades_vendidas": 681,
+      "clientes_con_compras": 176,
+      "margen_comercial": 251723.95,
+      "cantidad_ventas": 217,
+      "margen_pct": 29.25,
+      "ticket_promedio": 3965.96
+    },
+    "stock_total": 277,
+    "stock_por_sucursal": [
+      {
+        "id_sucursal": "S01",
+        "sucursal": "Sucursal Ambato",
+        "stock": 85
+      },
+      {
+        "id_sucursal": "S02",
+        "sucursal": "Sucursal Quito",
+        "stock": 31
+      },
+      {
+        "id_sucursal": "S03",
+        "sucursal": "Sucursal Riobamba",
+        "stock": 124
+      },
+      {
+        "id_sucursal": "S04",
+        "sucursal": "Sucursal Latacunga",
+        "stock": 37
+      }
+    ],
+    "tendencias": []
+  },
+  "filtros": {
+    "fecha_inicio": null,
+    "fecha_fin": null,
+    "id_sucursal": null,
+    "id_categoria": null
+  }
+}
