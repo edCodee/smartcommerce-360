@@ -1,0 +1,70 @@
+=== DATA WAREHOUSE - 2026-12-08 02:20:01 ===
+Servidor: localhost | Base: SC360_DW | Dim_Fecha: 2025-01-01 a 2027-12-31 (1095 fechas) | Fuentes: 2025-12-01 a 2026-11-30
+
+--- ESTRUCTURA ---
+Tabla              Registros PK FK UQ CHECK
+-----              --------- -- -- -- -----
+dw.Dim_Cliente             1  1  0  1     0
+dw.Dim_Fecha            1095  1  0  1     1
+dw.Dim_Producto            1  1  0  1     0
+dw.Dim_Sucursal            1  1  0  1     0
+dw.Fact_Inventario         0  1  3  0     1
+dw.Fact_Tendencias         0  1  3  1     1
+dw.Fact_Ventas             0  1  5  1     5
+ctl.Control_Carga          0  1  1  0     0
+ctl.Ejecucion_ETL          0  1  0  0     2
+ctl.Marca_Agua             0  1  0  0     0
+ctl.Rechazos_DW            0  1  1  0     0
+
+--- PRUEBAS ---
+Prueba                                                                 Esperado              Obtenido              Estado
+------                                                                 --------              --------              ------
+Tablas del modelo y de control presentes                               11                    11                    OK
+dw.Fact_Ventas: claves foráneas (dimensiones + ejecución)              5                     5                     OK
+dw.Fact_Tendencias: claves foráneas (dimensiones + ejecución)          3                     3                     OK
+dw.Fact_Inventario: claves foráneas (dimensiones + ejecución)          3                     3                     OK
+Fact_Ventas: clave de negocio única sistema_origen + id_detalle_origen UQ_Fact_Ventas_origen UQ_Fact_Ventas_origen OK
+Fact_Ventas: medidas calculadas (bruto, neto, costo, margen)           4                     4                     OK
+Dimensiones con clave sustituta IDENTITY                               3                     3                     OK
+Dim_Fecha continua (filas = días del rango)                            1095                  1095                  OK
+Dim_Fecha cubre la fecha mínima de las fuentes (2025-12-01)            SI                    SI                    OK
+Dim_Fecha cubre la fecha máxima de las fuentes (2026-11-30)            SI                    SI                    OK
+Miembros desconocidos (cliente, producto, sucursal)                    3                     3                     OK
+Total bruto = cantidad x precio (2 x 100.00)                           200.00                200.00                OK
+Total neto = bruto x (1 - descuento) (200.00 x 0.85)                   170.0000              170.0000              OK
+Costo total = cantidad x costo (2 x 65.00)                             130.00                130.00                OK
+Margen = total neto - costo total (170 - 130)                          40.0000               40.0000               OK
+Mismo id_detalle desde otro sistema de origen                          aceptado              aceptado              OK
+Línea duplicada (mismo sistema e id_detalle)                           rechazado             rechazado             OK
+Descuento fuera de 0 a 1 (1.50)                                        rechazado             rechazado             OK
+Cantidad no positiva (0)                                               rechazado             rechazado             OK
+Sistema de origen no permitido (OTRO)                                  rechazado             rechazado             OK
+Cliente inexistente (clave foránea)                                    rechazado             rechazado             OK
+Fecha inexistente en Dim_Fecha (clave foránea)                         rechazado             rechazado             OK
+Clave de negocio duplicada en Dim_Cliente                              rechazado             rechazado             OK
+Factor de tendencia fuera de -1 a 1 (1.50)                             rechazado             rechazado             OK
+Inventario duplicado por producto y sucursal                           rechazado             rechazado             OK
+Clave de Dim_Fecha incoherente con la fecha                            rechazado             rechazado             OK
+Sin datos de prueba después del ROLLBACK                               0                     0                     OK
+
+--- DETALLE DE LAS PRUEBAS DE INTEGRIDAD ---
+Prueba                                               Obtenido  Detalle
+------                                               --------  -------
+Total bruto = cantidad x precio (2 x 100.00)         200.00    
+Total neto = bruto x (1 - descuento) (200.00 x 0.85) 170.0000  
+Costo total = cantidad x costo (2 x 65.00)           130.00    
+Margen = total neto - costo total (170 - 130)        40.0000   
+Mismo id_detalle desde otro sistema de origen        aceptado  
+Línea duplicada (mismo sistema e id_detalle)         rechazado Error 2627
+Descuento fuera de 0 a 1 (1.50)                      rechazado Error 547
+Cantidad no positiva (0)                             rechazado Error 547
+Sistema de origen no permitido (OTRO)                rechazado Error 547
+Cliente inexistente (clave foránea)                  rechazado Error 547
+Fecha inexistente en Dim_Fecha (clave foránea)       rechazado Error 547
+Clave de negocio duplicada en Dim_Cliente            rechazado Error 2627
+Factor de tendencia fuera de -1 a 1 (1.50)           rechazado Error 547
+Inventario duplicado por producto y sucursal         rechazado Error 2627
+Clave de Dim_Fecha incoherente con la fecha          rechazado Error 547
+Sin datos de prueba después del ROLLBACK             0
+
+RESULTADO: TODO OK

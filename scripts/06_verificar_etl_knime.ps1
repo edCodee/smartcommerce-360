@@ -61,7 +61,7 @@ if ($ejecuciones.Count -ge 2) {
     $anterior = ControlDe $ejecuciones[1]
     $firma = { param($ctrl) ($ctrl | ForEach-Object { "$($_.Fuente)=$($_.Extraidos)/$($_.Duplicados)/$($_.Corregidos)/$($_.Rechazados)/$($_.Validos)/$($_.Cargados)" }) -join ';' }
     $pruebas.Add((P 'Reejecución: las dos últimas ejecuciones tienen métricas idénticas' (& $firma $anterior) (& $firma $ultima)))
-    $reejecucion = "$($ejecuciones[1]) y $($ejecuciones[0]): métricas idénticas en las 9 fuentes"
+    $reejecucion = if ((& $firma $anterior) -eq (& $firma $ultima)) { "$($ejecuciones[1]) y $($ejecuciones[0]): métricas idénticas en las 9 fuentes" } else { "$($ejecuciones[1]) y $($ejecuciones[0]): las métricas NO coinciden" }
 } else {
     $pruebas.Add((P 'Reejecución: al menos dos ejecuciones registradas' 2 1))
 }

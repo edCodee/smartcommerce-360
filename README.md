@@ -68,6 +68,7 @@ Requisitos: KNIME 5.12 con la extensión *KNIME Microsoft JDBC Driver For SQL Se
 | 7 | pwsh scripts/05_staging.ps1 | Crea SC360_Staging (esquema stg) y el login de ETL con mínimo privilegio. La primera vez puede requerir PowerShell como administrador para habilitar la autenticación mixta |
 | 8 | KNIME: abrir knime/SC360_ETL.knwf y ejecutar todo (Execute all) | Extrae Odoo y los CSV, limpia, valida y carga la Staging Area |
 | 9 | pwsh scripts/06_verificar_etl_knime.ps1 | Verifica la ejecución de KNIME contra Odoo y los CSV, comprueba la reejecución y exporta los CSV procesados y rechazados |
+| 10 | pwsh scripts/07_data_warehouse.ps1 | Crea SC360_DW (dimensiones, hechos, control del ETL y Dim_Fecha) y verifica estructura, fórmulas e integridad |
 
 Esta tabla se completa en cada fase.
 
@@ -97,8 +98,8 @@ Esta tabla se completa en cada fase.
 | 1 | Odoo 16, módulo y servicios | Completa |
 | 2 | SQL Server operacional, CSV y correspondencia de claves | Completa |
 | 3 | Staging y KNIME | Completa |
-| 4 | Data Warehouse | En curso |
-| 5 | SSIS, calidad y carga incremental | Pendiente |
+| 4 | Data Warehouse | Completa |
+| 5 | SSIS, calidad y carga incremental | En curso |
 | 6 | Procedimientos almacenados | Pendiente |
 | 7 | Power BI | Pendiente |
 | 8 | K-Means | Pendiente |
