@@ -72,7 +72,7 @@ try {
         ,@('datos/rechazados/duplicados.csv', 102)
     )) { Agregar 'Datos' "Filas de $($csv[0])" $csv[1] (Filas $csv[0]) }
     try {
-        $h = (& (Join-Path $PSScriptRoot 'hash_fuentes.ps1') -Verificar 2>&1 | Out-String)
+        $h = (& (Join-Path $PSScriptRoot 'hash_fuentes.ps1') -Verificar *>&1 | Out-String)
         Agregar 'Datos' 'Fuentes originales intactas (SHA256)' 'SI' $(if ($h -match 'intactos') { 'SI' } else { 'NO' })
     } catch { Agregar 'Datos' 'Fuentes originales intactas (SHA256)' 'SI' "NO ($($_.Exception.Message))" }
 
@@ -124,10 +124,10 @@ try {
     $readme = Get-Content -LiteralPath (Join-Path $raiz 'README.md') -Raw
     $scriptsNum = @($rastreados | Where-Object { $_ -match '^scripts/\d{2}_.+\.ps1$' -and $_ -notmatch '/15_auditoria' } | ForEach-Object { ($_ -split '/')[-1] })
     $noRef = @($scriptsNum | Where-Object { $readme -notmatch [regex]::Escape($_) })
-    Agregar 'README' "Scripts numerados citados ($($scriptsNum.Count))" 'todos' $(if ($noRef.Count) { "sin citar: $($noRef -join ', ')" } else { 'todos' }) $(if ($noRef.Count) { 'PENDIENTE' } else { 'OK' })
+    Agregar 'README' "Scripts numerados citados ($($scriptsNum.Count))" 'todos' $(if ($noRef.Count) { "$($noRef.Count) sin citar: $(($noRef | Select-Object -First 3) -join ', ')$(if ($noRef.Count -gt 3) { ' ...' })" } else { 'todos' }) $(if ($noRef.Count) { 'PENDIENTE' } else { 'OK' })
     $docsNum = @($rastreados | Where-Object { $_ -match '^docs/\d{2}_.+\.md$' } | ForEach-Object { ($_ -split '/')[-1] })
     $noRefD = @($docsNum | Where-Object { $readme -notmatch [regex]::Escape($_) })
-    Agregar 'README' "Documentos de fase citados ($($docsNum.Count))" 'todos' $(if ($noRefD.Count) { "sin citar: $($noRefD -join ', ')" } else { 'todos' }) $(if ($noRefD.Count) { 'PENDIENTE' } else { 'OK' })
+    Agregar 'README' "Documentos de fase citados ($($docsNum.Count))" 'todos' $(if ($noRefD.Count) { "$($noRefD.Count) sin citar: $(($noRefD | Select-Object -First 3) -join ', ')$(if ($noRefD.Count -gt 3) { ' ...' })" } else { 'todos' }) $(if ($noRefD.Count) { 'PENDIENTE' } else { 'OK' })
 
     # 6. Git y GitHub
     Agregar 'Git' 'Árbol de trabajo limpio al iniciar la auditoría' 0 $estadoInicial.Count
